@@ -379,5 +379,24 @@
   "skipped": [],
   "last_run": "2026-12-01T05:50-05:00",
   "minutes": 39.7
+ },
+ "2026-12-01": {
+  "stocks": 511,
+  "collected": 502,
+  "failed": {
+   "AMZN": "ValueError: no contracts with open interest >= 5",
+   "AOS": "ValueError: no contracts with open interest >= 5",
+   "FOX": "ValueError: no contracts with open interest >= 5",
+   "FRT": "ValueError: no contracts with open interest >= 5",
+   "HIG": "ValueError: no contracts with open interest >= 5",
+   "IEX": "ValueError: no contracts with open interest >= 5",
+   "INTC": "ValueError: no contracts with open interest >= 5",
+   "ORCL": "ValueError: no contracts with open interest >= 5"
+  },
+  "skipped": [
+   "KVUE"
+  ],
+  "last_run": "2026-12-02T04:35-05:00",
+  "minutes": 34.7
  }
 }
