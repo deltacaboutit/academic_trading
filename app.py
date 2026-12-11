@@ -603,8 +603,9 @@ with tabs[3]:
   falling price is a gain.
 * **Buy-and-hold avg** – the average {hp}-day return from simply owning the stock, measured the same way on every day.
 * **Hit rate** – the share of signals where the price moved the predicted way.
-* **p-value** – the chance of a result at least this good by luck alone (one-sided Welch t-test). Below
-  {alpha:.2f} counts as "not luck". *p (buys)* compares buy signals with buy-and-hold; *p (sells)* compares
+* **p-value** – the chance of a result at least this good by luck alone (one-sided Welch-style test with
+  Newey-West standard errors, because neighbouring {hp}-day returns overlap). Below {alpha:.2f} counts as "not luck"
+  for this one rule; the Pass rule tab also corrects for testing many rules at once (Holm). *p (buys)* compares buy signals with buy-and-hold; *p (sells)* compares
   sell signals with short-and-hold.
 * Version 1 does **not yet** run the random-price bootstrap (Framework 9, step 3), which the book found removes even
   more "significant" results. Treat a pass here as necessary, not sufficient.
@@ -657,6 +658,8 @@ with tabs[4]:
         "Rule": pt["rule"], "Signals": pt["n"], "Avg return after costs": pt["mean_net"].map(pct),
         "Buy-and-hold": pt["mean_market"].map(pct),
         "p (t-test)": pt["p"].map(lambda v: "–" if pd.isna(v) else f"{v:.3f}"),
+        "p (Holm, all rules)": (pt["p_holm"] if "p_holm" in pt else pd.Series(np.nan, index=pt.index)).map(
+            lambda v: "–" if pd.isna(v) else f"{v:.3f}"),
         "Steps 2 + 7": pt["step 2 + 7"],
         "Step 3 (random prices)": pt["bootstrap"].fillna("–") if "bootstrap" in pt else "–",
         "Verdict": pt["verdict"]}), hide_index=True, height=420)

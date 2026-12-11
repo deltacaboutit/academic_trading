@@ -188,11 +188,11 @@ def analyze(ticker: str, s: dict, refresh: bool = False, progress=None, prices=N
     a_ft, b_ft = blocks(n, s)["Final test"]
     cost1 = float(s["cost_one_way"]) + float(s["spread_one_way"])
     rc_rules = {k: v for k, v in by_rule.items() if not k.startswith("Alexander")}
-    rc = reality_check(rule_daily_excess(rc_rules, c, int(s["judge_period"]), 2 * cost1, a_ft, b_ft))
+    rc = reality_check(rule_daily_excess(rc_rules, c, int(s["judge_period"]), 2 * cost1, a_ft, b_ft, open_=o))
     fc = forecast_accuracy(sig_pat, c, a_ft, b_ft)
     fc_all = forecast_accuracy(sig_pat, c)
     robust = robustness_checks(by_rule, df, s)
-    variants = pd.DataFrame([{"variant": nm, **rating_performance(rr["rating"].to_numpy(), c, a_ft, b_ft, cost1)}
+    variants = pd.DataFrame([{"variant": nm, **rating_performance(rr["rating"].to_numpy(), c, a_ft, b_ft, cost1, open_=o)}
                              for nm, rr in (("A - official (textbook)", rating_df), ("B - LMW patterns", rating_b),
                                             ("C - both, half weight", rating_c))])
     a_tr, b_tr = blocks(n, s)["Training"]
