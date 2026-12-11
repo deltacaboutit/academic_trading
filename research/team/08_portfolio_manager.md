@@ -36,7 +36,7 @@ Outputs: `research/team/scripts/a08_out/` (`portfolio_stats.csv`, `portfolio_reg
    rule, and no rebalancing schedule. The "Watch list" tab rates a list of tickers in a table
    but does not turn it into holdings. Every back-test inside the app measures one stock at a
    time (average return per trade, or a single stock's equity curve), never a portfolio.
-2. **Equal-weighting our 513 survivors beat SPY by ≈ 5.4%/yr (2002-10 → 2026-10)**. That is
+2. **Equal-weighting our 513 survivors beat SPY by ≈ 5.4%/yr (2002-10 → 2026-11)**. That is
    mostly survivorship bias (plus the known small/value tilt of equal weighting), not skill.
    So the honest yardstick for any stock-selection rule on this data is the **equal-weight
    universe**, not SPY.
@@ -45,7 +45,7 @@ Outputs: `research/team/scripts/a08_out/` (`portfolio_stats.csv`, `portfolio_reg
    - **12-1 momentum, top decile** is the only simple rule that beat the equal-weight
      universe in all three calendar periods (+2.1, +5.8, +15.2 %/yr in Train / Validation /
      Test), but **none of these gaps is statistically significant after correcting for the 8
-     variants tried** (Holm p = 1.0, 1.0, 0.24). It had the deeper crashes (−44% in 2008,
+     variants tried** (Holm p = 1.0, 1.0, 0.27). It had the deeper crashes (−44% in 2008,
      −30% vs the universe in 2009, the classic "momentum crash"), and survivorship bias
      probably helps momentum more than any other rule (stocks added to the index after a big
      run are exactly the past winners it buys). Treat it as the best *baseline to beat*, not
@@ -55,11 +55,12 @@ Outputs: `research/team/scripts/a08_out/` (`portfolio_stats.csv`, `portfolio_reg
      same story as the earlier volatility-overlay research.
    - **52-week-high proximity** lost to the universe in every period (−5 to −10 %/yr) and had
      the highest turnover (≈ 8.7× per year one-way, ≈ 1.7%/yr in costs).
-4. **The champion rating, wrapped in two simple portfolios** (on the stocks Agent 6 had
-   finished when this ran, see §4.3): fully investing in whichever stocks are rated +1 is a
-   disaster (≈ 50× turnover per year ≈ 10%/yr in costs, Test CAGR −13%, drawdown −66%);
-   giving each stock a fixed slot and holding cash when it is not rated +1 is safe but earns
-   about the T-bill rate (≈ 12% of the time invested). Neither comes close to simply holding
+4. **The champion rating, wrapped in two simple portfolios** (503 stocks, Agent 6's
+   ratings, see §4.3): fully investing in whichever stocks are rated +1 is a disaster
+   (≈ 57× one-way turnover per year ≈ 11%/yr in costs; Test CAGR −8.1%, drawdown −50%);
+   giving each stock a fixed slot and holding cash when it is not rated +1 is safe (Test
+   drawdown −4%) but earns about the T-bill rate, because only ≈ 14% of the money is ever
+   invested. Neither comes close to simply holding
    the same stocks equally weighted. The portfolio wrapper matters a lot, but there is no
    portfolio wrapper under which the current rating adds value.
 
@@ -92,7 +93,7 @@ account.
 
 - **Data:** `price_data/*.parquet`, the 513 tickers marked EQUITY in `price_data/info.csv`
   (ETFs, the VIX and SPY excluded from selection), adjusted Open/Close, 2001-10-15 →
-  2026-10-20. One zero Open (WBD) treated as missing. SPY buy-and-hold from the same folder.
+  2026-11-04 (most stocks end 2026-10-20; after a stock's last price its return is set to 0). One zero Open (WBD) treated as missing. SPY buy-and-hold from the same folder.
   Cash rate (for Sharpe, and for cash in the champion "slot" portfolio): FRED 3-month T-bill,
   `research/raw_return_timing/data/DTB3.csv`.
 - **Eligible stocks:** a stock enters the sort once it has 253 trading days of history and a
@@ -103,11 +104,11 @@ account.
   drift with prices.
 - **Cost:** 0.10% × sum of |weight changes| at each trade (0.2% for a full round trip), so
   rebalancing drift back to equal weight is charged too.
-- **Portfolios (8 variants, + 3 champion variants):** equal-weight universe (monthly);
+- **Portfolios (8 variants, + 3 champion variants; Holm correction is over all 11 non-benchmark lines in each period):** equal-weight universe (monthly);
   top decile and top quintile, equal-weight, monthly, of 12-1 momentum, low 60-day volatility
   and 52-week-high proximity; momentum top decile rebalanced quarterly (turnover check).
 - **Periods (briefing §5):** Train 2002-10 → 2016-12 (first signal 2002-09-30), Validation
-  2017-01 → 2021-06, Test 2021-07 → 2026-10, first 20 trading days of Validation and Test
+  2017-01 → 2021-06, Test 2021-07 → 2026-11, first 20 trading days of Validation and Test
   dropped (purge). Nothing was tuned, so the periods are just three independent looks.
 - **Statistics:** daily return difference vs SPY and vs the equal-weight universe; Newey-West
   (HAC, 10 lags) t-test; Holm correction across all variants within each period.
@@ -125,32 +126,32 @@ portfolios tested in that period.
 | EW universe | Train | 17.8% | 0.85 | −53% | 0.34 | 36% | 0.07% | +7.8% | <0.001 | – | – |
 | Momentum top decile | Train | 19.6% | 0.84 | −56% | 0.35 | 372% | 0.74% | +9.9% | 0.01 | +2.1% | 1.00 |
 | Momentum top quintile | Train | 16.6% | 0.78 | −55% | 0.30 | 315% | 0.63% | +6.9% | 0.02 | −0.9% | 1.00 |
-| Low-vol top decile | Train | 10.7% | 0.78 | −38% | 0.29 | 343% | 0.69% | +0.4% | 1.00 | −7.4% | 0.06 |
-| Low-vol top quintile | Train | 10.9% | 0.75 | −42% | 0.26 | 258% | 0.52% | +0.6% | 1.00 | −7.2% | 0.03 |
+| Low-vol top decile | Train | 10.7% | 0.78 | −38% | 0.29 | 343% | 0.69% | +0.4% | 1.00 | −7.4% | 0.05 |
+| Low-vol top quintile | Train | 10.9% | 0.75 | −42% | 0.26 | 258% | 0.52% | +0.6% | 1.00 | −7.2% | 0.02 |
 | 52w-high top decile | Train | 7.7% | 0.47 | −49% | 0.16 | 865% | 1.73% | −1.9% | 1.00 | −9.7% | 0.001 |
 | 52w-high top quintile | Train | 9.8% | 0.59 | −46% | 0.21 | 641% | 1.28% | −0.0% | 1.00 | −7.8% | 0.002 |
 | Momentum decile, quarterly | Train | 16.7% | 0.73 | −59% | 0.28 | 194% | 0.39% | +7.5% | 0.09 | −0.3% | 1.00 |
 | SPY buy-and-hold | Validation | 17.6% | 0.86 | −34% | 0.52 | – | – | – | – | −3.7% | – |
-| EW universe | Validation | 21.7% | 0.99 | −38% | 0.57 | 32% | 0.06% | +3.7% | 0.73 | – | – |
-| Momentum top decile | Validation | 27.3% | 1.01 | −38% | 0.72 | 361% | 0.72% | +9.5% | 0.73 | +5.8% | 1.00 |
-| Momentum top quintile | Validation | 25.3% | 1.03 | −36% | 0.70 | 310% | 0.62% | +7.2% | 0.63 | +3.4% | 1.00 |
+| EW universe | Validation | 21.7% | 0.99 | −38% | 0.57 | 32% | 0.06% | +3.7% | 0.82 | – | – |
+| Momentum top decile | Validation | 27.3% | 1.01 | −38% | 0.72 | 361% | 0.72% | +9.5% | 0.82 | +5.8% | 1.00 |
+| Momentum top quintile | Validation | 25.3% | 1.03 | −36% | 0.70 | 310% | 0.62% | +7.2% | 0.70 | +3.4% | 1.00 |
 | Low-vol top decile | Validation | 15.2% | 0.86 | −33% | 0.47 | 400% | 0.80% | −2.6% | 1.00 | −6.3% | 1.00 |
 | Low-vol top quintile | Validation | 15.9% | 0.88 | −34% | 0.47 | 311% | 0.62% | −1.9% | 1.00 | −5.6% | 1.00 |
 | 52w-high top decile | Validation | 15.8% | 0.82 | −29% | 0.55 | 917% | 1.83% | −1.8% | 1.00 | −5.5% | 1.00 |
 | 52w-high top quintile | Validation | 16.1% | 0.84 | −32% | 0.51 | 692% | 1.38% | −1.5% | 1.00 | −5.2% | 1.00 |
-| Momentum decile, quarterly | Validation | 27.2% | 0.99 | −38% | 0.72 | 186% | 0.37% | +9.5% | 0.73 | +5.8% | 1.00 |
+| Momentum decile, quarterly | Validation | 27.2% | 0.99 | −38% | 0.72 | 186% | 0.37% | +9.5% | 0.82 | +5.8% | 1.00 |
 | SPY buy-and-hold | Test | 12.6% | 0.57 | −25% | 0.52 | – | – | – | – | −0.4% | – |
 | EW universe | Test | 13.1% | 0.61 | −21% | 0.64 | 36% | 0.07% | +0.4% | 1.00 | – | – |
-| Momentum top decile | Test | 28.9% | 0.96 | −29% | 0.99 | 343% | 0.69% | +15.6% | 0.15 | +15.2% | 0.24 |
-| Momentum top quintile | Test | 19.8% | 0.80 | −26% | 0.77 | 303% | 0.61% | +7.0% | 0.75 | +6.6% | 0.86 |
-| Low-vol top decile | Test | 7.1% | 0.32 | −15% | 0.48 | 387% | 0.77% | −5.8% | 1.00 | −6.1% | 0.88 |
-| Low-vol top quintile | Test | 7.0% | 0.32 | −16% | 0.45 | 291% | 0.58% | −5.8% | 1.00 | −6.1% | 0.86 |
-| 52w-high top decile | Test | 7.8% | 0.34 | −23% | 0.35 | 851% | 1.70% | −4.7% | 1.00 | −5.1% | 0.88 |
-| 52w-high top quintile | Test | 10.2% | 0.51 | −20% | 0.52 | 595% | 1.19% | −2.7% | 1.00 | −3.0% | 0.88 |
-| Momentum decile, quarterly | Test | 30.5% | 0.99 | −29% | 1.05 | 181% | 0.36% | +17.0% | 0.11 | +16.6% | 0.18 |
-| SPY buy-and-hold | Full 2002-10→2026-10 | 11.6% | 0.59 | −55% | 0.21 | – | – | – | – | −5.4% | – |
+| Momentum top decile | Test | 28.9% | 0.96 | −29% | 0.99 | 343% | 0.69% | +15.6% | 0.17 | +15.2% | 0.27 |
+| Momentum top quintile | Test | 19.8% | 0.80 | −26% | 0.77 | 303% | 0.61% | +7.0% | 0.80 | +6.6% | 0.72 |
+| Low-vol top decile | Test | 7.1% | 0.32 | −15% | 0.48 | 387% | 0.77% | −5.8% | 1.00 | −6.1% | 0.72 |
+| Low-vol top quintile | Test | 7.0% | 0.32 | −16% | 0.45 | 291% | 0.58% | −5.8% | 1.00 | −6.1% | 0.72 |
+| 52w-high top decile | Test | 7.8% | 0.34 | −23% | 0.35 | 851% | 1.70% | −4.7% | 1.00 | −5.1% | 0.72 |
+| 52w-high top quintile | Test | 10.2% | 0.51 | −20% | 0.52 | 595% | 1.19% | −2.7% | 1.00 | −3.0% | 0.72 |
+| Momentum decile, quarterly | Test | 30.5% | 0.99 | −29% | 1.05 | 181% | 0.36% | +17.0% | 0.12 | +16.6% | 0.20 |
+| SPY buy-and-hold | Full 2002-10→2026-11 | 11.6% | 0.59 | −55% | 0.21 | – | – | – | – | −5.4% | – |
 | EW universe | Full | 17.6% | 0.84 | −53% | 0.34 | 36% | 0.07% | +5.4% | <0.001 | – | – |
-| Momentum top decile | Full | 23.1% | 0.91 | −56% | 0.41 | 364% | 0.73% | +11.0% | <0.001 | +5.6% | 0.12 |
+| Momentum top decile | Full | 23.1% | 0.91 | −56% | 0.41 | 364% | 0.73% | +11.0% | <0.001 | +5.6% | 0.13 |
 | Low-vol top decile | Full | 10.8% | 0.71 | −38% | 0.29 | 363% | 0.73% | −1.5% | 1.00 | −6.9% | 0.01 |
 | 52w-high top decile | Full | 9.4% | 0.53 | −49% | 0.19 | 873% | 1.75% | −2.4% | 0.75 | −7.8% | 0.001 |
 
@@ -183,7 +184,48 @@ sector cap would matter. Beta to the universe: momentum 1.03, low-vol 0.55, 52-w
 
 ### 4.3 The champion rating as a portfolio
 
-CHAMPION_SECTION
+Source: Agent 6's rating files `research/team/baseline/ratings/*.parquet` (variant
+"default" of `scripts/gen_ratings.py`: `analyze()` with `DEFAULTS`, all rules voting, default
+weights), **503 of the 513 stocks** when this ran. The rating is known at the close of day t;
+positions change at the open of t+1; same cost and drift rules as above. Two wrappers:
+
+- **Fully invested in the +1 stocks:** every day, equal weight across whichever stocks are
+  rated BUY (+1); re-weight whenever that set changes (only when it changes).
+- **Fixed slot:** each of the 503 stocks owns a permanent 1/503 slot; the slot is in the stock
+  while it is rated +1 and in cash (T-bill) otherwise. This is the honest "sum of the
+  per-stock back-tests" and shows how much money the rating actually puts to work.
+- Benchmark: the same 503 stocks, equal-weight, rebalanced monthly.
+
+| Portfolio | Period | CAGR | Sharpe | Max DD | Turnover/yr | Cost/yr | Avg names | Excess vs EW | Holm p |
+|---|---|---|---|---|---|---|---|---|---|
+| Champion, fully invested in +1 | Train | 3.1% | 0.19 | −55% | 5,720% | 11.4% | 54 | −13.5% | <0.001 |
+| Champion, fixed slot + cash | Train | 2.2% | 0.35 | −10% | 440% | 0.9% | 54 | −16.2% | 0.001 |
+| EW of the same 503 stocks | Train | 17.8% | 0.85 | −53% | 36% | 0.07% | 411 | – | – |
+| Champion, fully invested in +1 | Validation | 10.9% | 0.55 | −37% | 5,517% | 11.0% | 72 | −9.3% | 0.12 |
+| Champion, fixed slot + cash | Validation | 0.8% | −0.02 | −18% | 559% | 1.1% | 72 | −20.8% | 0.03 |
+| EW of the same 503 stocks | Validation | 21.7% | 0.99 | −38% | 32% | 0.06% | 477 | – | – |
+| Champion, fully invested in +1 | Test | −8.1% | −0.60 | −50% | 5,825% | 11.6% | 67 | −20.6% | <0.001 |
+| Champion, fixed slot + cash | Test | 3.7% | 0.01 | −4% | 525% | 1.1% | 67 | −10.0% | 0.55 |
+| EW of the same 503 stocks | Test | 13.0% | 0.61 | −21% | 36% | 0.07% | 499 | – | – |
+| Champion, fully invested in +1 | Full | 2.2% | 0.12 | −55% | 5,719% | 11.4% | 60 | −14.1% | <0.001 |
+| Champion, fixed slot + cash | Full | 2.3% | 0.15 | −18% | 482% | 1.0% | 60 | −15.7% | <0.001 |
+
+Crisis returns (fully invested / slot / EW universe): 2008 −41.5% / −6.3% / −32.5%;
+2022 −27.4% / −1.4% / −10.8%; 2020 +6.7% / −8.8% / +21.4%.
+
+What this says:
+
+- On an average day only ≈ 60 of ≈ 440 eligible stocks (≈ 14%) are rated BUY, and the set
+  changes almost every day. Concentrating all money in that churning set trades the whole
+  portfolio ≈ 57 times a year one-way, so **costs alone are ≈ 11%/yr** — more than the
+  universe's whole return in the Test period. Adding the cost back, its return would be about equal to the universe's in Validation
+  and well below it in Train and Test.
+- The slot version is cheap (≈ 1%/yr cost) and very low-risk (max drawdown −4% in Test),
+  but only because ≈ 86% of the money sits in T-bills. Its Sharpe ratio is ≈ 0 out of sample:
+  the 14% that is invested earns about what cash earns, after costs.
+- Neither version beats the plain equal-weight holding of the same stocks in any period.
+  This agrees with Agent 6's per-stock baseline: the rating does not add value; a portfolio
+  wrapper can change the risk and the cost dramatically, but not the sign of the result.
 
 ## 5. What this means and a recommended framework for challengers
 
@@ -229,7 +271,9 @@ rating — not a different wrapper — is what changes the number. Recommended d
   5.4%/yr over 24 years is the clearest sign: a real equal-weight S&P 500 index has beaten
   the cap-weighted one by roughly 1–2%/yr over long periods in published data (from memory,
   not verified here; we have no equal-weight index file such as RSP). Most of the rest is
-  likely survivorship.
+  likely survivorship. Agent 1's separate check (`scripts/01_survivor_ew_vs_spy_output.txt`)
+  finds the same pattern: a gap of +10%/yr in 2002–2016 shrinking to +0.8%/yr in 2021-07 →
+  2026, as expected when the bias is largest far back in time.
 - The bias is not the same for every rule. It **favours momentum** (index additions are
   stocks that already rose) and **hurts the honesty of any bottom-fishing rule** (the stocks
   that kept falling and were delisted are missing, so buying weakness looks safe).
@@ -247,8 +291,9 @@ rating — not a different wrapper — is what changes the number. Recommended d
    but no market impact or tax is modelled. Holm p-values versus the universe are not
    significant for any rule, so the "momentum wins" reading is a point estimate, not a
    finding.
-3. **The champion section uses Agent 6's ratings as they were when I ran it** (partial
-   coverage, see §4.3) and two simple wrappers I chose; a rating built to rank stocks (rather
+3. **The champion section uses only the "default" rating variant** (all rules vote, default
+   weights; 503 stocks) — Agent 6's "passed rules + tuned weights" variant was not finished —
+   and two simple wrappers I chose; a rating built to rank stocks (rather
    than to say buy/hold/sell) might do better inside a top-N portfolio.
 
 ## 8. Testable hypotheses
@@ -286,7 +331,7 @@ filler vs the equal-weight universe, HAC/Holm. Pass: positive excess with Holm p
 ## 9. What I need from other team members
 
 - **Agent 6 (baseline/champion):** the full-universe rating files, including the continuous
-  `score` column, so H1 and H4 can be run on all stocks rather than the partial set used here.
+  `score` column, and the "passed rules + tuned weights" variant, so H1 and H4 can be run on both variants.
 - **Data agent:** any source of historical S&P 500 membership and delisted-stock prices, even
   partial, to measure the survivorship effect on the equal-weight universe and on momentum.
 - **Statistics / validation agent:** agreement on one portfolio harness (the simulator in
