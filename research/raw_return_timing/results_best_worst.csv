@@ -1,0 +1,9 @@
+rule,exposure on best 10,exposure on worst 10,exposure on best 20,exposure on worst 20,exposure on best 50,exposure on worst 50
+SMA200 (benchmark),0.0,0.2,0.0,0.25,0.12,0.42
+"Faber 8m (chosen, cash)",0.0,0.2,0.0,0.3,0.18,0.44
+"Faber10 + capit. re-entry (chosen, cash)",1.0,0.9,0.9,0.9,0.9,0.92
+"SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)",1.0,0.9,0.95,0.8,0.86,0.82
+"VolTarget lb20 x1.2 cap1 (chosen, cash)",0.5453315752531482,0.650766013229733,0.6344110611909782,0.7260935021167516,0.7425975185906205,0.8115299318920179
+"Faber 8m ->IEF (chosen, rotation)",0.0,0.2,0.0,0.3,0.18,0.44
+"VolTarget lb20 x1.2 cap2 (chosen, leverage)",0.5488892998413994,0.6869975622964948,0.6440415990586079,0.8586605976563817,0.833861727777053,1.0384886620335267
+Constant 1.5x (reference),1.5,1.5,1.5,1.5,1.5,1.5
