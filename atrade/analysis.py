@@ -56,29 +56,34 @@ def select_passed_rules(by_rule: dict, df: pd.DataFrame, s: dict, min_signals: i
 
     Chosen WITHOUT the Final test, so the rating's own final-test back-test stays out of
     sample: the pass rule of validation.pass_table (steps 2 + 7: at the judging holding
-    period, mean return after costs beats buy-and-hold with one-sided Welch p < alpha, and
-    at least `min_signals` trades) is applied to the VALIDATION block instead of the Final
+    period, mean return after costs beats buy-and-hold with the overlap-robust one-sided
+    test, Holm-corrected across the rules, and at least `min_signals` trades) is applied to
+    the VALIDATION block instead of the Final
     test. Prices and signals are cut at the start of the Final test first, so no trade or
     market return that runs into the Final test is used. The stored bootstrap (step 3) is
     not used here: it is fitted on the whole history and judged on the Final test.
     """
-    from .validation import _welch, market_returns, rule_trades
+    from .validation import _hac_welch, holm_adjust, market_returns, rule_trades
     a_v, b_v = blocks(len(df), s)["Validation"]
     pre = df.iloc[:b_v]                                  # nothing from the Final test onwards
     open_ = pre["Open"].to_numpy(float); close = pre["Close"].to_numpy(float)
     h = int(s["judge_period"]); alpha = float(s["alpha"])
     cost_rt = 2 * (float(s["cost_one_way"]) + float(s["spread_one_way"]))
-    mk = market_returns(open_, close, h)[a_v:b_v]; mk = mk[~np.isnan(mk)]
-    allowed = set()
+    mk = market_returns(open_, close, h)[a_v:b_v]; tm = np.arange(a_v, b_v)
+    ok = ~np.isnan(mk); mk = mk[ok]; tm = tm[ok]
+    cand = []                                            # (rule, p, beats market)
     for rule, sigs in by_rule.items():
         ti, gi, gross, net = rule_trades([x for x in sigs if x.idx < b_v], open_, close, h, cost_rt)
-        nt = net[(ti >= a_v) & (ti < b_v)]
+        m = (ti >= a_v) & (ti < b_v)
+        nt = net[m]
         if len(nt) < min_signals or not len(mk):
             continue
-        _, p = _welch(nt, mk)
-        if np.isfinite(p) and p < alpha and nt.mean() > mk.mean():
-            allowed.add(rule)
-    return allowed
+        _, p = _hac_welch(nt, mk, ti[m], tm, h)          # same test as validation.evaluate_rules
+        cand.append((rule, p if np.isfinite(p) else 1.0, nt.mean() > mk.mean()))
+    if not cand:
+        return set()
+    p_holm = holm_adjust([c[1] for c in cand])           # same correction as validation.pass_table
+    return {r for (r, _, beats), ph in zip(cand, p_holm) if ph < alpha and beats}
 
 
 def _market_bars(bar: str, years: int, index) -> pd.Series | None:
