@@ -82,9 +82,10 @@ DEFAULTS: dict = {
     # data. The values below are the LEAST-BAD, most stable settings found by a
     # time-split tune/test sweep over all S&P 500 stocks (see
     # results/sentiment_tuning/). IMPORTANT: even at these settings the system
-    # UNDERPERFORMS buy-and-hold in every period tested, so it is OFF by default
-    # and, when on, votes as a back-test-only "benchmark" rather than a live
-    # Buy/Sell signal. Turn it on only to experiment.
+    # UNDERPERFORMS buy-and-hold in every period tested, so it NEVER votes in
+    # the live Buy/Sell rating: it is always computed and back-tested only (a
+    # "benchmark"), whether this switch is on or off. The switch is kept for
+    # compatibility with saved settings; it does not make the system vote.
     "sp2a_extended_enable": False,
     "sp2a_vix_entry": 10.0, "sp2a_vix_exit": 2.0, "sp2a_vix_trig_long": 1, "sp2a_vix_trig_short": 10,
     "sp2a_pc_entry": 5.0,  "sp2a_pc_exit": 2.0,  "sp2a_pc_trig_long": 1,  "sp2a_pc_trig_short": 10,

@@ -13,8 +13,9 @@ Output: price_data/<TICKER>.parquet - one file per ticker, one row per trading d
     date        trading day
     Open, High, Low, Close   adjusted for splits AND dividends (what the tool analyses)
     Volume      shares traded (adjusted for splits)
-    Close_raw   the actual closing price on that day, adjusted for splits only - this is
-                the price the option strikes in the options data refer to
+    Close_raw   the closing price on that day, adjusted for splits only. Until a later split
+                it equals the price the option strikes refer to; after one it does not
+                (atrade.data.traded_closes rebuilds the actually traded close)
     Dividends   cash dividend paid that day (0 on most days)
     Splits      split ratio on a split day (0 on other days)
 and price_data/manifest.csv - one line per ticker: first and last date, number of days,

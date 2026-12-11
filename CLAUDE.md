@@ -33,13 +33,23 @@ books plus PatternFinder. The engine lives in `atrade/`, one file per "Framework
 
 ## Research findings
 
+- **Accuracy review + raw-return timing study (Dec 2026) → `research/`.**
+  `research/ACCURACY_REVIEW.md` lists the engine's accuracy issues and what was fixed.
+  `research/raw_return_timing/FINDINGS.md`: no long-only cash or bond-rotation timing
+  rule beat buy-and-hold on raw return out of sample (Reality Check p ≈ 0.8–0.9);
+  leverage beat it only through the leverage itself. Nothing there is wired in.
+- **Forward indicators have little real skill.** Scored honestly (only on fresh
+  10-day highs/lows, one calendar cut with a purge), top AUC ≈ 0.53 and bottom
+  ≈ 0.51 vs a trivial baseline of ≈ 0.51; the old 0.87–0.90 was mostly the label's
+  own definition. See README §2a.
+
 - **Framework 6 (sentiment) tuning study → `results/sentiment_tuning/FINDINGS.md`.**
   Tuned the Squeeze Play II-A entry threshold, exit threshold and long/short
   price-trigger days (`sp2a_entry`, `sp2a_exit`, `sp2a_trig_long`, `sp2a_trig_short`
   in config.py) on long-history market-wide sentiment (VIX and the Cboe equity
   put/call ratio). **No setting beat buy-and-hold in or out of sample.** The
-  extended system this produced is off by default (`sp2a_extended_enable`) and,
-  when on, is back-tested only (does not vote). Full tables are in that folder.
+  extended system this produced is back-tested only and **never votes**
+  (`sp2a_extended_enable` no longer changes that). Full tables are in that folder.
 - **Other volatility indices** (`results/sentiment_tuning/alt_indices_scan.csv`,
   summarised in FINDINGS.md): the same sweep on VXN, VXO, VXV, VXD, RVX, VVIX, OVX,
   GVZ, the VXN−VIX spread and the VXV/VIX term structure — none beats buy-and-hold.

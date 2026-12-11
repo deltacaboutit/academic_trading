@@ -123,6 +123,11 @@ TWIN_NOTE = ("Each real pattern trade is compared with 200 pretend trades on the
              "from the same month as one group, because they share the same market moves.")
 
 
+SURVIVORSHIP_NOTE = ("Survivorship bias: the stocks are today's S&P 500, so companies that failed, were bought out or "
+                     "left the index are missing. That flatters buy-and-hold and makes bottom patterns look more reliable "
+                     "than they were.")
+
+
 def pct(x, digits=1):
     return "–" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x * 100:+.{digits}f}%"
 
@@ -289,7 +294,8 @@ with tabs[0]:
         st.subheader("[GEX] Gamma levels — information only")
         g1, g2, g3 = st.columns(3)
         g1.metric("Put wall", lvl("put_wall_price")); g2.metric("Gamma flip", lvl("gex_flip")); g3.metric("Call wall", lvl("call_wall_price"))
-        st.caption(f"Levels from {df.index[k]:%d %b %Y}; % is the distance from today's close. GEX is not in either book, so it "
+        st.caption(f"Levels from {df.index[k]:%d %b %Y}, converted from strike dollars to the same split- and dividend-adjusted "
+                   "prices as the chart; % is the distance from today's close. GEX is not in either book, so it "
                    "has no vote in the rating; its signals are tested on the Back-test tab (rules starting with [GEX]).")
 
     ms = cached_market_stress()
@@ -603,8 +609,9 @@ with tabs[3]:
   falling price is a gain.
 * **Buy-and-hold avg** – the average {hp}-day return from simply owning the stock, measured the same way on every day.
 * **Hit rate** – the share of signals where the price moved the predicted way.
-* **p-value** – the chance of a result at least this good by luck alone (one-sided Welch t-test). Below
-  {alpha:.2f} counts as "not luck". *p (buys)* compares buy signals with buy-and-hold; *p (sells)* compares
+* **p-value** – the chance of a result at least this good by luck alone (one-sided Welch-style test with
+  Newey-West standard errors, because neighbouring {hp}-day returns overlap). Below {alpha:.2f} counts as "not luck"
+  for this one rule; the Pass rule tab also corrects for testing many rules at once (Holm). *p (buys)* compares buy signals with buy-and-hold; *p (sells)* compares
   sell signals with short-and-hold.
 * Version 1 does **not yet** run the random-price bootstrap (Framework 9, step 3), which the book found removes even
   more "significant" results. Treat a pass here as necessary, not sufficient.
@@ -657,6 +664,8 @@ with tabs[4]:
         "Rule": pt["rule"], "Signals": pt["n"], "Avg return after costs": pt["mean_net"].map(pct),
         "Buy-and-hold": pt["mean_market"].map(pct),
         "p (t-test)": pt["p"].map(lambda v: "–" if pd.isna(v) else f"{v:.3f}"),
+        "p (Holm, all rules)": (pt["p_holm"] if "p_holm" in pt else pd.Series(np.nan, index=pt.index)).map(
+            lambda v: "–" if pd.isna(v) else f"{v:.3f}"),
         "Steps 2 + 7": pt["step 2 + 7"],
         "Step 3 (random prices)": pt["bootstrap"].fillna("–") if "bootstrap" in pt else "–",
         "Verdict": pt["verdict"]}), hide_index=True, height=420)
@@ -845,6 +854,7 @@ with tabs[8]:
         st.write(f"Research run of **{info['stocks']} stocks**, {info['created']}. "
                  + ("Split by exchange." if info.get("exchange_split") else
                     "No exchange split yet (run download_info_windows.bat)."))
+        st.caption(SURVIVORSHIP_NOTE)
         tw = load_json("tuned_weights.json")
         st.subheader("Framework 7 – tuned rating weights")
         if tw and tw.get("tuned"):
@@ -963,7 +973,8 @@ with tabs[7]:
                 rows.append({"Rule": rule, "Stocks tested": N_, "Beat buy-and-hold": x_, "Method": bt["method"],
                              "z": None if np.isnan(bt["z"]) else round(bt["z"], 2), "p-value": round(bt["p"], 3)})
             st.dataframe(pd.DataFrame(rows).sort_values("p-value"), hide_index=True)
-            st.caption("For fewer than 30 stocks the exact binomial probability is used instead of the z-score.")
+            st.caption("For fewer than 30 stocks the exact binomial probability is used instead of the z-score. "
+                       + SURVIVORSHIP_NOTE)
 
 # ========================================================= OPTIONS DATA ====
 with tabs[9]:
@@ -1076,7 +1087,8 @@ with tabs[11]:
                                                         f"sentiment {_tw['w_sentiment']}, cut-off {_tw['cutoff']}"
                                                         if _tw else "No research run yet."))
             onlyp = st.checkbox("Use only rules that passed the back-test on this stock", bool(S["only_passed_rules"]),
-                                help="Framework 9's pass rule. Note: this uses the final-test results, so the rating's own back-test is no longer a clean test.")
+                                help="Framework 9's pass rule (steps 2 + 7), judged on the validation period only - the data before the "
+                                     "final test - so the rating's own final-test back-test stays out of sample.")
         with a2:
             st.markdown("**Signals (Frameworks 3–5)**")
             ftype = st.selectbox("False-signal filter", ["time", "price", "wholeday", "none"],
@@ -1213,22 +1225,30 @@ with tabs[14]:
         st.markdown(f"**{est['ticker']}** · close **{est['close']:.2f}** on {est['asof']} · currently in **{state_name}**")
 
         c1, c2, c3 = st.columns(3)
+        def _tb_metric(card, title):
+            # Off a "candidate" day (not a fresh 10-day closing high/low) a top/bottom is
+            # impossible by definition, so show ~0% and say why instead of a model number.
+            if not card.get("candidate", True) and np.isfinite(card.get("prob", np.nan)):
+                st.metric(title, "≈0%")
+                st.caption(card.get("note", ""))
+                return
+            lift = f"{card['lift']:.1f}× normal" if np.isfinite(card.get("lift", np.nan)) else ""
+            st.metric(title, _p(card["prob"]), lift, delta_color="off")
+            if np.isfinite(card.get("base_rate", np.nan)):
+                st.caption(f"{card.get('note', '')} Normal rate: {_p(card['base_rate'], 1)}")
+            for r in card["reasons"]:
+                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            wf = card.get("walk_forward") or {}
+            if wf.get("auc") is not None and wf.get("baseline_auc") is not None:
+                st.markdown(f"<span class='small-note'>⚠ Weak: in testing its score (AUC) was "
+                            f"{wf['auc']:.2f}, against {wf['baseline_auc']:.2f} for a trivial one-clue rule "
+                            f"(0.50 = pure guessing). Treat it as background only.</span>",
+                            unsafe_allow_html=True)
+
         with c1:
-            tp = est["top"]
-            lift = f"{tp['lift']:.1f}× normal" if np.isfinite(tp.get("lift", np.nan)) else ""
-            st.metric("Top risk (next ~20 days)", _p(tp["prob"]), lift, delta_color="off")
-            if np.isfinite(tp.get("base_rate", np.nan)):
-                st.caption(f"Normal rate: {_p(tp['base_rate'], 1)}")
-            for r in tp["reasons"]:
-                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            _tb_metric(est["top"], "Top risk (next ~20 days)")
         with c2:
-            bp = est["bottom"]
-            lift = f"{bp['lift']:.1f}× normal" if np.isfinite(bp.get("lift", np.nan)) else ""
-            st.metric("Bottom chance (next ~20 days)", _p(bp["prob"]), lift, delta_color="off")
-            if np.isfinite(bp.get("base_rate", np.nan)):
-                st.caption(f"Normal rate: {_p(bp['base_rate'], 1)}")
-            for r in bp["reasons"]:
-                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            _tb_metric(est["bottom"], "Bottom chance (next ~20 days)")
         with c3:
             cont = est["continuation"]
             if "continue" in cont:
@@ -1336,11 +1356,21 @@ with tabs[14]:
                 "relative strength and correlation. Each is standardised using only its own past, so nothing peeks "
                 "ahead.\n\n"
                 "**Models.** A logistic regression (a standard method that weighs the clues into a probability) is "
-                "trained pooled across many stocks, because real tops and bottoms are rare. It is tested "
-                "walk-forward (train on the early years, test on later years the model never saw). In that test the "
-                "top and bottom models reached an AUC near 0.86–0.91 and fired 5–8× more often on real tops/bottoms "
-                "than the base rate; the continuation model showed almost no edge, which matches the research "
-                "finding that trend-continuation is very hard to predict.\n\n"
+                "trained pooled across many stocks, because real tops and bottoms are rare. A top needs today's close "
+                "to be above the previous 10 closes (a fresh 10-day high), and that half is already visible on the "
+                "day — so the top model is trained and judged **only on fresh 10-day highs** (the bottom model only "
+                "on fresh 10-day lows), and answers: *given a fresh high, will it turn out to be the top?* On any "
+                "other day the chance is about 0 by definition.\n\n"
+                "**How well they work.** Tested walk-forward on ~500 stocks: trained on data before one calendar "
+                "date (April 2019) for every stock, with the last 40 days before it left out so no answer leaks "
+                "across, and judged on 2019 onward. AUC is a score from 0.5 (pure guessing) to 1 (perfect). "
+                "Top model: AUC **0.53**, against **0.51** for the trivial rule \"how far is today above the last "
+                "10 closes\"; its top 10% of days were real tops 17.9% of the time against a normal 14.5% "
+                "(1.2×; the trivial rule: 1.1×). Bottom model: AUC **0.51**, the same as the trivial rule — "
+                "**no real edge**. Trend continuation: AUC **0.53** (trivial rule 0.51) — a small edge, mostly "
+                "from the market's own trend. An earlier version quoted AUC 0.87–0.91 for tops and bottoms; that "
+                "number came almost entirely from the \"fresh 10-day high\" part of the definition (the trivial "
+                "rule alone scored about 0.91–0.94 that way), not from forecasting skill.\n\n"
                 "**Options history is short** (a few months), so the options clues are a thin, best-effort layer "
                 "today and will strengthen as more data is collected. This is a research tool, not financial advice.")
     st.info(DISCLAIMER)

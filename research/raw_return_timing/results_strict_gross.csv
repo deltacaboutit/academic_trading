@@ -1,0 +1,25 @@
+rule,version,OOS CAGR,excess_CAGR
+SMA200 (benchmark),"net, cash earns T-bill",0.10790071430621828,-0.04280701361446204
+SMA200 (benchmark),"net, cash earns 0%",0.10361029882934325,-0.04709742909133707
+SMA200 (benchmark),"gross (no costs), T-bill",0.11373148034315372,-0.0369762475775266
+"Faber 8m (chosen, cash)","net, cash earns T-bill",0.10700975298410165,-0.043697974936578676
+"Faber 8m (chosen, cash)","net, cash earns 0%",0.10225585558031569,-0.04845187234036463
+"Faber 8m (chosen, cash)","gross (no costs), T-bill",0.10886838638579732,-0.041839341534883
+"Faber10 + capit. re-entry (chosen, cash)","net, cash earns T-bill",0.10817880225153775,-0.04252892566914257
+"Faber10 + capit. re-entry (chosen, cash)","net, cash earns 0%",0.105984511354976,-0.04472321656570433
+"Faber10 + capit. re-entry (chosen, cash)","gross (no costs), T-bill",0.11028142825217002,-0.0404262996685103
+"SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)","net, cash earns T-bill",0.1722419892048832,0.021534261284202882
+"SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)","net, cash earns 0%",0.17006921221882432,0.019361484298143994
+"SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)","gross (no costs), T-bill",0.1776712822278752,0.02696355430719488
+"VolTarget lb20 x1.2 cap1 (chosen, cash)","net, cash earns T-bill",0.13744975659850178,-0.013257971322178541
+"VolTarget lb20 x1.2 cap1 (chosen, cash)","net, cash earns 0%",0.13682844324872656,-0.013879284671953762
+"VolTarget lb20 x1.2 cap1 (chosen, cash)","gross (no costs), T-bill",0.13810139628899787,-0.012606331631682455
+"Faber 8m ->IEF (chosen, rotation)","net, cash earns T-bill",0.10599707516493417,-0.04471065275574615
+"Faber 8m ->IEF (chosen, rotation)","net, cash earns 0%",0.10599707516493417,-0.04471065275574615
+"Faber 8m ->IEF (chosen, rotation)","gross (no costs), T-bill",0.10971492822264506,-0.040992799698035265
+"VolTarget lb20 x1.2 cap2 (chosen, leverage)","net, cash earns T-bill",0.18726490301127385,0.03655717509059353
+"VolTarget lb20 x1.2 cap2 (chosen, leverage)","net, cash earns 0%",0.18662247167001,0.03591474374932968
+"VolTarget lb20 x1.2 cap2 (chosen, leverage)","gross (no costs), T-bill",0.1934911307328686,0.04278340281218829
+Constant 1.5x (reference),"net, cash earns T-bill",0.1978909851037005,0.04718325718302019
+Constant 1.5x (reference),"net, cash earns 0%",0.1978909851037005,0.04718325718302019
+Constant 1.5x (reference),"gross (no costs), T-bill",0.1978909851037005,0.04718325718302019

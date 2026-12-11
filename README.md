@@ -66,13 +66,40 @@ its averages, RSI and Bollinger position, momentum divergence, volume climaxes a
 levels (call/put walls, gamma flip, put/call ratios, implied volatility, VIX), and sector/market relative strength and
 correlation — each standardised using only its own past so nothing peeks ahead. A logistic regression (a standard
 method that weighs the clues into a probability) is trained **pooled across many stocks**, because real tops and bottoms
-are rare, and tested **walk-forward** (trained on early years, judged on later years it never saw).
+are rare.
 
-**How well they work (walk-forward, ~200 stocks).** The top and bottom models reach an AUC near **0.87–0.90** and, when
-they fire, flag real tops/bottoms about **5–7× more often than the base rate**. The **trend-continuation model shows
-almost no edge** (AUC ≈ 0.52) — honestly reported, and in line with the research finding that trend continuation is very
-hard to predict. The options clues are a thin, best-effort layer today because only a few months of options history
-exist; they will strengthen as more is collected. **This is a research tool, not financial advice.**
+**Only "candidate" days are judged.** A top must close above the previous 10 closes *and* the next 10. The first half
+is already visible on the day, so a model judged on every day looks brilliant just by noticing "today is a fresh
+10-day high" — that is the label's own definition, not a forecast. So the top model is trained and tested **only on
+days at a fresh 10-day closing high**, and the bottom model only on fresh 10-day lows. It answers: *given a fresh
+high, will it turn out to be the top?* On any other day the Forward tab shows the chance as about 0% and says why
+("not at a fresh 10-day high"), because a top is impossible there by definition. About 14% of fresh 10-day highs
+become confirmed tops and about 21% of fresh 10-day lows become confirmed bottoms (on all days the rate is ~3%).
+
+**How they are tested.** Walk-forward with **one calendar cut date for every stock** (April 2019 — the date 70% of
+the way through all trading dates): trained on days before it, judged on days from it onward, which the model never
+saw. The last 40 trading days before the cut (20 for trend continuation) are left out of training, because their
+answers depend on prices after the cut. The sector fund used in the clues is also chosen from pre-cut prices only.
+
+**How well they work (walk-forward, 505 stocks, tested 2019 onward).** Two measures. *AUC* is a score from 0.5 (pure
+guessing) to 1 (perfect) for how well the model ranks real events above non-events. *Lift* is how many times more
+often the model's top 10% of days turned out to be real events than the normal rate. Each model is set against a
+**trivial baseline** on the same days: for tops, how far today's close is above the highest of the last 10 closes
+(for bottoms, the mirror); for trend continuation, the untrained pressure gauge.
+
+| Indicator | Normal rate (test) | Model AUC | Baseline AUC | Model lift (top 10%) | Baseline lift |
+| --- | --- | --- | --- | --- | --- |
+| Top (on fresh 10-day highs) | 14.5% | 0.53 | 0.51 | 1.2× | 1.1× |
+| Bottom (on fresh 10-day lows) | 20.5% | 0.51 | 0.51 | 1.0× | 1.0× |
+| Trend reverses (vs continues) | 49.5% | 0.53 | 0.51 | 1.2× | 1.0× |
+
+In plain words: **none of the three has much real forecasting skill.** The top model is only slightly better than
+the trivial rule, the bottom model is no better at all, and trend continuation has a small edge that comes mostly
+from the market's own trend. An earlier version of this section quoted AUC 0.87–0.90 and 5–7× lift for tops and
+bottoms. That number was judged on every day and with a train/test split that let the same market years appear in
+both parts; almost all of it came from the "fresh 10-day high" part of the definition (the trivial rule alone scored
+about 0.91–0.94 that way), not from forecasting. The options clues are a thin, best-effort layer today because only a
+few months of options history exist. **This is a research tool, not financial advice.**
 
 **Training the models.** The app loads the saved models from `results/forward_*.json`. To rebuild them:
 
@@ -80,6 +107,9 @@ exist; they will strengthen as more is collected. **This is a research tool, not
 ATRADE_OFFLINE=1 python -m atrade.forward_backtest --save          # all stocks + all history, scorecard, saves models
 ATRADE_OFFLINE=1 python -m atrade.forward_backtest --limit 40      # quick scorecard on 40 stocks, no save
 ```
+
+Options: `--cut-date YYYY-MM-DD` (or `--split-frac 0.7`) sets the calendar cut; `--jobs 4` loads stocks in parallel
+(the full `--save` run then takes about 7 minutes on 4 cores). The scorecard prints model and baseline side by side.
 
 `--save` trains on the whole universe by default (the shipped models must see every
 stock); a plain run without `--save` samples 120 stocks for a quick scorecard. Pass
@@ -226,6 +256,8 @@ The rules use **yesterday's** levels, because today's levels are only known afte
 
 #### How the GEX levels are calculated (mixed method, decided 2026-10-21)
 
+*Price basis.* The levels are calculated in real strike dollars, but the charts and rules use prices adjusted for dividends and splits. Before any comparison, the flip and walls are converted to the adjusted basis (multiplied by adjusted close ÷ actually traded close for that day); a day where this factor is unknown gets no level. The Forward tab's option clues still use the unconverted levels until its models are next retrained.
+
 GEX (gamma exposure) estimates how much hedging options market makers must do as the price moves. It is calculated
 from every contract with an expiry up to 90 days out and open interest of at least 5:
 
@@ -266,7 +298,7 @@ about 10–20 minutes. Tickers that fail are retried once automatically. At the 
 
 | File | Contents |
 | --- | --- |
-| `price_data/<TICKER>.parquet` | One row per trading day. Open, High, Low and Close are adjusted for splits and dividends (what the tool analyses). Volume, `Close_raw` (the real closing price, which the option strikes refer to), Dividends and Splits. |
+| `price_data/<TICKER>.parquet` | One row per trading day. Open, High, Low and Close are adjusted for splits and dividends (what the tool analyses). Volume, `Close_raw` (the closing price adjusted for splits only — after a later split it is NOT the price the option strikes referred to; `atrade.data.traded_closes` rebuilds that), Dividends and Splits. |
 | `price_data/manifest.csv` | One line per ticker: first and last day, number of days, quick data checks, and any download error. |
 
 The data serves as real test data, so the rules can be checked on real prices instead of simulated ones. The tool
@@ -288,7 +320,7 @@ and git keeps the old copies (about 100 MB each time). To fetch only tickers tha
 | 6 Sentiment | 5 / 21 / 50 / 100 oscillators; Squeeze Play I, Squeeze Play II A and B, Tsunami, and the fast volatility swing; extreme readings measured against the record so far. |
 | 7 Rating | Weights 0.35 / 0.40 / 0.25, the ±0.40 rule with the 2-of-3 and veto conditions, the strong-trend context check, the 2-day confirmation, and the reasons for every rating. |
 | 8 Trade plan | Table 5.3 targets and time limits; stop after 2 closes back across the broken line or a 4% loss; entry at the next open; early close on an opposite signal. |
-| 9 Validation | 60/20/20 time split; one-sided Welch t-tests against buy-and-hold (buys, sells, buy-minus-sell); 0.05% commission plus 0.05% half-spread per trade; hit rates; pattern outcomes; the Bernoulli test across stocks. |
+| 9 Validation | 60/20/20 time split; one-sided tests against buy-and-hold (buys, sells, buy-minus-sell) with Newey–West standard errors, so overlapping h-day returns are not counted as independent, and a Holm correction across all the rules on a stock; 0.05% commission plus 0.05% half-spread per trade; hit rates; pattern outcomes; the Bernoulli test across stocks. |
 
 ### Version 2
 
@@ -344,8 +376,8 @@ These are labelled "tool choice" in the code, so they are easy to find and chang
 14. **LMW directions.** A pattern gets a vote only if the pooled training-data tests find it informative; the vote follows the direction its returns lean. Until the research run has set them, HS/IHS/DTOP/DBOT use their usual directions in the shadow ratings and the rest are information-only. A directed pattern votes when the close breaks its outer boundary within 20 days.
 15. **DTW threshold.** The book's threshold of 15 comes from its S&P 500 example; real two-month queries often have no match that close. So the panel also lists the 10 closest non-overlapping matches, marked "closest".
 16. **Forecast accuracy** divides prices by the break-day close, so patterns from different stocks and years can be pooled.
-17. **Reality Check / SPA** use each rule's daily return over buy-and-hold (positions held for the judging period, costs on changes), close to close.
-18. **Weight tuning** maximises the average, across stocks, of each rating trade's return after costs minus buy-and-hold, on the training period. The weights step by 0.1 and the cut-off is chosen from 0.3, 0.4 and 0.5.
+17. **Reality Check / SPA** use each rule's daily return over buy-and-hold (positions held for the judging period, costs on changes). A rule enters at the next day's open: the overnight move after the signal belongs to the old position. The rating-variants table uses the same timing.
+18. **Weight tuning** maximises the average, across stocks, of each rating trade's return after costs minus buy-and-hold, on the training period. Training, validation and final test are the same calendar dates for every stock (a stock listed late simply has less training data), so no stock's training period overlaps another's final test. *Use only rules that passed* picks rules on the validation period, never the final test. All pooled results use today's S&P 500 members, so companies that failed or left the index are missing (survivorship bias), which flatters buy-and-hold. The weights step by 0.1 and the cut-off is chosen from 0.3, 0.4 and 0.5.
 19. **Broken artificial histories are redrawn.** For a stock with a huge one-day crash and very persistent volatility (for example FISV under GARCH-M), an artificial history can occasionally spiral until its price reaches zero or infinity. That history is thrown away and a new one drawn, and the count is shown on the Validation tab. The research run uses only `price_data/` (including `^VIX`), and a stock that still fails is listed under "Stocks that failed" rather than stopping its batch.
 20. **The seven added patterns** (from PatternFinder 2.5; the book has no rules for them, so each rule names its source in `atrade/patterns.py`):
     - **Triangles and rectangles** use five alternating turning points, as in Lo, Mamaysky & Wang (2000), with a window of 7 days (the same as wedges). A side counts as "flat" when its points are within 4% of each other, the same tolerance as triple tops. Ascending triangles may only break up, and descending triangles only down. Symmetrical triangles and rectangles may break either way. A triangle must break between half and three-quarters of the way to its apex, the point where its two lines meet (Edwards & Magee). The target is the pattern's height at its widest part, measured from the broken line.
