@@ -1,0 +1,10 @@
+{
+ "tickers": 516,
+ "tickers_whose_late_tsunami_signals_change": 149,
+ "late_tsunami_signals_raw": 239,
+ "late_tsunami_signals_cleaned": 190,
+ "median_abs_gap_in_final_21_50_oscillator_pct_points": 9.230983794679002,
+ "p90_abs_gap_final_oscillator": 33.50003713281009,
+ "pc_volume_on_truncated_days_vs_own_median_median": 1.386327503974563,
+ "avg_iv_on_broken_days_vs_own_median_median": 1.8668455546510065
+}
