@@ -1,0 +1,1917 @@
+ticker,rule,votes,n_all,n_buy,n_sell,n_Training,n_Validation,n_Final test
+ALGN,MA crossover 10/50,True,132,67,65,84,24,24
+ALGN,MACD 12/26/9,True,446,224,222,271,89,86
+ALGN,Momentum 12/9,True,850,428,422,514,166,170
+ALGN,Breakout 20-day,True,366,214,152,201,85,80
+ALGN,Breakout 50-day,True,247,152,95,129,65,53
+ALGN,Price vs SMA 10,True,805,419,386,513,135,157
+ALGN,Price vs SMA 50,True,270,134,136,174,35,61
+ALGN,Price vs SMA 200,True,110,57,53,74,14,22
+ALGN,RSI 14,True,405,188,217,240,74,91
+ALGN,Bollinger 20/2.0,True,322,148,174,214,57,51
+ALGN,ROC 12,True,261,139,122,136,61,64
+ALGN,Support bounce,True,12,12,0,10,0,2
+ALGN,Resistance bounce,True,12,0,12,6,0,6
+ALGN,Inverse head-and-shoulders,True,9,9,0,6,1,2
+ALGN,Rounding top,True,27,0,27,16,6,5
+ALGN,Rounding bottom,True,28,28,0,17,6,5
+ALGN,Symmetrical triangle,True,1,1,0,1,0,0
+ALGN,Ascending triangle,True,3,3,0,3,0,0
+ALGN,Rectangle,True,9,4,5,5,3,1
+ALGN,Head-and-shoulders top,True,6,0,6,4,1,1
+ALGN,Island top,True,2,0,2,2,0,0
+ALGN,Descending triangle,True,2,0,2,1,0,1
+ALGN,Double bottom,True,8,8,0,6,1,1
+ALGN,Bull pennant,True,2,2,0,2,0,0
+ALGN,Double top,True,9,0,9,3,0,6
+ALGN,Island bottom,True,2,2,0,1,1,0
+ALGN,Bear flag,True,2,0,2,1,0,1
+ALGN,Bull flag,True,4,4,0,2,1,1
+ALGN,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+ALGN,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+ALGN,Tsunami (stock P/C),True,1,0,1,0,0,1
+ALGN,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+ALGN,Squeeze Play II-B (VIX 50/100),True,87,35,52,57,14,16
+ALGN,Fast volatility swing (VIX),True,724,368,356,425,154,145
+ALGN,"Squeeze Play II-A (VIX, tuned)",False,42,36,6,24,12,6
+ALGN,Alexander 5% filter,False,651,326,325,414,98,139
+ALGN,[GEX] Put-wall hold,False,12,12,0,0,0,12
+ALGN,[GEX] Call-wall rejection,False,5,0,5,0,0,5
+ALGN,[GEX] Flip cross,False,15,7,8,0,0,15
+ALGN,[LMW] TTOP,False,10,0,10,7,2,1
+ALGN,[LMW] DTOP-LMW,False,19,19,0,13,5,1
+ALGN,[LMW] BTOP,False,9,0,9,6,2,1
+ALGN,[LMW] DBOT-LMW,False,10,0,10,7,1,2
+ALGN,[LMW] TBOT,False,10,10,0,7,3,0
+ALGN,[LMW] HS-LMW,False,9,0,9,8,1,0
+ALGN,[LMW] IHS-LMW,False,9,9,0,5,3,1
+ALGN,[LMW] BBOT,False,8,8,0,7,1,0
+ALGN,[LMW] RBOT,False,1,0,1,1,0,0
+ALGN,[LMW] RTOP,False,4,0,4,2,1,1
+AIG,MA crossover 10/50,True,161,80,81,84,34,43
+AIG,MACD 12/26/9,True,476,243,233,285,85,106
+AIG,Momentum 12/9,True,885,436,449,508,178,199
+AIG,Breakout 20-day,True,389,226,163,231,81,77
+AIG,Breakout 50-day,True,243,142,101,147,52,44
+AIG,Price vs SMA 10,True,810,419,391,465,170,175
+AIG,Price vs SMA 50,True,321,165,156,169,66,86
+AIG,Price vs SMA 200,True,150,80,70,75,28,47
+AIG,RSI 14,True,398,163,235,241,78,79
+AIG,Bollinger 20/2.0,True,263,129,134,151,58,54
+AIG,ROC 12,True,282,149,133,161,65,56
+AIG,Resistance bounce,True,62,0,62,20,25,17
+AIG,Support bounce,True,97,97,0,24,35,38
+AIG,Rounding top,True,25,0,25,14,9,2
+AIG,Rectangle,True,34,21,13,16,10,8
+AIG,Descending triangle,True,3,0,3,2,0,1
+AIG,Inverse head-and-shoulders,True,14,14,0,9,2,3
+AIG,Double bottom,True,10,10,0,4,2,4
+AIG,Double top,True,5,0,5,2,2,1
+AIG,Triple top,True,4,0,4,2,1,1
+AIG,Bear flag,True,1,0,1,1,0,0
+AIG,Bull flag,True,2,2,0,2,0,0
+AIG,Head-and-shoulders top,True,9,0,9,5,2,2
+AIG,Rounding bottom,True,25,25,0,14,5,6
+AIG,Cup and handle,True,2,2,0,2,0,0
+AIG,Island bottom,True,5,5,0,3,1,1
+AIG,Island top,True,5,0,5,4,0,1
+AIG,Bear pennant,True,2,0,2,1,0,1
+AIG,Bull pennant,True,2,2,0,2,0,0
+AIG,Ascending triangle,True,4,4,0,2,0,2
+AIG,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+AIG,Tsunami (stock P/C),True,1,0,1,0,0,1
+AIG,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+AIG,Squeeze Play II-B (stock IV),True,1,0,1,0,0,1
+AIG,Squeeze Play II-B (VIX 50/100),True,89,34,55,55,17,17
+AIG,Fast volatility swing (VIX),True,724,368,356,425,154,145
+AIG,"Squeeze Play II-A (VIX, tuned)",False,29,27,2,17,8,4
+AIG,Alexander 5% filter,False,458,229,229,298,84,76
+AIG,[GEX] Put-wall hold,False,15,15,0,0,0,15
+AIG,[GEX] Call-wall rejection,False,11,0,11,0,0,11
+AIG,[GEX] Flip cross,False,8,5,3,0,0,8
+AIG,[LMW] RBOT,False,8,0,8,5,1,2
+AIG,[LMW] DBOT-LMW,False,20,0,20,12,7,1
+AIG,[LMW] HS-LMW,False,23,0,23,11,5,7
+AIG,[LMW] DTOP-LMW,False,18,18,0,6,6,6
+AIG,[LMW] BTOP,False,6,0,6,4,2,0
+AIG,[LMW] BBOT,False,4,4,0,2,2,0
+AIG,[LMW] RTOP,False,19,0,19,12,4,3
+AIG,[LMW] IHS-LMW,False,13,13,0,7,4,2
+AIG,[LMW] TTOP,False,11,0,11,6,2,3
+AIG,[LMW] TBOT,False,10,10,0,5,3,2
+APH,MA crossover 10/50,True,157,78,79,91,31,35
+APH,MACD 12/26/9,True,459,229,230,275,83,101
+APH,Momentum 12/9,True,854,435,419,520,161,173
+APH,Breakout 20-day,True,423,286,137,237,92,94
+APH,Breakout 50-day,True,278,216,62,150,62,66
+APH,Price vs SMA 10,True,812,427,385,500,153,159
+APH,Price vs SMA 50,True,324,164,160,204,57,63
+APH,Price vs SMA 200,True,118,64,54,64,24,30
+APH,RSI 14,True,447,147,300,273,87,87
+APH,Bollinger 20/2.0,True,259,119,140,156,56,47
+APH,ROC 12,True,328,167,161,177,68,83
+APH,Resistance bounce,True,18,0,18,18,0,0
+APH,Support bounce,True,9,9,0,9,0,0
+APH,Head-and-shoulders top,True,7,0,7,2,2,3
+APH,Bull flag,True,5,5,0,2,3,0
+APH,Rounding bottom,True,24,24,0,15,1,8
+APH,Rectangle,True,22,14,8,17,3,2
+APH,Double bottom,True,8,8,0,6,1,1
+APH,Ascending triangle,True,3,3,0,2,1,0
+APH,Rounding top,True,26,0,26,13,10,3
+APH,Double top,True,3,0,3,3,0,0
+APH,Bear flag,True,1,0,1,1,0,0
+APH,Island bottom,True,7,7,0,2,2,3
+APH,Inverse head-and-shoulders,True,9,9,0,6,3,0
+APH,Descending triangle,True,1,0,1,1,0,0
+APH,Island top,True,9,0,9,2,3,4
+APH,Bear pennant,True,1,0,1,0,0,1
+APH,Bull pennant,True,1,1,0,0,0,1
+APH,Triple bottom,True,1,1,0,0,0,1
+APH,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+APH,Tsunami (stock P/C),True,1,1,0,0,0,1
+APH,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+APH,Squeeze Play II-B (VIX 50/100),True,96,42,54,63,14,19
+APH,Fast volatility swing (VIX),True,724,368,356,425,154,145
+APH,"Squeeze Play II-A (VIX, tuned)",False,33,29,4,20,9,4
+APH,Alexander 5% filter,False,350,175,175,227,53,70
+APH,[GEX] Put-wall hold,False,2,2,0,0,0,2
+APH,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+APH,[GEX] Flip cross,False,6,3,3,0,0,6
+APH,[LMW] BTOP,False,5,0,5,2,1,2
+APH,[LMW] DTOP-LMW,False,28,28,0,15,9,4
+APH,[LMW] IHS-LMW,False,22,22,0,13,6,3
+APH,[LMW] TTOP,False,8,0,8,6,1,1
+APH,[LMW] RBOT,False,3,0,3,2,1,0
+APH,[LMW] HS-LMW,False,18,0,18,10,4,4
+APH,[LMW] RTOP,False,9,0,9,6,3,0
+APH,[LMW] TBOT,False,10,10,0,5,4,1
+APH,[LMW] DBOT-LMW,False,11,0,11,6,1,4
+APH,[LMW] BBOT,False,6,6,0,1,3,2
+AZO,MA crossover 10/50,True,159,80,79,93,27,39
+AZO,MACD 12/26/9,True,478,244,234,286,100,92
+AZO,Momentum 12/9,True,860,427,433,539,150,171
+AZO,Breakout 20-day,True,387,246,141,228,83,76
+AZO,Breakout 50-day,True,245,174,71,152,53,40
+AZO,Price vs SMA 10,True,794,418,376,490,145,159
+AZO,Price vs SMA 50,True,307,155,152,174,50,83
+AZO,Price vs SMA 200,True,138,70,68,90,20,28
+AZO,RSI 14,True,425,161,264,257,86,82
+AZO,Bollinger 20/2.0,True,262,131,131,157,53,52
+AZO,ROC 12,True,286,130,156,165,64,57
+AZO,Resistance bounce,True,22,0,22,13,8,1
+AZO,Support bounce,True,32,32,0,15,16,1
+AZO,Cup and handle,True,1,1,0,1,0,0
+AZO,Rounding top,True,34,0,34,21,9,4
+AZO,Rounding bottom,True,28,28,0,15,6,7
+AZO,Ascending triangle,True,2,2,0,1,0,1
+AZO,Head-and-shoulders top,True,6,0,6,4,1,1
+AZO,Rectangle,True,38,19,19,18,10,10
+AZO,Inverse head-and-shoulders,True,12,12,0,6,3,3
+AZO,Double bottom,True,10,10,0,3,3,4
+AZO,Bull flag,True,2,2,0,1,0,1
+AZO,Island bottom,True,2,2,0,2,0,0
+AZO,Triple bottom,True,3,3,0,2,1,0
+AZO,Triple top,True,2,0,2,2,0,0
+AZO,Island top,True,1,0,1,0,1,0
+AZO,Double top,True,3,0,3,0,1,2
+AZO,Bull pennant,True,1,1,0,0,1,0
+AZO,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+AZO,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+AZO,Squeeze Play II-B (VIX 50/100),True,84,37,47,54,14,16
+AZO,Fast volatility swing (VIX),True,724,368,356,425,154,145
+AZO,"Squeeze Play II-A (VIX, tuned)",False,29,25,4,16,7,6
+AZO,Alexander 5% filter,False,289,145,144,163,53,73
+AZO,[GEX] Put-wall hold,False,9,9,0,0,0,9
+AZO,[GEX] Call-wall rejection,False,5,0,5,0,0,5
+AZO,[GEX] Flip cross,False,7,3,4,0,0,7
+AZO,[LMW] HS-LMW,False,19,0,19,10,3,6
+AZO,[LMW] DTOP-LMW,False,24,24,0,15,2,7
+AZO,[LMW] DBOT-LMW,False,25,0,25,16,2,7
+AZO,[LMW] TBOT,False,7,7,0,6,1,0
+AZO,[LMW] BBOT,False,5,5,0,4,0,1
+AZO,[LMW] RTOP,False,8,0,8,6,1,1
+AZO,[LMW] RBOT,False,5,0,5,3,0,2
+AZO,[LMW] BTOP,False,5,0,5,4,1,0
+AZO,[LMW] IHS-LMW,False,21,21,0,13,4,4
+AZO,[LMW] TTOP,False,6,0,6,3,1,2
+BRO,MA crossover 10/50,True,159,80,79,101,30,28
+BRO,MACD 12/26/9,True,455,229,226,278,92,85
+BRO,Momentum 12/9,True,862,422,440,533,172,157
+BRO,Breakout 20-day,True,369,232,137,217,75,77
+BRO,Breakout 50-day,True,232,167,65,123,59,50
+BRO,Price vs SMA 10,True,806,414,392,501,157,148
+BRO,Price vs SMA 50,True,319,167,152,209,64,46
+BRO,Price vs SMA 200,True,140,68,72,105,11,24
+BRO,RSI 14,True,390,159,231,235,79,76
+BRO,Bollinger 20/2.0,True,260,127,133,149,59,52
+BRO,ROC 12,True,292,138,154,169,48,75
+BRO,Support bounce,True,36,36,0,29,0,7
+BRO,Resistance bounce,True,36,0,36,31,4,1
+BRO,Rounding top,True,20,0,20,10,2,8
+BRO,Island top,True,7,0,7,5,1,1
+BRO,Rounding bottom,True,21,21,0,12,4,5
+BRO,Island bottom,True,3,3,0,3,0,0
+BRO,Cup and handle,True,2,2,0,1,0,1
+BRO,Double top,True,3,0,3,2,0,1
+BRO,Bull pennant,True,3,3,0,1,2,0
+BRO,Head-and-shoulders top,True,6,0,6,4,0,2
+BRO,Rectangle,True,21,9,12,13,3,5
+BRO,Inverse head-and-shoulders,True,5,5,0,4,1,0
+BRO,Bull flag,True,4,4,0,2,1,1
+BRO,Triple top,True,2,0,2,2,0,0
+BRO,Falling wedge,True,1,1,0,1,0,0
+BRO,Double bottom,True,4,4,0,0,0,4
+BRO,Triple bottom,True,1,1,0,0,0,1
+BRO,Bear flag,True,1,0,1,0,0,1
+BRO,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+BRO,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+BRO,Tsunami (stock P/C),True,1,1,0,0,0,1
+BRO,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+BRO,Squeeze Play II-B (VIX 50/100),True,81,37,44,48,14,19
+BRO,Fast volatility swing (VIX),True,724,368,356,424,155,145
+BRO,"Squeeze Play II-A (VIX, tuned)",False,40,35,5,25,10,5
+BRO,Alexander 5% filter,False,275,138,137,167,44,64
+BRO,[GEX] Put-wall hold,False,6,6,0,0,0,6
+BRO,[GEX] Call-wall rejection,False,2,0,2,0,0,2
+BRO,[GEX] Flip cross,False,2,1,1,0,0,2
+BRO,[LMW] IHS-LMW,False,22,22,0,15,4,3
+BRO,[LMW] DBOT-LMW,False,20,0,20,15,4,1
+BRO,[LMW] BBOT,False,6,6,0,3,1,2
+BRO,[LMW] DTOP-LMW,False,47,47,0,23,17,7
+BRO,[LMW] HS-LMW,False,24,0,24,15,5,4
+BRO,[LMW] RBOT,False,8,0,8,7,0,1
+BRO,[LMW] TTOP,False,7,0,7,5,1,1
+BRO,[LMW] RTOP,False,10,0,10,5,3,2
+BRO,[LMW] TBOT,False,10,10,0,5,5,0
+BRO,[LMW] BTOP,False,6,0,6,3,2,1
+CHD,MA crossover 10/50,True,163,83,80,98,32,33
+CHD,MACD 12/26/9,True,485,236,249,290,103,92
+CHD,Momentum 12/9,True,890,435,455,524,184,182
+CHD,Breakout 20-day,True,355,238,117,219,67,69
+CHD,Breakout 50-day,True,233,174,59,144,46,43
+CHD,Price vs SMA 10,True,820,433,387,487,177,156
+CHD,Price vs SMA 50,True,321,163,158,187,69,65
+CHD,Price vs SMA 200,True,148,78,70,71,42,35
+CHD,RSI 14,True,378,141,237,233,72,73
+CHD,Bollinger 20/2.0,True,294,141,153,170,66,58
+CHD,ROC 12,True,292,143,149,169,66,57
+CHD,Support bounce,True,31,31,0,12,0,19
+CHD,Resistance bounce,True,23,0,23,5,0,18
+CHD,Rectangle,True,34,20,14,17,5,12
+CHD,Bull flag,True,5,5,0,4,0,1
+CHD,Double bottom,True,2,2,0,1,0,1
+CHD,Rounding top,True,14,0,14,8,5,1
+CHD,Rounding bottom,True,22,22,0,16,1,5
+CHD,Double top,True,1,0,1,1,0,0
+CHD,Cup and handle,True,1,1,0,1,0,0
+CHD,Bear flag,True,1,0,1,1,0,0
+CHD,Triple top,True,2,0,2,1,0,1
+CHD,Head-and-shoulders top,True,6,0,6,4,1,1
+CHD,Island bottom,True,2,2,0,1,0,1
+CHD,Inverse head-and-shoulders,True,14,14,0,5,4,5
+CHD,Descending triangle,True,1,0,1,1,0,0
+CHD,Ascending triangle,True,1,1,0,1,0,0
+CHD,Triple bottom,True,1,1,0,1,0,0
+CHD,Rising wedge,True,1,0,1,0,1,0
+CHD,Bull pennant,True,1,1,0,0,0,1
+CHD,Island top,True,1,0,1,0,0,1
+CHD,Squeeze Play I (equity P/C),True,1,1,0,0,0,1
+CHD,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+CHD,Tsunami (stock P/C),True,1,0,1,0,0,1
+CHD,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+CHD,Squeeze Play II-B (VIX 50/100),True,80,33,47,50,13,17
+CHD,Fast volatility swing (VIX),True,724,368,356,425,154,145
+CHD,"Squeeze Play II-A (VIX, tuned)",False,34,32,2,17,11,6
+CHD,Alexander 5% filter,False,207,104,103,118,42,47
+CHD,[GEX] Put-wall hold,False,11,11,0,0,0,11
+CHD,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+CHD,[GEX] Flip cross,False,1,0,1,0,0,1
+CHD,[LMW] TBOT,False,13,13,0,8,3,2
+CHD,[LMW] DTOP-LMW,False,50,50,0,22,12,16
+CHD,[LMW] RBOT,False,7,0,7,4,1,2
+CHD,[LMW] RTOP,False,16,0,16,9,6,1
+CHD,[LMW] IHS-LMW,False,40,40,0,21,8,11
+CHD,[LMW] BTOP,False,5,0,5,4,1,0
+CHD,[LMW] DBOT-LMW,False,18,0,18,12,6,0
+CHD,[LMW] HS-LMW,False,17,0,17,6,6,5
+CHD,[LMW] TTOP,False,5,0,5,2,3,0
+CHD,[LMW] BBOT,False,5,5,0,3,0,2
+CINF,MA crossover 10/50,True,161,81,80,97,31,33
+CINF,MACD 12/26/9,True,465,236,229,276,88,101
+CINF,Momentum 12/9,True,904,466,438,542,180,182
+CINF,Breakout 20-day,True,347,218,129,209,78,60
+CINF,Breakout 50-day,True,236,160,76,140,54,42
+CINF,Price vs SMA 10,True,852,435,417,509,169,174
+CINF,Price vs SMA 50,True,331,172,159,194,73,64
+CINF,Price vs SMA 200,True,168,86,82,92,41,35
+CINF,RSI 14,True,371,143,228,207,77,87
+CINF,Bollinger 20/2.0,True,294,142,152,160,69,65
+CINF,ROC 12,True,312,150,162,186,51,75
+CINF,Support bounce,True,76,76,0,45,13,18
+CINF,Resistance bounce,True,73,0,73,49,6,18
+CINF,Rounding bottom,True,21,21,0,13,5,3
+CINF,Ascending triangle,True,4,4,0,3,1,0
+CINF,Bear flag,True,3,0,3,2,1,0
+CINF,Rounding top,True,21,0,21,13,4,4
+CINF,Rectangle,True,34,23,11,23,6,5
+CINF,Bull flag,True,2,2,0,1,0,1
+CINF,Inverse head-and-shoulders,True,8,8,0,4,1,3
+CINF,Triple top,True,2,0,2,1,1,0
+CINF,Head-and-shoulders top,True,6,0,6,4,0,2
+CINF,Island top,True,4,0,4,1,2,1
+CINF,Double bottom,True,6,6,0,4,1,1
+CINF,Double top,True,1,0,1,0,1,0
+CINF,Descending triangle,True,1,0,1,0,0,1
+CINF,Bull pennant,True,2,2,0,0,0,2
+CINF,Island bottom,True,1,1,0,0,0,1
+CINF,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+CINF,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+CINF,Squeeze Play II-B (VIX 50/100),True,85,37,48,52,14,19
+CINF,Fast volatility swing (VIX),True,724,368,356,425,154,145
+CINF,"Squeeze Play II-A (VIX, tuned)",False,38,36,2,22,11,5
+CINF,Alexander 5% filter,False,268,134,134,140,62,66
+CINF,[GEX] Put-wall hold,False,6,6,0,0,0,6
+CINF,[GEX] Call-wall rejection,False,13,0,13,0,0,13
+CINF,[GEX] Flip cross,False,1,0,1,0,0,1
+CINF,[LMW] HS-LMW,False,28,0,28,15,6,7
+CINF,[LMW] IHS-LMW,False,36,36,0,21,5,10
+CINF,[LMW] DTOP-LMW,False,49,49,0,29,8,12
+CINF,[LMW] TTOP,False,13,0,13,5,3,5
+CINF,[LMW] TBOT,False,11,11,0,8,2,1
+CINF,[LMW] RBOT,False,12,0,12,7,2,3
+CINF,[LMW] BTOP,False,6,0,6,4,0,2
+CINF,[LMW] RTOP,False,21,0,21,17,2,2
+CINF,[LMW] DBOT-LMW,False,18,0,18,10,4,4
+CINF,[LMW] BBOT,False,5,5,0,2,2,1
+CL,MA crossover 10/50,True,184,93,91,117,32,35
+CL,MACD 12/26/9,True,461,230,231,288,92,81
+CL,Momentum 12/9,True,888,442,446,520,184,184
+CL,Breakout 20-day,True,365,224,141,204,74,87
+CL,Breakout 50-day,True,230,157,73,125,46,59
+CL,Price vs SMA 10,True,809,424,385,493,166,150
+CL,Price vs SMA 50,True,350,184,166,220,65,65
+CL,Price vs SMA 200,True,184,91,93,102,35,47
+CL,RSI 14,True,388,158,230,226,75,87
+CL,Bollinger 20/2.0,True,274,122,152,173,56,45
+CL,ROC 12,True,306,155,151,174,64,68
+CL,Support bounce,True,99,99,0,42,36,21
+CL,Resistance bounce,True,81,0,81,28,36,17
+CL,Rectangle,True,34,18,16,20,8,6
+CL,Rounding top,True,23,0,23,16,4,3
+CL,Rounding bottom,True,21,21,0,8,8,5
+CL,Falling wedge,True,1,1,0,1,0,0
+CL,Bull flag,True,3,3,0,2,1,0
+CL,Inverse head-and-shoulders,True,7,7,0,4,3,0
+CL,Head-and-shoulders top,True,6,0,6,4,1,1
+CL,Bear flag,True,1,0,1,1,0,0
+CL,Island bottom,True,5,5,0,4,1,0
+CL,Triple bottom,True,3,3,0,2,1,0
+CL,Double bottom,True,4,4,0,1,1,2
+CL,Island top,True,3,0,3,0,2,1
+CL,Triple top,True,1,0,1,0,1,0
+CL,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+CL,Tsunami (stock P/C),True,1,0,1,0,0,1
+CL,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+CL,Squeeze Play II-B (VIX 50/100),True,85,36,49,52,16,17
+CL,Fast volatility swing (VIX),True,724,368,356,425,154,145
+CL,"Squeeze Play II-A (VIX, tuned)",False,31,27,4,18,8,5
+CL,Alexander 5% filter,False,194,97,97,115,38,41
+CL,[GEX] Put-wall hold,False,7,7,0,0,0,7
+CL,[GEX] Call-wall rejection,False,14,0,14,0,0,14
+CL,[GEX] Flip cross,False,19,10,9,0,0,19
+CL,[LMW] DBOT-LMW,False,26,0,26,12,10,4
+CL,[LMW] HS-LMW,False,27,0,27,17,4,6
+CL,[LMW] DTOP-LMW,False,48,48,0,25,22,1
+CL,[LMW] IHS-LMW,False,35,35,0,23,8,4
+CL,[LMW] TBOT,False,10,10,0,10,0,0
+CL,[LMW] BBOT,False,8,8,0,4,3,1
+CL,[LMW] RTOP,False,25,0,25,12,8,5
+CL,[LMW] RBOT,False,18,0,18,8,5,5
+CL,[LMW] BTOP,False,4,0,4,2,1,1
+CL,[LMW] TTOP,False,9,0,9,6,2,1
+CRL,MA crossover 10/50,True,166,83,83,103,29,34
+CRL,MACD 12/26/9,True,442,220,222,264,83,95
+CRL,Momentum 12/9,True,845,408,437,522,159,164
+CRL,Breakout 20-day,True,371,232,139,213,77,81
+CRL,Breakout 50-day,True,243,161,82,138,51,54
+CRL,Price vs SMA 10,True,794,422,372,506,134,154
+CRL,Price vs SMA 50,True,333,165,168,197,68,68
+CRL,Price vs SMA 200,True,165,87,78,83,42,40
+CRL,RSI 14,True,422,153,269,251,84,87
+CRL,Bollinger 20/2.0,True,261,133,128,148,58,55
+CRL,ROC 12,True,322,161,161,199,48,75
+CRL,Resistance bounce,True,44,0,44,35,0,9
+CRL,Support bounce,True,63,63,0,47,3,13
+CRL,Rounding top,True,31,0,31,23,4,4
+CRL,Rounding bottom,True,27,27,0,15,6,6
+CRL,Rectangle,True,27,17,10,17,4,6
+CRL,Double top,True,8,0,8,3,1,4
+CRL,Triple bottom,True,3,3,0,3,0,0
+CRL,Double bottom,True,7,7,0,5,1,1
+CRL,Head-and-shoulders top,True,9,0,9,2,2,5
+CRL,Cup and handle,True,1,1,0,1,0,0
+CRL,Bull flag,True,4,4,0,3,1,0
+CRL,Island bottom,True,2,2,0,1,0,1
+CRL,Island top,True,3,0,3,1,1,1
+CRL,Inverse head-and-shoulders,True,7,7,0,3,2,2
+CRL,Ascending triangle,True,2,2,0,1,1,0
+CRL,Bull pennant,True,2,2,0,0,2,0
+CRL,Bear flag,True,2,0,2,0,1,1
+CRL,Tsunami (stock P/C),True,1,1,0,0,0,1
+CRL,Squeeze Play II-B (VIX 50/100),True,86,36,50,56,14,16
+CRL,Fast volatility swing (VIX),True,724,368,356,425,154,145
+CRL,"Squeeze Play II-A (VIX, tuned)",False,32,27,5,21,6,5
+CRL,Alexander 5% filter,False,376,188,188,194,71,111
+CRL,[GEX] Put-wall hold,False,7,7,0,0,0,7
+CRL,[GEX] Call-wall rejection,False,12,0,12,0,0,12
+CRL,[GEX] Flip cross,False,1,0,1,0,0,1
+CRL,[LMW] DBOT-LMW,False,20,0,20,11,3,6
+CRL,[LMW] DTOP-LMW,False,38,38,0,25,9,4
+CRL,[LMW] BBOT,False,8,8,0,8,0,0
+CRL,[LMW] HS-LMW,False,22,0,22,15,4,3
+CRL,[LMW] BTOP,False,9,0,9,6,1,2
+CRL,[LMW] TTOP,False,11,0,11,6,2,3
+CRL,[LMW] IHS-LMW,False,26,26,0,18,6,2
+CRL,[LMW] RTOP,False,6,0,6,5,0,1
+CRL,[LMW] TBOT,False,8,8,0,6,1,1
+CRL,[LMW] RBOT,False,2,0,2,2,0,0
+COO,MA crossover 10/50,True,166,85,81,91,37,38
+COO,MACD 12/26/9,True,454,230,224,271,99,84
+COO,Momentum 12/9,True,823,400,423,516,163,144
+COO,Breakout 20-day,True,376,210,166,217,74,85
+COO,Breakout 50-day,True,247,147,100,148,51,48
+COO,Price vs SMA 10,True,790,394,396,475,150,165
+COO,Price vs SMA 50,True,311,150,161,168,76,67
+COO,Price vs SMA 200,True,124,61,63,57,31,36
+COO,RSI 14,True,393,155,238,241,77,75
+COO,Bollinger 20/2.0,True,276,134,142,168,54,54
+COO,ROC 12,True,301,153,148,149,73,79
+COO,Resistance bounce,True,59,0,59,25,5,29
+COO,Support bounce,True,59,59,0,9,13,37
+COO,Rounding top,True,35,0,35,15,7,13
+COO,Double bottom,True,10,10,0,5,3,2
+COO,Rounding bottom,True,25,25,0,16,5,4
+COO,Cup and handle,True,3,3,0,1,0,2
+COO,Island bottom,True,6,6,0,2,2,2
+COO,Inverse head-and-shoulders,True,8,8,0,3,3,2
+COO,Ascending triangle,True,1,1,0,1,0,0
+COO,Rectangle,True,15,9,6,12,2,1
+COO,Head-and-shoulders top,True,9,0,9,5,2,2
+COO,Bull flag,True,4,4,0,2,2,0
+COO,Double top,True,7,0,7,3,1,3
+COO,Bear flag,True,2,0,2,1,0,1
+COO,Descending triangle,True,1,0,1,1,0,0
+COO,Island top,True,2,0,2,1,1,0
+COO,Triple top,True,4,0,4,2,0,2
+COO,Bull pennant,True,1,1,0,0,1,0
+COO,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+COO,Tsunami (stock P/C),True,1,0,1,0,0,1
+COO,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+COO,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+COO,Squeeze Play II-B (VIX 50/100),True,82,34,48,52,14,16
+COO,Fast volatility swing (VIX),True,724,368,356,425,154,145
+COO,"Squeeze Play II-A (VIX, tuned)",False,38,34,4,23,10,5
+COO,Alexander 5% filter,False,349,175,174,206,62,81
+COO,[GEX] Put-wall hold,False,9,9,0,0,0,9
+COO,[GEX] Call-wall rejection,False,7,0,7,0,0,7
+COO,[GEX] Flip cross,False,4,2,2,0,0,4
+COO,[LMW] TBOT,False,13,13,0,9,3,1
+COO,[LMW] TTOP,False,6,0,6,4,2,0
+COO,[LMW] HS-LMW,False,22,0,22,14,2,6
+COO,[LMW] BTOP,False,6,0,6,6,0,0
+COO,[LMW] IHS-LMW,False,23,23,0,13,6,4
+COO,[LMW] DTOP-LMW,False,23,23,0,18,5,0
+COO,[LMW] RTOP,False,9,0,9,6,1,2
+COO,[LMW] BBOT,False,4,4,0,4,0,0
+COO,[LMW] RBOT,False,5,0,5,4,0,1
+COO,[LMW] DBOT-LMW,False,21,0,21,12,8,1
+CTSH,MA crossover 10/50,True,144,71,73,83,31,30
+CTSH,MACD 12/26/9,True,446,221,225,283,81,82
+CTSH,Momentum 12/9,True,859,422,437,515,176,168
+CTSH,Breakout 20-day,True,368,235,133,216,70,82
+CTSH,Breakout 50-day,True,221,159,62,128,42,51
+CTSH,Price vs SMA 10,True,820,412,408,501,172,147
+CTSH,Price vs SMA 50,True,279,138,141,175,57,47
+CTSH,Price vs SMA 200,True,124,60,64,71,27,26
+CTSH,RSI 14,True,405,159,246,256,70,79
+CTSH,Bollinger 20/2.0,True,253,120,133,149,56,48
+CTSH,ROC 12,True,292,155,137,163,55,74
+CTSH,Support bounce,True,73,73,0,6,24,43
+CTSH,Resistance bounce,True,63,0,63,6,18,39
+CTSH,Inverse head-and-shoulders,True,11,11,0,7,3,1
+CTSH,Double top,True,3,0,3,3,0,0
+CTSH,Rounding top,True,33,0,33,16,10,7
+CTSH,Island bottom,True,7,7,0,4,1,2
+CTSH,Rounding bottom,True,20,20,0,12,4,4
+CTSH,Double bottom,True,7,7,0,6,0,1
+CTSH,Bear flag,True,3,0,3,3,0,0
+CTSH,Rectangle,True,21,15,6,13,5,3
+CTSH,Head-and-shoulders top,True,5,0,5,2,1,2
+CTSH,Bull flag,True,3,3,0,2,1,0
+CTSH,Island top,True,4,0,4,3,1,0
+CTSH,Bear pennant,True,1,0,1,1,0,0
+CTSH,Ascending triangle,True,1,1,0,0,0,1
+CTSH,Triple top,True,1,0,1,0,0,1
+CTSH,Descending triangle,True,2,0,2,0,0,2
+CTSH,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+CTSH,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+CTSH,Tsunami (stock P/C),True,1,0,1,0,0,1
+CTSH,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+CTSH,Squeeze Play II-B (VIX 50/100),True,92,37,55,60,17,15
+CTSH,Fast volatility swing (VIX),True,724,368,356,425,154,145
+CTSH,"Squeeze Play II-A (VIX, tuned)",False,39,34,5,25,10,4
+CTSH,Alexander 5% filter,False,425,213,212,303,54,68
+CTSH,[GEX] Put-wall hold,False,4,4,0,0,0,4
+CTSH,[GEX] Call-wall rejection,False,9,0,9,0,0,9
+CTSH,[GEX] Flip cross,False,12,5,7,0,0,12
+CTSH,[LMW] DTOP-LMW,False,28,28,0,13,8,7
+CTSH,[LMW] IHS-LMW,False,18,18,0,10,6,2
+CTSH,[LMW] BBOT,False,4,4,0,2,1,1
+CTSH,[LMW] DBOT-LMW,False,26,0,26,18,2,6
+CTSH,[LMW] HS-LMW,False,24,0,24,14,6,4
+CTSH,[LMW] RTOP,False,13,0,13,3,6,4
+CTSH,[LMW] TTOP,False,8,0,8,6,2,0
+CTSH,[LMW] TBOT,False,11,11,0,8,2,1
+CTSH,[LMW] BTOP,False,5,0,5,2,2,1
+CTSH,[LMW] RBOT,False,5,0,5,2,2,1
+D,MA crossover 10/50,True,183,91,92,110,38,35
+D,MACD 12/26/9,True,480,244,236,297,85,98
+D,Momentum 12/9,True,901,448,453,538,183,180
+D,Breakout 20-day,True,366,227,139,209,79,78
+D,Breakout 50-day,True,216,157,59,127,48,41
+D,Price vs SMA 10,True,876,450,426,524,184,168
+D,Price vs SMA 50,True,373,193,180,225,66,82
+D,Price vs SMA 200,True,161,86,75,75,53,33
+D,RSI 14,True,371,139,232,214,82,75
+D,Bollinger 20/2.0,True,263,122,141,158,48,57
+D,ROC 12,True,335,166,169,196,74,65
+D,Support bounce,True,127,127,0,36,41,50
+D,Resistance bounce,True,101,0,101,13,20,68
+D,Rounding bottom,True,24,24,0,17,4,3
+D,Rounding top,True,15,0,15,8,1,6
+D,Rectangle,True,33,26,7,16,12,5
+D,Double top,True,2,0,2,2,0,0
+D,Inverse head-and-shoulders,True,13,13,0,5,8,0
+D,Bull flag,True,5,5,0,4,1,0
+D,Island top,True,4,0,4,3,0,1
+D,Head-and-shoulders top,True,11,0,11,9,0,2
+D,Double bottom,True,5,5,0,3,1,1
+D,Triple bottom,True,2,2,0,2,0,0
+D,Island bottom,True,2,2,0,1,0,1
+D,Cup and handle,True,1,1,0,0,1,0
+D,Bull pennant,True,1,1,0,0,1,0
+D,Bear flag,True,1,0,1,0,0,1
+D,Triple top,True,1,0,1,0,0,1
+D,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+D,Squeeze Play I (market P/C - open-interest substitute),False,1,0,1,0,0,1
+D,Tsunami (stock P/C),True,1,1,0,0,0,1
+D,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+D,Squeeze Play II-B (VIX 50/100),True,87,35,52,53,16,18
+D,Fast volatility swing (VIX),True,724,368,356,425,154,145
+D,"Squeeze Play II-A (VIX, tuned)",False,35,34,1,19,10,6
+D,Alexander 5% filter,False,221,111,110,116,40,65
+D,[GEX] Put-wall hold,False,4,4,0,0,0,4
+D,[GEX] Call-wall rejection,False,4,0,4,0,0,4
+D,[GEX] Flip cross,False,2,1,1,0,0,2
+D,[LMW] IHS-LMW,False,36,36,0,20,11,5
+D,[LMW] HS-LMW,False,35,0,35,23,6,6
+D,[LMW] RTOP,False,21,0,21,11,6,4
+D,[LMW] TTOP,False,13,0,13,10,2,1
+D,[LMW] TBOT,False,12,12,0,9,2,1
+D,[LMW] DTOP-LMW,False,67,67,0,41,17,9
+D,[LMW] DBOT-LMW,False,22,0,22,14,5,3
+D,[LMW] RBOT,False,15,0,15,11,2,2
+D,[LMW] BTOP,False,9,0,9,5,3,1
+D,[LMW] BBOT,False,7,7,0,5,2,0
+DGX,MA crossover 10/50,True,159,79,80,94,29,36
+DGX,MACD 12/26/9,True,412,205,207,248,79,85
+DGX,Momentum 12/9,True,856,429,427,516,168,172
+DGX,Breakout 20-day,True,364,219,145,204,88,72
+DGX,Breakout 50-day,True,223,146,77,128,59,36
+DGX,Price vs SMA 10,True,789,405,384,479,150,160
+DGX,Price vs SMA 50,True,313,155,158,185,59,69
+DGX,Price vs SMA 200,True,124,66,58,79,20,25
+DGX,RSI 14,True,412,169,243,243,81,88
+DGX,Bollinger 20/2.0,True,290,134,156,173,61,56
+DGX,ROC 12,True,290,134,156,165,57,68
+DGX,Support bounce,True,128,128,0,102,5,21
+DGX,Resistance bounce,True,95,0,95,64,5,26
+DGX,Rounding bottom,True,37,37,0,22,6,9
+DGX,Ascending triangle,True,3,3,0,3,0,0
+DGX,Island top,True,7,0,7,4,1,2
+DGX,Double top,True,3,0,3,2,0,1
+DGX,Double bottom,True,7,7,0,4,0,3
+DGX,Island bottom,True,3,3,0,3,0,0
+DGX,Rounding top,True,24,0,24,13,8,3
+DGX,Head-and-shoulders top,True,5,0,5,4,1,0
+DGX,Rectangle,True,22,15,7,11,4,7
+DGX,Cup and handle,True,4,4,0,3,0,1
+DGX,Bull flag,True,4,4,0,4,0,0
+DGX,Inverse head-and-shoulders,True,4,4,0,2,2,0
+DGX,Triple top,True,1,0,1,0,0,1
+DGX,Descending triangle,True,1,0,1,0,0,1
+DGX,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+DGX,Tsunami (stock P/C),True,1,1,0,0,0,1
+DGX,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+DGX,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+DGX,Squeeze Play II-B (VIX 50/100),True,81,35,46,48,16,17
+DGX,Fast volatility swing (VIX),True,724,368,356,425,154,145
+DGX,"Squeeze Play II-A (VIX, tuned)",False,37,31,6,23,9,5
+DGX,Alexander 5% filter,False,287,144,143,181,47,59
+DGX,[GEX] Put-wall hold,False,4,4,0,0,0,4
+DGX,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+DGX,[GEX] Flip cross,False,6,3,3,0,0,6
+DGX,[LMW] BBOT,False,7,7,0,3,1,3
+DGX,[LMW] TBOT,False,10,10,0,7,1,2
+DGX,[LMW] DTOP-LMW,False,29,29,0,21,5,3
+DGX,[LMW] TTOP,False,5,0,5,4,1,0
+DGX,[LMW] HS-LMW,False,28,0,28,17,9,2
+DGX,[LMW] IHS-LMW,False,33,33,0,23,2,8
+DGX,[LMW] DBOT-LMW,False,23,0,23,12,3,8
+DGX,[LMW] RBOT,False,8,0,8,6,1,1
+DGX,[LMW] RTOP,False,14,0,14,9,4,1
+DGX,[LMW] BTOP,False,8,0,8,1,3,4
+DTE,MA crossover 10/50,True,169,85,84,103,28,38
+DTE,MACD 12/26/9,True,470,232,238,282,93,95
+DTE,Momentum 12/9,True,884,436,448,505,201,178
+DTE,Breakout 20-day,True,365,250,115,212,73,80
+DTE,Breakout 50-day,True,224,170,54,129,53,42
+DTE,Price vs SMA 10,True,814,418,396,484,162,168
+DTE,Price vs SMA 50,True,363,183,180,222,64,77
+DTE,Price vs SMA 200,True,129,66,63,93,9,27
+DTE,RSI 14,True,369,126,243,206,85,78
+DTE,Bollinger 20/2.0,True,262,124,138,159,45,58
+DTE,ROC 12,True,307,149,158,178,59,70
+DTE,Resistance bounce,True,58,0,58,28,1,29
+DTE,Support bounce,True,46,46,0,29,4,13
+DTE,Rectangle,True,30,25,5,17,9,4
+DTE,Inverse head-and-shoulders,True,7,7,0,3,2,2
+DTE,Rounding bottom,True,21,21,0,13,4,4
+DTE,Rounding top,True,15,0,15,7,4,4
+DTE,Ascending triangle,True,1,1,0,1,0,0
+DTE,Head-and-shoulders top,True,5,0,5,4,0,1
+DTE,Double bottom,True,5,5,0,3,0,2
+DTE,Double top,True,3,0,3,3,0,0
+DTE,Triple top,True,2,0,2,2,0,0
+DTE,Triple bottom,True,1,1,0,1,0,0
+DTE,Island top,True,1,0,1,1,0,0
+DTE,Island bottom,True,2,2,0,1,0,1
+DTE,Bear flag,True,2,0,2,1,0,1
+DTE,Bull pennant,True,2,2,0,0,2,0
+DTE,Bear pennant,True,1,0,1,0,0,1
+DTE,Squeeze Play I (market P/C - open-interest substitute),False,1,0,1,0,0,1
+DTE,Tsunami (stock P/C),True,1,0,1,0,0,1
+DTE,Squeeze Play II-B (VIX 50/100),True,83,36,47,52,13,18
+DTE,Fast volatility swing (VIX),True,724,368,356,425,154,145
+DTE,"Squeeze Play II-A (VIX, tuned)",False,28,26,2,14,9,5
+DTE,Alexander 5% filter,False,234,117,117,141,50,43
+DTE,[GEX] Put-wall hold,False,4,4,0,0,0,4
+DTE,[GEX] Call-wall rejection,False,4,0,4,0,0,4
+DTE,[GEX] Flip cross,False,1,1,0,0,0,1
+DTE,[LMW] IHS-LMW,False,38,38,0,25,7,6
+DTE,[LMW] HS-LMW,False,22,0,22,11,7,4
+DTE,[LMW] DBOT-LMW,False,22,0,22,15,4,3
+DTE,[LMW] BTOP,False,7,0,7,4,1,2
+DTE,[LMW] DTOP-LMW,False,50,50,0,37,9,4
+DTE,[LMW] RTOP,False,11,0,11,4,3,4
+DTE,[LMW] TBOT,False,15,15,0,9,4,2
+DTE,[LMW] TTOP,False,9,0,9,6,0,3
+DTE,[LMW] BBOT,False,4,4,0,2,1,1
+DTE,[LMW] RBOT,False,5,0,5,2,2,1
+ED,MA crossover 10/50,True,156,79,77,91,30,35
+ED,MACD 12/26/9,True,447,223,224,263,93,91
+ED,Momentum 12/9,True,862,432,430,505,184,173
+ED,Breakout 20-day,True,364,229,135,212,75,77
+ED,Breakout 50-day,True,219,156,63,132,43,44
+ED,Price vs SMA 10,True,814,430,384,494,162,158
+ED,Price vs SMA 50,True,307,160,147,177,60,70
+ED,Price vs SMA 200,True,217,111,106,106,54,57
+ED,RSI 14,True,366,141,225,211,71,84
+ED,Bollinger 20/2.0,True,246,118,128,153,49,44
+ED,ROC 12,True,298,137,161,174,58,66
+ED,Resistance bounce,True,45,0,45,24,9,12
+ED,Support bounce,True,70,70,0,37,19,14
+ED,Rounding bottom,True,24,24,0,16,3,5
+ED,Rounding top,True,22,0,22,11,4,7
+ED,Double bottom,True,6,6,0,4,1,1
+ED,Bull flag,True,4,4,0,3,0,1
+ED,Rectangle,True,33,20,13,11,6,16
+ED,Head-and-shoulders top,True,4,0,4,3,0,1
+ED,Double top,True,2,0,2,1,0,1
+ED,Bear flag,True,2,0,2,1,0,1
+ED,Island bottom,True,1,1,0,1,0,0
+ED,Triple bottom,True,3,3,0,2,1,0
+ED,Ascending triangle,True,2,2,0,1,0,1
+ED,Inverse head-and-shoulders,True,4,4,0,1,1,2
+ED,Bear pennant,True,1,0,1,0,1,0
+ED,Cup and handle,True,1,1,0,0,1,0
+ED,Descending triangle,True,1,0,1,0,0,1
+ED,Island top,True,1,0,1,0,0,1
+ED,Squeeze Play I (market P/C - open-interest substitute),False,3,2,1,0,0,3
+ED,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+ED,Squeeze Play II-B (VIX 50/100),True,85,37,48,49,16,20
+ED,Fast volatility swing (VIX),True,724,368,356,425,154,145
+ED,"Squeeze Play II-A (VIX, tuned)",False,34,31,3,20,8,6
+ED,Alexander 5% filter,False,179,90,89,84,43,52
+ED,[GEX] Put-wall hold,False,1,1,0,0,0,1
+ED,[GEX] Call-wall rejection,False,4,0,4,0,0,4
+ED,[GEX] Flip cross,False,2,1,1,0,0,2
+ED,[LMW] DBOT-LMW,False,25,0,25,14,5,6
+ED,[LMW] TBOT,False,12,12,0,7,3,2
+ED,[LMW] DTOP-LMW,False,61,61,0,44,12,5
+ED,[LMW] IHS-LMW,False,34,34,0,24,7,3
+ED,[LMW] HS-LMW,False,22,0,22,12,7,3
+ED,[LMW] RTOP,False,18,0,18,13,2,3
+ED,[LMW] RBOT,False,12,0,12,10,1,1
+ED,[LMW] TTOP,False,6,0,6,3,1,2
+ED,[LMW] BBOT,False,4,4,0,3,0,1
+ED,[LMW] BTOP,False,3,0,3,1,0,2
+FE,MA crossover 10/50,True,162,82,80,94,35,33
+FE,MACD 12/26/9,True,468,236,232,286,94,88
+FE,Momentum 12/9,True,842,426,416,502,177,163
+FE,Breakout 20-day,True,376,237,139,216,83,77
+FE,Breakout 50-day,True,232,157,75,130,57,45
+FE,Price vs SMA 10,True,805,414,391,483,154,168
+FE,Price vs SMA 50,True,311,154,157,171,73,67
+FE,Price vs SMA 200,True,159,82,77,85,15,59
+FE,RSI 14,True,379,138,241,228,81,70
+FE,Bollinger 20/2.0,True,260,117,143,166,40,54
+FE,ROC 12,True,290,135,155,181,54,55
+FE,Resistance bounce,True,113,0,113,70,31,12
+FE,Support bounce,True,142,142,0,69,44,29
+FE,Rectangle,True,28,20,8,17,6,5
+FE,Rounding top,True,24,0,24,11,4,9
+FE,Head-and-shoulders top,True,2,0,2,2,0,0
+FE,Double top,True,6,0,6,2,2,2
+FE,Island bottom,True,4,4,0,4,0,0
+FE,Ascending triangle,True,3,3,0,2,1,0
+FE,Rounding bottom,True,21,21,0,12,2,7
+FE,Inverse head-and-shoulders,True,6,6,0,4,1,1
+FE,Bear flag,True,4,0,4,4,0,0
+FE,Cup and handle,True,1,1,0,1,0,0
+FE,Double bottom,True,7,7,0,5,1,1
+FE,Triple bottom,True,1,1,0,1,0,0
+FE,Triple top,True,1,0,1,1,0,0
+FE,Descending triangle,True,1,0,1,0,1,0
+FE,Bull flag,True,3,3,0,0,2,1
+FE,Island top,True,2,0,2,0,1,1
+FE,Bear pennant,True,1,0,1,0,0,1
+FE,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+FE,Tsunami (stock P/C),True,1,0,1,0,0,1
+FE,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+FE,Squeeze Play II-B (stock IV),True,1,0,1,0,0,1
+FE,Squeeze Play II-B (VIX 50/100),True,82,36,46,51,12,19
+FE,Fast volatility swing (VIX),True,724,368,356,425,154,145
+FE,"Squeeze Play II-A (VIX, tuned)",False,30,28,2,18,8,4
+FE,Alexander 5% filter,False,262,131,131,163,54,45
+FE,[GEX] Put-wall hold,False,4,4,0,0,0,4
+FE,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+FE,[GEX] Flip cross,False,4,2,2,0,0,4
+FE,[LMW] IHS-LMW,False,26,26,0,16,7,3
+FE,[LMW] TBOT,False,16,16,0,11,3,2
+FE,[LMW] DTOP-LMW,False,51,51,0,24,19,8
+FE,[LMW] HS-LMW,False,17,0,17,10,3,4
+FE,[LMW] RTOP,False,11,0,11,6,3,2
+FE,[LMW] RBOT,False,10,0,10,5,4,1
+FE,[LMW] DBOT-LMW,False,11,0,11,5,2,4
+FE,[LMW] TTOP,False,3,0,3,3,0,0
+FE,[LMW] BBOT,False,7,7,0,3,2,2
+FE,[LMW] BTOP,False,5,0,5,2,1,2
+FFIV,MA crossover 10/50,True,151,76,75,92,34,25
+FFIV,MACD 12/26/9,True,458,226,232,274,85,99
+FFIV,Momentum 12/9,True,864,422,442,520,172,172
+FFIV,Breakout 20-day,True,368,227,141,216,73,79
+FFIV,Breakout 50-day,True,253,170,83,152,45,56
+FFIV,Price vs SMA 10,True,817,426,391,491,153,173
+FFIV,Price vs SMA 50,True,292,148,144,180,60,52
+FFIV,Price vs SMA 200,True,106,52,54,62,15,29
+FFIV,RSI 14,True,432,178,254,266,84,82
+FFIV,Bollinger 20/2.0,True,283,127,156,165,55,63
+FFIV,ROC 12,True,287,139,148,171,64,52
+FFIV,Resistance bounce,True,59,0,59,10,15,34
+FFIV,Support bounce,True,64,64,0,5,35,24
+FFIV,Bear flag,True,2,0,2,1,1,0
+FFIV,Inverse head-and-shoulders,True,8,8,0,5,1,2
+FFIV,Rounding top,True,19,0,19,11,5,3
+FFIV,Rectangle,True,26,18,8,17,4,5
+FFIV,Rounding bottom,True,44,44,0,25,9,10
+FFIV,Bull pennant,True,2,2,0,2,0,0
+FFIV,Double top,True,9,0,9,5,2,2
+FFIV,Ascending triangle,True,2,2,0,2,0,0
+FFIV,Cup and handle,True,3,3,0,2,1,0
+FFIV,Head-and-shoulders top,True,4,0,4,3,0,1
+FFIV,Descending triangle,True,2,0,2,2,0,0
+FFIV,Island top,True,10,0,10,4,1,5
+FFIV,Island bottom,True,6,6,0,4,2,0
+FFIV,Double bottom,True,2,2,0,2,0,0
+FFIV,Rising wedge,True,1,0,1,0,0,1
+FFIV,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+FFIV,Tsunami (stock P/C),True,1,0,1,0,0,1
+FFIV,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+FFIV,Squeeze Play II-B (VIX 50/100),True,86,35,51,53,16,17
+FFIV,Fast volatility swing (VIX),True,724,368,356,425,154,145
+FFIV,"Squeeze Play II-A (VIX, tuned)",False,36,32,4,24,7,5
+FFIV,Alexander 5% filter,False,565,282,283,425,68,72
+FFIV,[GEX] Put-wall hold,False,4,4,0,0,0,4
+FFIV,[GEX] Call-wall rejection,False,17,0,17,0,0,17
+FFIV,[GEX] Flip cross,False,11,7,4,0,0,11
+FFIV,[LMW] DBOT-LMW,False,18,0,18,9,6,3
+FFIV,[LMW] TBOT,False,13,13,0,8,2,3
+FFIV,[LMW] BBOT,False,5,5,0,4,1,0
+FFIV,[LMW] DTOP-LMW,False,19,19,0,11,5,3
+FFIV,[LMW] BTOP,False,1,0,1,1,0,0
+FFIV,[LMW] HS-LMW,False,20,0,20,8,6,6
+FFIV,[LMW] TTOP,False,8,0,8,6,1,1
+FFIV,[LMW] IHS-LMW,False,13,13,0,5,4,4
+FFIV,[LMW] RTOP,False,3,0,3,1,2,0
+FFIV,[LMW] RBOT,False,3,0,3,1,2,0
+FITB,MA crossover 10/50,True,146,71,75,90,26,30
+FITB,MACD 12/26/9,True,477,243,234,287,98,92
+FITB,Momentum 12/9,True,878,447,431,543,181,154
+FITB,Breakout 20-day,True,362,208,154,219,71,72
+FITB,Breakout 50-day,True,230,136,94,136,52,42
+FITB,Price vs SMA 10,True,822,424,398,496,164,162
+FITB,Price vs SMA 50,True,331,167,164,205,63,63
+FITB,Price vs SMA 200,True,139,72,67,102,22,15
+FITB,RSI 14,True,371,163,208,214,76,81
+FITB,Bollinger 20/2.0,True,254,130,124,139,63,52
+FITB,ROC 12,True,292,152,140,178,55,59
+FITB,Resistance bounce,True,73,0,73,22,34,17
+FITB,Support bounce,True,81,81,0,23,33,25
+FITB,Rectangle,True,20,9,11,14,2,4
+FITB,Bull flag,True,3,3,0,2,1,0
+FITB,Rounding top,True,30,0,30,16,7,7
+FITB,Double bottom,True,7,7,0,3,1,3
+FITB,Rounding bottom,True,12,12,0,3,5,4
+FITB,Head-and-shoulders top,True,6,0,6,4,1,1
+FITB,Triple top,True,1,0,1,1,0,0
+FITB,Inverse head-and-shoulders,True,6,6,0,3,1,2
+FITB,Bear flag,True,3,0,3,1,1,1
+FITB,Ascending triangle,True,1,1,0,1,0,0
+FITB,Rising wedge,True,2,0,2,1,1,0
+FITB,Double top,True,3,0,3,1,0,2
+FITB,Island bottom,True,6,6,0,1,2,3
+FITB,Island top,True,4,0,4,0,3,1
+FITB,Descending triangle,True,1,0,1,0,0,1
+FITB,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+FITB,Tsunami (stock P/C),True,1,0,1,0,0,1
+FITB,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+FITB,Squeeze Play II-B (VIX 50/100),True,85,33,52,52,16,17
+FITB,Fast volatility swing (VIX),True,724,368,356,425,154,145
+FITB,"Squeeze Play II-A (VIX, tuned)",False,39,36,3,23,10,6
+FITB,Alexander 5% filter,False,471,236,235,295,90,86
+FITB,[GEX] Put-wall hold,False,3,3,0,0,0,3
+FITB,[GEX] Call-wall rejection,False,7,0,7,0,0,7
+FITB,[GEX] Flip cross,False,12,6,6,0,0,12
+FITB,[LMW] RTOP,False,11,0,11,9,1,1
+FITB,[LMW] DTOP-LMW,False,37,37,0,25,8,4
+FITB,[LMW] IHS-LMW,False,20,20,0,13,2,5
+FITB,[LMW] HS-LMW,False,27,0,27,18,3,6
+FITB,[LMW] DBOT-LMW,False,19,0,19,12,3,4
+FITB,[LMW] RBOT,False,4,0,4,4,0,0
+FITB,[LMW] TTOP,False,11,0,11,6,4,1
+FITB,[LMW] BBOT,False,8,8,0,6,1,1
+FITB,[LMW] BTOP,False,7,0,7,6,0,1
+FITB,[LMW] TBOT,False,7,7,0,2,3,2
+GPC,MA crossover 10/50,True,184,91,93,112,34,38
+GPC,MACD 12/26/9,True,465,235,230,299,82,84
+GPC,Momentum 12/9,True,850,425,425,508,159,183
+GPC,Breakout 20-day,True,372,223,149,207,91,74
+GPC,Breakout 50-day,True,210,138,72,114,55,41
+GPC,Price vs SMA 10,True,810,411,399,495,162,153
+GPC,Price vs SMA 50,True,392,198,194,254,70,68
+GPC,Price vs SMA 200,True,187,93,94,94,47,46
+GPC,RSI 14,True,407,169,238,229,84,94
+GPC,Bollinger 20/2.0,True,278,134,144,165,64,49
+GPC,ROC 12,True,297,144,153,168,48,81
+GPC,Support bounce,True,80,80,0,35,25,20
+GPC,Resistance bounce,True,44,0,44,14,13,17
+GPC,Rounding bottom,True,19,19,0,8,6,5
+GPC,Rounding top,True,15,0,15,7,4,4
+GPC,Rectangle,True,37,17,20,27,6,4
+GPC,Inverse head-and-shoulders,True,10,10,0,7,3,0
+GPC,Head-and-shoulders top,True,7,0,7,6,0,1
+GPC,Triple bottom,True,2,2,0,2,0,0
+GPC,Bull flag,True,2,2,0,1,0,1
+GPC,Double top,True,5,0,5,2,0,3
+GPC,Island top,True,6,0,6,3,2,1
+GPC,Ascending triangle,True,2,2,0,2,0,0
+GPC,Triple top,True,1,0,1,1,0,0
+GPC,Island bottom,True,4,4,0,1,3,0
+GPC,Descending triangle,True,3,0,3,1,2,0
+GPC,Cup and handle,True,1,1,0,0,1,0
+GPC,Double bottom,True,3,3,0,0,1,2
+GPC,Bear flag,True,1,0,1,0,0,1
+GPC,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+GPC,Tsunami (stock P/C),True,1,0,1,0,0,1
+GPC,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+GPC,Squeeze Play II-B (stock IV),True,1,0,1,0,0,1
+GPC,Squeeze Play II-B (VIX 50/100),True,93,39,54,56,19,18
+GPC,Fast volatility swing (VIX),True,724,368,356,425,154,145
+GPC,"Squeeze Play II-A (VIX, tuned)",False,36,31,5,21,10,5
+GPC,Alexander 5% filter,False,251,125,126,149,47,55
+GPC,[GEX] Put-wall hold,False,6,6,0,0,0,6
+GPC,[GEX] Call-wall rejection,False,11,0,11,0,0,11
+GPC,[GEX] Flip cross,False,2,1,1,0,0,2
+GPC,[LMW] RTOP,False,18,0,18,15,2,1
+GPC,[LMW] DBOT-LMW,False,30,0,30,25,3,2
+GPC,[LMW] DTOP-LMW,False,38,38,0,23,8,7
+GPC,[LMW] HS-LMW,False,31,0,31,20,4,7
+GPC,[LMW] TTOP,False,7,0,7,5,2,0
+GPC,[LMW] IHS-LMW,False,23,23,0,14,5,4
+GPC,[LMW] BBOT,False,8,8,0,7,0,1
+GPC,[LMW] RBOT,False,7,0,7,7,0,0
+GPC,[LMW] BTOP,False,8,0,8,6,0,2
+GPC,[LMW] TBOT,False,3,3,0,2,1,0
+GL,MA crossover 10/50,True,151,77,74,80,37,34
+GL,MACD 12/26/9,True,471,231,240,293,85,93
+GL,Momentum 12/9,True,927,452,475,567,177,183
+GL,Breakout 20-day,True,336,239,97,203,66,67
+GL,Breakout 50-day,True,236,184,52,145,44,47
+GL,Price vs SMA 10,True,873,444,429,533,167,173
+GL,Price vs SMA 50,True,321,168,153,187,76,58
+GL,Price vs SMA 200,True,129,64,65,66,30,33
+GL,RSI 14,True,353,126,227,214,75,64
+GL,Bollinger 20/2.0,True,278,133,145,156,59,63
+GL,ROC 12,True,267,130,137,166,58,43
+GL,Resistance bounce,True,64,0,64,40,15,9
+GL,Support bounce,True,95,95,0,46,13,36
+GL,Rectangle,True,33,23,10,20,5,8
+GL,Rounding top,True,30,0,30,14,9,7
+GL,Island bottom,True,8,8,0,3,3,2
+GL,Rounding bottom,True,6,6,0,4,1,1
+GL,Inverse head-and-shoulders,True,12,12,0,7,2,3
+GL,Ascending triangle,True,1,1,0,1,0,0
+GL,Head-and-shoulders top,True,3,0,3,2,1,0
+GL,Bull flag,True,5,5,0,4,1,0
+GL,Double bottom,True,2,2,0,2,0,0
+GL,Island top,True,6,0,6,3,1,2
+GL,Triple bottom,True,1,1,0,1,0,0
+GL,Double top,True,2,0,2,0,0,2
+GL,Bull pennant,True,1,1,0,0,0,1
+GL,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+GL,Tsunami (stock P/C),True,1,0,1,0,0,1
+GL,Squeeze Play II-B (VIX 50/100),True,86,35,51,53,16,17
+GL,Fast volatility swing (VIX),True,724,368,356,424,155,145
+GL,"Squeeze Play II-A (VIX, tuned)",False,31,28,3,18,9,4
+GL,Alexander 5% filter,False,275,137,138,158,60,57
+GL,[GEX] Put-wall hold,False,1,1,0,0,0,1
+GL,[GEX] Call-wall rejection,False,12,0,12,0,0,12
+GL,[GEX] Flip cross,False,1,0,1,0,0,1
+GL,[LMW] DBOT-LMW,False,20,0,20,15,2,3
+GL,[LMW] HS-LMW,False,30,0,30,20,2,8
+GL,[LMW] IHS-LMW,False,43,43,0,23,9,11
+GL,[LMW] RTOP,False,25,0,25,13,5,7
+GL,[LMW] RBOT,False,13,0,13,9,1,3
+GL,[LMW] TTOP,False,8,0,8,4,1,3
+GL,[LMW] DTOP-LMW,False,60,60,0,37,8,15
+GL,[LMW] TBOT,False,8,8,0,6,1,1
+GL,[LMW] BBOT,False,4,4,0,3,1,0
+GL,[LMW] BTOP,False,8,0,8,3,2,3
+L,MA crossover 10/50,True,179,91,88,104,44,31
+L,MACD 12/26/9,True,474,235,239,268,103,103
+L,Momentum 12/9,True,840,415,425,502,175,163
+L,Breakout 20-day,True,364,244,120,225,72,67
+L,Breakout 50-day,True,219,168,51,135,41,43
+L,Price vs SMA 10,True,825,426,399,487,171,167
+L,Price vs SMA 50,True,362,190,172,195,84,83
+L,Price vs SMA 200,True,142,71,71,72,43,27
+L,RSI 14,True,353,130,223,203,81,69
+L,Bollinger 20/2.0,True,261,128,133,152,58,51
+L,ROC 12,True,312,157,155,200,52,60
+L,Resistance bounce,True,93,0,93,40,51,2
+L,Support bounce,True,107,107,0,31,61,15
+L,Rounding bottom,True,16,16,0,5,6,5
+L,Bull flag,True,4,4,0,3,0,1
+L,Rectangle,True,33,20,13,19,4,10
+L,Rounding top,True,30,0,30,21,4,5
+L,Inverse head-and-shoulders,True,10,10,0,7,1,2
+L,Double bottom,True,4,4,0,2,1,1
+L,Head-and-shoulders top,True,3,0,3,2,0,1
+L,Double top,True,3,0,3,2,1,0
+L,Island bottom,True,5,5,0,3,1,1
+L,Island top,True,3,0,3,3,0,0
+L,Triple top,True,1,0,1,1,0,0
+L,Bear pennant,True,1,0,1,1,0,0
+L,Ascending triangle,True,5,5,0,1,1,3
+L,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+L,Tsunami (stock P/C),True,1,1,0,0,0,1
+L,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+L,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+L,Squeeze Play II-B (VIX 50/100),True,90,36,54,54,16,20
+L,Fast volatility swing (VIX),True,724,368,356,425,154,145
+L,"Squeeze Play II-A (VIX, tuned)",False,35,32,3,21,9,5
+L,Alexander 5% filter,False,269,135,134,159,60,50
+L,[GEX] Put-wall hold,False,4,4,0,0,0,4
+L,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+L,[GEX] Flip cross,False,3,1,2,0,0,3
+L,[LMW] TBOT,False,20,20,0,10,5,5
+L,[LMW] TTOP,False,13,0,13,9,2,2
+L,[LMW] DTOP-LMW,False,43,43,0,27,8,8
+L,[LMW] IHS-LMW,False,30,30,0,15,11,4
+L,[LMW] BTOP,False,6,0,6,5,1,0
+L,[LMW] DBOT-LMW,False,21,0,21,12,6,3
+L,[LMW] BBOT,False,6,6,0,3,1,2
+L,[LMW] HS-LMW,False,23,0,23,15,4,4
+L,[LMW] RTOP,False,16,0,16,10,3,3
+L,[LMW] RBOT,False,7,0,7,4,1,2
+KLAC,MA crossover 10/50,True,159,80,79,96,31,32
+KLAC,MACD 12/26/9,True,479,238,241,289,94,96
+KLAC,Momentum 12/9,True,872,433,439,519,173,180
+KLAC,Breakout 20-day,True,394,244,150,227,89,78
+KLAC,Breakout 50-day,True,261,178,83,145,59,57
+KLAC,Price vs SMA 10,True,856,430,426,532,160,164
+KLAC,Price vs SMA 50,True,301,156,145,171,58,72
+KLAC,Price vs SMA 200,True,121,66,55,71,26,24
+KLAC,RSI 14,True,415,153,262,243,98,74
+KLAC,Bollinger 20/2.0,True,251,124,127,139,54,58
+KLAC,ROC 12,True,328,140,188,173,80,75
+KLAC,Support bounce,True,37,37,0,37,0,0
+KLAC,Resistance bounce,True,30,0,30,30,0,0
+KLAC,Double bottom,True,11,11,0,5,4,2
+KLAC,Bear flag,True,3,0,3,2,0,1
+KLAC,Island top,True,11,0,11,6,1,4
+KLAC,Head-and-shoulders top,True,8,0,8,4,4,0
+KLAC,Ascending triangle,True,1,1,0,1,0,0
+KLAC,Rectangle,True,19,11,8,12,1,6
+KLAC,Double top,True,7,0,7,4,0,3
+KLAC,Rounding top,True,20,0,20,12,5,3
+KLAC,Bull flag,True,4,4,0,2,1,1
+KLAC,Rounding bottom,True,19,19,0,10,5,4
+KLAC,Inverse head-and-shoulders,True,9,9,0,7,1,1
+KLAC,Cup and handle,True,2,2,0,1,1,0
+KLAC,Island bottom,True,7,7,0,1,2,4
+KLAC,Triple top,True,1,0,1,0,1,0
+KLAC,Squeeze Play I (equity P/C),True,1,1,0,0,0,1
+KLAC,Tsunami (stock P/C),True,1,1,0,0,0,1
+KLAC,Squeeze Play II-B (stock IV),True,1,0,1,0,0,1
+KLAC,Squeeze Play II-B (VIX 50/100),True,90,36,54,57,15,18
+KLAC,Fast volatility swing (VIX),True,724,368,356,425,154,145
+KLAC,"Squeeze Play II-A (VIX, tuned)",False,35,27,8,19,10,6
+KLAC,Alexander 5% filter,False,554,277,277,319,99,136
+KLAC,[GEX] Put-wall hold,False,4,4,0,0,0,4
+KLAC,[GEX] Call-wall rejection,False,17,0,17,0,0,17
+KLAC,[GEX] Flip cross,False,4,2,2,0,0,4
+KLAC,[LMW] BTOP,False,6,0,6,4,0,2
+KLAC,[LMW] DTOP-LMW,False,23,23,0,17,1,5
+KLAC,[LMW] DBOT-LMW,False,24,0,24,16,3,5
+KLAC,[LMW] TBOT,False,12,12,0,8,2,2
+KLAC,[LMW] HS-LMW,False,17,0,17,13,1,3
+KLAC,[LMW] IHS-LMW,False,16,16,0,11,1,4
+KLAC,[LMW] RBOT,False,1,0,1,1,0,0
+KLAC,[LMW] RTOP,False,5,0,5,4,0,1
+KLAC,[LMW] BBOT,False,6,6,0,3,1,2
+KLAC,[LMW] TTOP,False,4,0,4,3,0,1
+MS,MA crossover 10/50,True,170,85,85,105,31,34
+MS,MACD 12/26/9,True,473,231,242,288,95,90
+MS,Momentum 12/9,True,835,431,404,527,151,157
+MS,Breakout 20-day,True,384,231,153,223,78,83
+MS,Breakout 50-day,True,243,154,89,142,52,49
+MS,Price vs SMA 10,True,793,402,391,490,144,159
+MS,Price vs SMA 50,True,324,160,164,186,66,72
+MS,Price vs SMA 200,True,129,63,66,77,19,33
+MS,RSI 14,True,389,170,219,228,77,84
+MS,Bollinger 20/2.0,True,258,122,136,150,55,53
+MS,ROC 12,True,296,156,140,182,51,63
+MS,Resistance bounce,True,65,0,65,45,20,0
+MS,Support bounce,True,79,79,0,48,29,2
+MS,Double top,True,6,0,6,5,0,1
+MS,Rounding top,True,27,0,27,15,5,7
+MS,Rectangle,True,18,12,6,11,4,3
+MS,Ascending triangle,True,5,5,0,4,1,0
+MS,Double bottom,True,10,10,0,5,3,2
+MS,Rounding bottom,True,20,20,0,11,2,7
+MS,Island bottom,True,10,10,0,9,1,0
+MS,Head-and-shoulders top,True,8,0,8,6,1,1
+MS,Bull pennant,True,1,1,0,1,0,0
+MS,Bull flag,True,4,4,0,1,2,1
+MS,Inverse head-and-shoulders,True,9,9,0,5,2,2
+MS,Descending triangle,True,1,0,1,1,0,0
+MS,Island top,True,8,0,8,3,3,2
+MS,Bear flag,True,1,0,1,0,1,0
+MS,Squeeze Play II-B (VIX 50/100),True,87,35,52,51,18,18
+MS,Fast volatility swing (VIX),True,724,368,356,425,154,145
+MS,"Squeeze Play II-A (VIX, tuned)",False,41,32,9,28,9,4
+MS,Alexander 5% filter,False,479,239,240,328,75,76
+MS,[GEX] Put-wall hold,False,4,4,0,0,0,4
+MS,[GEX] Call-wall rejection,False,7,0,7,0,0,7
+MS,[GEX] Flip cross,False,7,3,4,0,0,7
+MS,[LMW] DBOT-LMW,False,13,0,13,6,5,2
+MS,[LMW] HS-LMW,False,20,0,20,11,2,7
+MS,[LMW] DTOP-LMW,False,28,28,0,14,9,5
+MS,[LMW] IHS-LMW,False,15,15,0,9,3,3
+MS,[LMW] BTOP,False,5,0,5,3,0,2
+MS,[LMW] RTOP,False,6,0,6,3,3,0
+MS,[LMW] TBOT,False,8,8,0,5,2,1
+MS,[LMW] RBOT,False,3,0,3,2,1,0
+MS,[LMW] TTOP,False,6,0,6,3,3,0
+MS,[LMW] BBOT,False,2,2,0,1,0,1
+LLY,MA crossover 10/50,True,173,88,85,117,27,29
+LLY,MACD 12/26/9,True,443,221,222,268,89,86
+LLY,Momentum 12/9,True,839,420,419,502,168,169
+LLY,Breakout 20-day,True,393,239,154,225,81,87
+LLY,Breakout 50-day,True,235,158,77,127,50,58
+LLY,Price vs SMA 10,True,797,409,388,497,149,151
+LLY,Price vs SMA 50,True,349,179,170,222,55,72
+LLY,Price vs SMA 200,True,138,72,66,88,26,24
+LLY,RSI 14,True,395,166,229,258,59,78
+LLY,Bollinger 20/2.0,True,273,135,138,163,54,56
+LLY,ROC 12,True,308,154,154,172,78,58
+LLY,Support bounce,True,74,74,0,54,17,3
+LLY,Resistance bounce,True,81,0,81,68,8,5
+LLY,Double top,True,5,0,5,4,0,1
+LLY,Island bottom,True,7,7,0,3,1,3
+LLY,Head-and-shoulders top,True,13,0,13,8,1,4
+LLY,Rounding bottom,True,21,21,0,13,5,3
+LLY,Double bottom,True,12,12,0,6,2,4
+LLY,Rounding top,True,15,0,15,8,3,4
+LLY,Inverse head-and-shoulders,True,11,11,0,8,2,1
+LLY,Island top,True,3,0,3,3,0,0
+LLY,Rectangle,True,35,17,18,19,10,6
+LLY,Triple bottom,True,2,2,0,2,0,0
+LLY,Ascending triangle,True,1,1,0,1,0,0
+LLY,Bull flag,True,6,6,0,2,3,1
+LLY,Triple top,True,1,0,1,0,0,1
+LLY,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+LLY,Squeeze Play II-B (VIX 50/100),True,88,37,51,56,15,17
+LLY,Fast volatility swing (VIX),True,724,368,356,425,154,145
+LLY,"Squeeze Play II-A (VIX, tuned)",False,36,30,6,23,7,6
+LLY,Alexander 5% filter,False,308,154,154,164,56,88
+LLY,[GEX] Put-wall hold,False,10,10,0,0,0,10
+LLY,[GEX] Call-wall rejection,False,11,0,11,0,0,11
+LLY,[GEX] Flip cross,False,19,10,9,0,0,19
+LLY,[LMW] HS-LMW,False,22,0,22,18,1,3
+LLY,[LMW] TTOP,False,11,0,11,4,4,3
+LLY,[LMW] DTOP-LMW,False,34,34,0,24,9,1
+LLY,[LMW] DBOT-LMW,False,22,0,22,11,6,5
+LLY,[LMW] IHS-LMW,False,24,24,0,18,4,2
+LLY,[LMW] RBOT,False,8,0,8,8,0,0
+LLY,[LMW] TBOT,False,9,9,0,7,0,2
+LLY,[LMW] RTOP,False,10,0,10,7,2,1
+LLY,[LMW] BBOT,False,5,5,0,3,2,0
+LLY,[LMW] BTOP,False,3,0,3,1,1,1
+MSFT,MA crossover 10/50,True,153,77,76,92,30,31
+MSFT,MACD 12/26/9,True,460,235,225,255,108,97
+MSFT,Momentum 12/9,True,884,450,434,539,181,164
+MSFT,Breakout 20-day,True,398,257,141,226,83,89
+MSFT,Breakout 50-day,True,270,194,76,142,65,63
+MSFT,Price vs SMA 10,True,813,423,390,490,171,152
+MSFT,Price vs SMA 50,True,311,165,146,174,73,64
+MSFT,Price vs SMA 200,True,138,71,67,94,8,36
+MSFT,RSI 14,True,433,177,256,255,80,98
+MSFT,Bollinger 20/2.0,True,266,124,142,148,60,58
+MSFT,ROC 12,True,325,163,162,188,68,69
+MSFT,Support bounce,True,65,65,0,61,0,4
+MSFT,Resistance bounce,True,52,0,52,48,0,4
+MSFT,Rounding top,True,20,0,20,13,2,5
+MSFT,Rectangle,True,30,22,8,22,4,4
+MSFT,Double bottom,True,10,10,0,9,1,0
+MSFT,Rounding bottom,True,21,21,0,14,0,7
+MSFT,Double top,True,3,0,3,3,0,0
+MSFT,Bear flag,True,2,0,2,2,0,0
+MSFT,Island top,True,10,0,10,5,1,4
+MSFT,Inverse head-and-shoulders,True,8,8,0,3,3,2
+MSFT,Cup and handle,True,1,1,0,1,0,0
+MSFT,Bull flag,True,3,3,0,2,1,0
+MSFT,Island bottom,True,5,5,0,3,1,1
+MSFT,Head-and-shoulders top,True,5,0,5,2,1,2
+MSFT,Ascending triangle,True,2,2,0,0,2,0
+MSFT,Bull pennant,True,1,1,0,0,1,0
+MSFT,Triple bottom,True,1,1,0,0,0,1
+MSFT,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+MSFT,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+MSFT,Tsunami (stock P/C),True,1,1,0,0,0,1
+MSFT,Squeeze Play II-B (VIX 50/100),True,80,33,47,51,12,17
+MSFT,Fast volatility swing (VIX),True,724,368,356,425,154,145
+MSFT,"Squeeze Play II-A (VIX, tuned)",False,31,27,4,21,6,4
+MSFT,Alexander 5% filter,False,331,166,165,207,52,72
+MSFT,[GEX] Put-wall hold,False,13,13,0,0,0,13
+MSFT,[GEX] Call-wall rejection,False,13,0,13,0,0,13
+MSFT,[GEX] Flip cross,False,11,5,6,0,0,11
+MSFT,[LMW] DTOP-LMW,False,36,36,0,19,12,5
+MSFT,[LMW] IHS-LMW,False,22,22,0,9,8,5
+MSFT,[LMW] TTOP,False,5,0,5,5,0,0
+MSFT,[LMW] DBOT-LMW,False,32,0,32,21,1,10
+MSFT,[LMW] HS-LMW,False,16,0,16,11,2,3
+MSFT,[LMW] RTOP,False,7,0,7,5,1,1
+MSFT,[LMW] RBOT,False,5,0,5,3,0,2
+MSFT,[LMW] TBOT,False,11,11,0,4,6,1
+MSFT,[LMW] BTOP,False,3,0,3,2,1,0
+MSFT,[LMW] BBOT,False,3,3,0,0,1,2
+NKE,MA crossover 10/50,True,152,76,76,88,34,30
+NKE,MACD 12/26/9,True,441,220,221,266,94,81
+NKE,Momentum 12/9,True,914,460,454,560,183,171
+NKE,Breakout 20-day,True,391,227,164,242,73,76
+NKE,Breakout 50-day,True,256,159,97,160,48,48
+NKE,Price vs SMA 10,True,812,433,379,479,161,172
+NKE,Price vs SMA 50,True,321,165,156,198,62,61
+NKE,Price vs SMA 200,True,134,69,65,80,30,24
+NKE,RSI 14,True,420,170,250,258,85,77
+NKE,Bollinger 20/2.0,True,244,120,124,149,49,46
+NKE,ROC 12,True,310,165,145,198,60,52
+NKE,Support bounce,True,30,30,0,13,3,14
+NKE,Resistance bounce,True,27,0,27,13,2,12
+NKE,Island top,True,8,0,8,4,1,3
+NKE,Bear flag,True,9,0,9,4,3,2
+NKE,Head-and-shoulders top,True,9,0,9,4,3,2
+NKE,Inverse head-and-shoulders,True,4,4,0,2,1,1
+NKE,Double bottom,True,7,7,0,6,1,0
+NKE,Rectangle,True,27,15,12,18,3,6
+NKE,Rounding bottom,True,20,20,0,15,4,1
+NKE,Rounding top,True,24,0,24,13,5,6
+NKE,Double top,True,3,0,3,2,0,1
+NKE,Bull flag,True,1,1,0,1,0,0
+NKE,Triple top,True,1,0,1,1,0,0
+NKE,Descending triangle,True,1,0,1,1,0,0
+NKE,Bull pennant,True,3,3,0,1,1,1
+NKE,Island bottom,True,7,7,0,0,1,6
+NKE,Bear pennant,True,2,0,2,0,0,2
+NKE,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+NKE,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+NKE,Squeeze Play II-B (VIX 50/100),True,90,37,53,58,16,16
+NKE,Fast volatility swing (VIX),True,724,368,356,425,154,145
+NKE,"Squeeze Play II-A (VIX, tuned)",False,37,31,6,23,9,5
+NKE,Alexander 5% filter,False,341,171,170,184,67,90
+NKE,[GEX] Put-wall hold,False,7,7,0,0,0,7
+NKE,[GEX] Call-wall rejection,False,6,0,6,0,0,6
+NKE,[GEX] Flip cross,False,10,4,6,0,0,10
+NKE,[LMW] IHS-LMW,False,23,23,0,13,9,1
+NKE,[LMW] DTOP-LMW,False,27,27,0,20,5,2
+NKE,[LMW] TBOT,False,11,11,0,4,3,4
+NKE,[LMW] HS-LMW,False,17,0,17,12,2,3
+NKE,[LMW] DBOT-LMW,False,17,0,17,8,6,3
+NKE,[LMW] RTOP,False,12,0,12,8,2,2
+NKE,[LMW] RBOT,False,4,0,4,4,0,0
+NKE,[LMW] TTOP,False,4,0,4,3,1,0
+NKE,[LMW] BBOT,False,2,2,0,0,2,0
+NKE,[LMW] BTOP,False,3,0,3,0,1,2
+NTAP,MA crossover 10/50,True,157,78,79,88,26,43
+NTAP,MACD 12/26/9,True,447,222,225,271,85,91
+NTAP,Momentum 12/9,True,849,427,422,511,171,167
+NTAP,Breakout 20-day,True,391,227,164,236,78,77
+NTAP,Breakout 50-day,True,244,161,83,150,54,40
+NTAP,Price vs SMA 10,True,813,422,391,494,164,155
+NTAP,Price vs SMA 50,True,287,143,144,162,57,68
+NTAP,Price vs SMA 200,True,117,61,56,69,19,29
+NTAP,RSI 14,True,396,173,223,239,79,78
+NTAP,Bollinger 20/2.0,True,252,122,130,150,54,48
+NTAP,ROC 12,True,322,164,158,188,65,69
+NTAP,Support bounce,True,82,82,0,59,16,7
+NTAP,Resistance bounce,True,70,0,70,50,17,3
+NTAP,Rounding bottom,True,25,25,0,16,4,5
+NTAP,Island bottom,True,5,5,0,1,1,3
+NTAP,Bear flag,True,2,0,2,2,0,0
+NTAP,Head-and-shoulders top,True,6,0,6,2,0,4
+NTAP,Bull flag,True,2,2,0,1,1,0
+NTAP,Rounding top,True,28,0,28,16,5,7
+NTAP,Double top,True,9,0,9,7,0,2
+NTAP,Island top,True,5,0,5,2,1,2
+NTAP,Rectangle,True,13,7,6,3,2,8
+NTAP,Cup and handle,True,2,2,0,2,0,0
+NTAP,Inverse head-and-shoulders,True,4,4,0,1,2,1
+NTAP,Double bottom,True,10,10,0,4,4,2
+NTAP,Ascending triangle,True,2,2,0,1,1,0
+NTAP,Rising wedge,True,1,0,1,0,1,0
+NTAP,Triple top,True,1,0,1,0,0,1
+NTAP,Triple bottom,True,1,1,0,0,0,1
+NTAP,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+NTAP,Tsunami (stock P/C),True,1,0,1,0,0,1
+NTAP,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+NTAP,Squeeze Play II-B (VIX 50/100),True,88,36,52,56,14,18
+NTAP,Fast volatility swing (VIX),True,724,368,356,425,154,145
+NTAP,"Squeeze Play II-A (VIX, tuned)",False,33,28,5,20,9,4
+NTAP,Alexander 5% filter,False,519,259,260,351,87,81
+NTAP,[GEX] Put-wall hold,False,5,5,0,0,0,5
+NTAP,[GEX] Call-wall rejection,False,10,0,10,0,0,10
+NTAP,[GEX] Flip cross,False,2,1,1,0,0,2
+NTAP,[LMW] TTOP,False,9,0,9,5,2,2
+NTAP,[LMW] BBOT,False,6,6,0,5,0,1
+NTAP,[LMW] DBOT-LMW,False,14,0,14,6,4,4
+NTAP,[LMW] TBOT,False,12,12,0,6,5,1
+NTAP,[LMW] HS-LMW,False,12,0,12,7,1,4
+NTAP,[LMW] DTOP-LMW,False,16,16,0,8,3,5
+NTAP,[LMW] BTOP,False,5,0,5,4,1,0
+NTAP,[LMW] RTOP,False,6,0,6,4,2,0
+NTAP,[LMW] IHS-LMW,False,9,9,0,5,3,1
+NTAP,[LMW] RBOT,False,2,0,2,0,2,0
+ODFL,MA crossover 10/50,True,166,84,82,96,29,41
+ODFL,MACD 12/26/9,True,457,234,223,288,82,87
+ODFL,Momentum 12/9,True,856,456,400,540,155,161
+ODFL,Breakout 20-day,True,377,252,125,218,91,68
+ODFL,Breakout 50-day,True,257,193,64,154,62,41
+ODFL,Price vs SMA 10,True,817,416,401,505,151,161
+ODFL,Price vs SMA 50,True,344,175,169,208,65,71
+ODFL,Price vs SMA 200,True,120,62,58,68,13,39
+ODFL,RSI 14,True,393,145,248,215,93,85
+ODFL,Bollinger 20/2.0,True,257,118,139,164,35,58
+ODFL,ROC 12,True,310,162,148,174,56,80
+ODFL,Resistance bounce,True,31,0,31,24,0,7
+ODFL,Support bounce,True,23,23,0,10,2,11
+ODFL,Island top,True,8,0,8,5,0,3
+ODFL,Double bottom,True,13,13,0,10,1,2
+ODFL,Double top,True,6,0,6,3,1,2
+ODFL,Rectangle,True,22,15,7,15,2,5
+ODFL,Rounding top,True,19,0,19,11,1,7
+ODFL,Ascending triangle,True,4,4,0,2,1,1
+ODFL,Bull flag,True,3,3,0,2,0,1
+ODFL,Rounding bottom,True,25,25,0,13,4,8
+ODFL,Inverse head-and-shoulders,True,11,11,0,6,3,2
+ODFL,Head-and-shoulders top,True,10,0,10,5,1,4
+ODFL,Cup and handle,True,1,1,0,1,0,0
+ODFL,Bear flag,True,2,0,2,0,0,2
+ODFL,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+ODFL,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+ODFL,Tsunami (stock P/C),True,1,1,0,0,0,1
+ODFL,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+ODFL,Squeeze Play II-B (VIX 50/100),True,87,37,50,55,17,15
+ODFL,Fast volatility swing (VIX),True,724,368,356,425,154,145
+ODFL,"Squeeze Play II-A (VIX, tuned)",False,40,35,5,27,9,4
+ODFL,Alexander 5% filter,False,514,257,257,348,67,99
+ODFL,[GEX] Put-wall hold,False,10,10,0,0,0,10
+ODFL,[GEX] Call-wall rejection,False,6,0,6,0,0,6
+ODFL,[GEX] Flip cross,False,1,0,1,0,0,1
+ODFL,[LMW] IHS-LMW,False,20,20,0,12,3,5
+ODFL,[LMW] DTOP-LMW,False,25,25,0,20,4,1
+ODFL,[LMW] DBOT-LMW,False,9,0,9,7,0,2
+ODFL,[LMW] RTOP,False,3,0,3,3,0,0
+ODFL,[LMW] RBOT,False,3,0,3,3,0,0
+ODFL,[LMW] TTOP,False,9,0,9,8,0,1
+ODFL,[LMW] HS-LMW,False,18,0,18,10,5,3
+ODFL,[LMW] BTOP,False,4,0,4,2,0,2
+ODFL,[LMW] TBOT,False,8,8,0,5,2,1
+ODFL,[LMW] BBOT,False,5,5,0,2,1,2
+OKE,MA crossover 10/50,True,151,77,74,89,27,35
+OKE,MACD 12/26/9,True,446,225,221,267,86,93
+OKE,Momentum 12/9,True,874,435,439,502,191,181
+OKE,Breakout 20-day,True,406,265,141,254,74,78
+OKE,Breakout 50-day,True,278,204,74,181,52,45
+OKE,Price vs SMA 10,True,787,414,373,448,168,171
+OKE,Price vs SMA 50,True,312,150,162,169,67,76
+OKE,Price vs SMA 200,True,113,55,58,71,23,19
+OKE,RSI 14,True,400,147,253,248,75,77
+OKE,Bollinger 20/2.0,True,258,121,137,150,51,57
+OKE,ROC 12,True,302,141,161,179,50,73
+OKE,Support bounce,True,37,37,0,11,8,18
+OKE,Resistance bounce,True,23,0,23,8,5,10
+OKE,Rectangle,True,23,16,7,14,3,6
+OKE,Rounding top,True,27,0,27,15,6,6
+OKE,Double top,True,5,0,5,3,1,1
+OKE,Inverse head-and-shoulders,True,8,8,0,6,0,2
+OKE,Island bottom,True,7,7,0,4,2,1
+OKE,Head-and-shoulders top,True,7,0,7,1,4,2
+OKE,Rounding bottom,True,17,17,0,14,3,0
+OKE,Double bottom,True,10,10,0,6,3,1
+OKE,Cup and handle,True,2,2,0,1,1,0
+OKE,Bull flag,True,3,3,0,2,0,1
+OKE,Island top,True,4,0,4,1,3,0
+OKE,Ascending triangle,True,2,2,0,1,0,1
+OKE,Bull pennant,True,1,1,0,1,0,0
+OKE,Triple top,True,1,0,1,0,0,1
+OKE,Squeeze Play I (market P/C - open-interest substitute),False,2,1,1,0,0,2
+OKE,Tsunami (stock P/C),True,1,0,1,0,0,1
+OKE,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+OKE,Squeeze Play II-B (VIX 50/100),True,81,36,45,49,14,18
+OKE,Fast volatility swing (VIX),True,724,368,356,425,154,145
+OKE,"Squeeze Play II-A (VIX, tuned)",False,31,27,4,20,6,5
+OKE,Alexander 5% filter,False,364,182,182,196,88,80
+OKE,[GEX] Put-wall hold,False,6,6,0,0,0,6
+OKE,[GEX] Call-wall rejection,False,8,0,8,0,0,8
+OKE,[GEX] Flip cross,False,5,2,3,0,0,5
+OKE,[LMW] HS-LMW,False,22,0,22,14,5,3
+OKE,[LMW] RTOP,False,13,0,13,8,4,1
+OKE,[LMW] TTOP,False,7,0,7,5,2,0
+OKE,[LMW] TBOT,False,19,19,0,10,6,3
+OKE,[LMW] DTOP-LMW,False,24,24,0,12,8,4
+OKE,[LMW] RBOT,False,6,0,6,2,3,1
+OKE,[LMW] IHS-LMW,False,12,12,0,6,4,2
+OKE,[LMW] DBOT-LMW,False,23,0,23,13,7,3
+OKE,[LMW] BTOP,False,5,0,5,3,1,1
+OKE,[LMW] BBOT,False,6,6,0,4,0,2
+PHM,MA crossover 10/50,True,164,83,81,107,31,26
+PHM,MACD 12/26/9,True,484,243,241,290,95,99
+PHM,Momentum 12/9,True,851,429,422,501,167,183
+PHM,Breakout 20-day,True,379,221,158,231,74,74
+PHM,Breakout 50-day,True,246,157,89,135,56,55
+PHM,Price vs SMA 10,True,811,409,402,497,155,159
+PHM,Price vs SMA 50,True,340,173,167,214,67,59
+PHM,Price vs SMA 200,True,165,81,84,108,31,26
+PHM,RSI 14,True,404,169,235,256,65,83
+PHM,Bollinger 20/2.0,True,249,109,140,155,50,44
+PHM,ROC 12,True,345,189,156,206,47,92
+PHM,Support bounce,True,57,57,0,39,13,5
+PHM,Resistance bounce,True,65,0,65,50,6,9
+PHM,Rounding bottom,True,25,25,0,14,6,5
+PHM,Bull flag,True,4,4,0,3,0,1
+PHM,Rounding top,True,13,0,13,9,1,3
+PHM,Double top,True,7,0,7,5,0,2
+PHM,Rising wedge,True,1,0,1,1,0,0
+PHM,Inverse head-and-shoulders,True,9,9,0,6,1,2
+PHM,Rectangle,True,23,18,5,8,11,4
+PHM,Double bottom,True,14,14,0,11,0,3
+PHM,Head-and-shoulders top,True,8,0,8,5,1,2
+PHM,Island top,True,5,0,5,2,1,2
+PHM,Ascending triangle,True,4,4,0,3,0,1
+PHM,Descending triangle,True,2,0,2,1,1,0
+PHM,Bear flag,True,1,0,1,1,0,0
+PHM,Bull pennant,True,1,1,0,0,1,0
+PHM,Bear pennant,True,1,0,1,0,0,1
+PHM,Cup and handle,True,1,1,0,0,0,1
+PHM,Island bottom,True,2,2,0,0,0,2
+PHM,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+PHM,Tsunami (stock P/C),True,1,1,0,0,0,1
+PHM,Squeeze Play II-B (VIX 50/100),True,86,35,51,55,15,16
+PHM,Fast volatility swing (VIX),True,724,368,356,425,154,145
+PHM,"Squeeze Play II-A (VIX, tuned)",False,39,35,4,25,11,3
+PHM,Alexander 5% filter,False,605,302,303,422,87,96
+PHM,[GEX] Put-wall hold,False,8,8,0,0,0,8
+PHM,[GEX] Call-wall rejection,False,12,0,12,0,0,12
+PHM,[GEX] Flip cross,False,10,6,4,0,0,10
+PHM,[LMW] DTOP-LMW,False,22,22,0,12,5,5
+PHM,[LMW] HS-LMW,False,17,0,17,12,2,3
+PHM,[LMW] IHS-LMW,False,19,19,0,15,2,2
+PHM,[LMW] TBOT,False,9,9,0,4,4,1
+PHM,[LMW] DBOT-LMW,False,17,0,17,9,1,7
+PHM,[LMW] BBOT,False,7,7,0,5,1,1
+PHM,[LMW] BTOP,False,7,0,7,6,1,0
+PHM,[LMW] TTOP,False,6,0,6,4,1,1
+PHM,[LMW] RBOT,False,3,0,3,1,2,0
+PHM,[LMW] RTOP,False,1,0,1,0,1,0
+PPL,MA crossover 10/50,True,158,80,78,93,31,34
+PPL,MACD 12/26/9,True,444,223,221,276,88,80
+PPL,Momentum 12/9,True,880,444,436,527,174,179
+PPL,Breakout 20-day,True,386,245,141,228,73,85
+PPL,Breakout 50-day,True,229,162,67,142,43,44
+PPL,Price vs SMA 10,True,845,443,402,505,174,166
+PPL,Price vs SMA 50,True,345,180,165,217,57,71
+PPL,Price vs SMA 200,True,167,83,84,102,23,42
+PPL,RSI 14,True,374,144,230,223,76,75
+PPL,Bollinger 20/2.0,True,262,128,134,165,47,50
+PPL,ROC 12,True,310,137,173,174,68,68
+PPL,Support bounce,True,132,132,0,31,56,45
+PPL,Resistance bounce,True,93,0,93,18,34,41
+PPL,Descending triangle,True,1,0,1,1,0,0
+PPL,Rounding top,True,21,0,21,11,5,5
+PPL,Head-and-shoulders top,True,8,0,8,4,2,2
+PPL,Rounding bottom,True,18,18,0,13,3,2
+PPL,Double bottom,True,4,4,0,2,1,1
+PPL,Bull pennant,True,1,1,0,1,0,0
+PPL,Bull flag,True,2,2,0,1,1,0
+PPL,Rectangle,True,38,25,13,26,4,8
+PPL,Inverse head-and-shoulders,True,10,10,0,4,3,3
+PPL,Ascending triangle,True,1,1,0,1,0,0
+PPL,Bear pennant,True,1,0,1,1,0,0
+PPL,Island bottom,True,1,1,0,1,0,0
+PPL,Triple bottom,True,2,2,0,1,0,1
+PPL,Island top,True,1,0,1,0,0,1
+PPL,Squeeze Play I (market P/C - open-interest substitute),False,3,2,1,0,0,3
+PPL,Tsunami (stock P/C),True,1,0,1,0,0,1
+PPL,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+PPL,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+PPL,Squeeze Play II-B (VIX 50/100),True,81,34,47,53,11,17
+PPL,Fast volatility swing (VIX),True,724,368,356,425,154,145
+PPL,"Squeeze Play II-A (VIX, tuned)",False,28,25,3,16,7,5
+PPL,Alexander 5% filter,False,258,129,129,161,50,47
+PPL,[GEX] Put-wall hold,False,10,10,0,0,0,10
+PPL,[GEX] Call-wall rejection,False,5,0,5,0,0,5
+PPL,[GEX] Flip cross,False,1,0,1,0,0,1
+PPL,[LMW] TTOP,False,10,0,10,7,3,0
+PPL,[LMW] RBOT,False,11,0,11,8,2,1
+PPL,[LMW] DBOT-LMW,False,16,0,16,11,2,3
+PPL,[LMW] HS-LMW,False,27,0,27,18,3,6
+PPL,[LMW] IHS-LMW,False,38,38,0,25,10,3
+PPL,[LMW] DTOP-LMW,False,54,54,0,35,16,3
+PPL,[LMW] TBOT,False,11,11,0,6,3,2
+PPL,[LMW] RTOP,False,16,0,16,11,3,2
+PPL,[LMW] BTOP,False,6,0,6,3,2,1
+PPL,[LMW] BBOT,False,4,4,0,1,2,1
+PTC,MA crossover 10/50,True,158,79,79,92,33,33
+PTC,MACD 12/26/9,True,424,214,210,247,89,88
+PTC,Momentum 12/9,True,843,407,436,503,177,163
+PTC,Breakout 20-day,True,377,214,163,221,85,71
+PTC,Breakout 50-day,True,242,151,91,149,52,41
+PTC,Price vs SMA 10,True,800,407,393,473,154,173
+PTC,Price vs SMA 50,True,300,146,154,181,54,65
+PTC,Price vs SMA 200,True,155,77,78,104,24,27
+PTC,RSI 14,True,407,175,232,241,85,81
+PTC,Bollinger 20/2.0,True,262,132,130,156,53,53
+PTC,ROC 12,True,302,154,148,178,60,64
+PTC,Support bounce,True,81,81,0,62,0,19
+PTC,Resistance bounce,True,44,0,44,40,0,4
+PTC,Rounding top,True,29,0,29,16,4,9
+PTC,Inverse head-and-shoulders,True,9,9,0,6,2,1
+PTC,Rounding bottom,True,22,22,0,12,4,6
+PTC,Rectangle,True,7,6,1,5,0,2
+PTC,Head-and-shoulders top,True,7,0,7,5,1,1
+PTC,Double bottom,True,7,7,0,5,1,1
+PTC,Double top,True,4,0,4,3,1,0
+PTC,Bear flag,True,1,0,1,1,0,0
+PTC,Island top,True,3,0,3,2,0,1
+PTC,Island bottom,True,2,2,0,1,0,1
+PTC,Bull flag,True,7,7,0,3,0,4
+PTC,Bull pennant,True,1,1,0,0,1,0
+PTC,Triple top,True,2,0,2,0,0,2
+PTC,Bear pennant,True,1,0,1,0,0,1
+PTC,Squeeze Play I (equity P/C),True,1,1,0,0,0,1
+PTC,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+PTC,Tsunami (stock P/C),True,1,1,0,0,0,1
+PTC,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+PTC,Squeeze Play II-B (VIX 50/100),True,89,36,53,55,18,16
+PTC,Fast volatility swing (VIX),True,724,368,356,425,154,145
+PTC,"Squeeze Play II-A (VIX, tuned)",False,33,28,5,22,5,6
+PTC,Alexander 5% filter,False,527,264,263,361,93,73
+PTC,[GEX] Put-wall hold,False,1,1,0,0,0,1
+PTC,[GEX] Call-wall rejection,False,4,0,4,0,0,4
+PTC,[GEX] Flip cross,False,7,4,3,0,0,7
+PTC,[LMW] BTOP,False,11,0,11,8,3,0
+PTC,[LMW] DBOT-LMW,False,19,0,19,8,2,9
+PTC,[LMW] DTOP-LMW,False,28,28,0,14,8,6
+PTC,[LMW] TTOP,False,6,0,6,6,0,0
+PTC,[LMW] IHS-LMW,False,14,14,0,7,4,3
+PTC,[LMW] TBOT,False,10,10,0,4,3,3
+PTC,[LMW] BBOT,False,6,6,0,2,2,2
+PTC,[LMW] HS-LMW,False,8,0,8,5,1,2
+PTC,[LMW] RBOT,False,3,0,3,2,0,1
+PTC,[LMW] RTOP,False,7,0,7,3,1,3
+SPGI,MA crossover 10/50,True,144,72,72,95,19,30
+SPGI,MACD 12/26/9,True,458,231,227,275,101,82
+SPGI,Momentum 12/9,True,882,439,443,533,189,160
+SPGI,Breakout 20-day,True,424,271,153,234,99,91
+SPGI,Breakout 50-day,True,291,199,92,154,77,60
+SPGI,Price vs SMA 10,True,800,409,391,481,166,153
+SPGI,Price vs SMA 50,True,272,147,125,175,45,52
+SPGI,Price vs SMA 200,True,130,65,65,77,14,39
+SPGI,RSI 14,True,401,138,263,225,95,81
+SPGI,Bollinger 20/2.0,True,247,126,121,161,43,43
+SPGI,ROC 12,True,308,140,168,194,59,55
+SPGI,Resistance bounce,True,36,0,36,31,0,5
+SPGI,Support bounce,True,44,44,0,34,0,10
+SPGI,Ascending triangle,True,3,3,0,3,0,0
+SPGI,Rounding top,True,12,0,12,5,2,5
+SPGI,Island bottom,True,5,5,0,3,1,1
+SPGI,Double top,True,6,0,6,4,0,2
+SPGI,Rectangle,True,28,17,11,17,6,5
+SPGI,Bear flag,True,3,0,3,2,0,1
+SPGI,Rounding bottom,True,16,16,0,14,2,0
+SPGI,Head-and-shoulders top,True,8,0,8,6,1,1
+SPGI,Inverse head-and-shoulders,True,6,6,0,3,1,2
+SPGI,Double bottom,True,7,7,0,5,0,2
+SPGI,Island top,True,6,0,6,4,1,1
+SPGI,Bull pennant,True,1,1,0,1,0,0
+SPGI,Bull flag,True,1,1,0,0,1,0
+SPGI,Triple top,True,1,0,1,0,0,1
+SPGI,Squeeze Play I (equity P/C),True,1,0,1,0,0,1
+SPGI,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+SPGI,Tsunami (stock P/C),True,1,1,0,0,0,1
+SPGI,Squeeze Play II-B (VIX 50/100),True,81,39,42,50,13,18
+SPGI,Fast volatility swing (VIX),True,724,368,356,425,154,145
+SPGI,"Squeeze Play II-A (VIX, tuned)",False,34,28,6,23,6,5
+SPGI,Alexander 5% filter,False,311,156,155,201,57,53
+SPGI,[GEX] Put-wall hold,False,10,10,0,0,0,10
+SPGI,[GEX] Call-wall rejection,False,14,0,14,0,0,14
+SPGI,[GEX] Flip cross,False,11,5,6,0,0,11
+SPGI,[LMW] TBOT,False,11,11,0,7,2,2
+SPGI,[LMW] HS-LMW,False,15,0,15,11,0,4
+SPGI,[LMW] DBOT-LMW,False,13,0,13,10,2,1
+SPGI,[LMW] TTOP,False,7,0,7,5,1,1
+SPGI,[LMW] DTOP-LMW,False,30,30,0,19,6,5
+SPGI,[LMW] RBOT,False,4,0,4,2,0,2
+SPGI,[LMW] IHS-LMW,False,20,20,0,12,5,3
+SPGI,[LMW] RTOP,False,6,0,6,6,0,0
+SPGI,[LMW] BBOT,False,6,6,0,4,0,2
+SPGI,[LMW] BTOP,False,7,0,7,4,2,1
+TECH,MA crossover 10/50,True,173,87,86,108,22,43
+TECH,MACD 12/26/9,True,449,220,229,286,88,75
+TECH,Momentum 12/9,True,838,420,418,503,167,168
+TECH,Breakout 20-day,True,369,216,153,216,77,76
+TECH,Breakout 50-day,True,230,150,80,130,58,42
+TECH,Price vs SMA 10,True,834,422,412,513,162,159
+TECH,Price vs SMA 50,True,331,170,161,208,51,72
+TECH,Price vs SMA 200,True,172,93,79,111,21,40
+TECH,RSI 14,True,388,166,222,209,91,88
+TECH,Bollinger 20/2.0,True,239,112,127,156,40,43
+TECH,ROC 12,True,312,161,151,171,68,73
+TECH,Resistance bounce,True,36,0,36,31,0,5
+TECH,Support bounce,True,62,62,0,54,0,8
+TECH,Descending triangle,True,1,0,1,1,0,0
+TECH,Rectangle,True,30,20,10,21,7,2
+TECH,Rounding bottom,True,29,29,0,19,5,5
+TECH,Cup and handle,True,1,1,0,1,0,0
+TECH,Rounding top,True,22,0,22,14,4,4
+TECH,Double bottom,True,13,13,0,8,3,2
+TECH,Ascending triangle,True,4,4,0,3,1,0
+TECH,Head-and-shoulders top,True,7,0,7,5,2,0
+TECH,Double top,True,13,0,13,5,2,6
+TECH,Inverse head-and-shoulders,True,9,9,0,4,3,2
+TECH,Bull flag,True,3,3,0,1,1,1
+TECH,Bear pennant,True,1,0,1,1,0,0
+TECH,Island top,True,1,0,1,1,0,0
+TECH,Bear flag,True,1,0,1,0,0,1
+TECH,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+TECH,Tsunami (stock P/C),True,1,1,0,0,0,1
+TECH,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+TECH,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+TECH,Squeeze Play II-B (VIX 50/100),True,89,35,54,55,17,17
+TECH,Fast volatility swing (VIX),True,724,368,356,425,154,145
+TECH,"Squeeze Play II-A (VIX, tuned)",False,28,24,4,20,3,5
+TECH,Alexander 5% filter,False,369,185,184,204,58,107
+TECH,[GEX] Put-wall hold,False,1,1,0,0,0,1
+TECH,[GEX] Call-wall rejection,False,1,0,1,0,0,1
+TECH,[GEX] Flip cross,False,5,3,2,0,0,5
+TECH,[LMW] TBOT,False,9,9,0,8,1,0
+TECH,[LMW] TTOP,False,4,0,4,3,0,1
+TECH,[LMW] RTOP,False,9,0,9,5,3,1
+TECH,[LMW] HS-LMW,False,24,0,24,18,3,3
+TECH,[LMW] IHS-LMW,False,25,25,0,19,5,1
+TECH,[LMW] DBOT-LMW,False,17,0,17,12,1,4
+TECH,[LMW] DTOP-LMW,False,29,29,0,22,3,4
+TECH,[LMW] RBOT,False,5,0,5,3,2,0
+TECH,[LMW] BTOP,False,4,0,4,2,1,1
+TECH,[LMW] BBOT,False,4,4,0,1,1,2
+UNH,MA crossover 10/50,True,163,82,81,101,24,38
+UNH,MACD 12/26/9,True,473,238,235,282,105,86
+UNH,Momentum 12/9,True,814,401,413,487,171,156
+UNH,Breakout 20-day,True,383,250,133,223,75,85
+UNH,Breakout 50-day,True,252,184,68,144,54,54
+UNH,Price vs SMA 10,True,806,413,393,492,161,153
+UNH,Price vs SMA 50,True,318,162,156,182,70,66
+UNH,Price vs SMA 200,True,120,65,55,73,12,35
+UNH,RSI 14,True,398,136,262,234,81,83
+UNH,Bollinger 20/2.0,True,270,126,144,148,61,61
+UNH,ROC 12,True,297,166,131,171,63,63
+UNH,Support bounce,True,31,31,0,12,1,18
+UNH,Resistance bounce,True,13,0,13,4,0,9
+UNH,Rounding top,True,24,0,24,11,3,10
+UNH,Island bottom,True,7,7,0,4,0,3
+UNH,Bull flag,True,5,5,0,3,1,1
+UNH,Rounding bottom,True,31,31,0,17,6,8
+UNH,Ascending triangle,True,3,3,0,3,0,0
+UNH,Rectangle,True,29,20,9,15,11,3
+UNH,Head-and-shoulders top,True,6,0,6,4,1,1
+UNH,Double bottom,True,8,8,0,7,1,0
+UNH,Double top,True,3,0,3,2,0,1
+UNH,Triple bottom,True,1,1,0,1,0,0
+UNH,Inverse head-and-shoulders,True,9,9,0,6,3,0
+UNH,Island top,True,7,0,7,3,2,2
+UNH,Bull pennant,True,1,1,0,1,0,0
+UNH,Cup and handle,True,1,1,0,1,0,0
+UNH,Descending triangle,True,3,0,3,0,2,1
+UNH,Tsunami (stock P/C),True,1,1,0,0,0,1
+UNH,Tsunami (stock P/C - open-interest substitute),False,1,1,0,0,0,1
+UNH,Squeeze Play II-B (VIX 50/100),True,83,34,49,50,16,17
+UNH,Fast volatility swing (VIX),True,724,368,356,425,154,145
+UNH,"Squeeze Play II-A (VIX, tuned)",False,38,32,6,24,8,6
+UNH,Alexander 5% filter,False,342,171,171,216,56,70
+UNH,[GEX] Put-wall hold,False,14,14,0,0,0,14
+UNH,[GEX] Call-wall rejection,False,18,0,18,0,0,18
+UNH,[GEX] Flip cross,False,12,6,6,0,0,12
+UNH,[LMW] IHS-LMW,False,21,21,0,9,7,5
+UNH,[LMW] DTOP-LMW,False,37,37,0,23,6,8
+UNH,[LMW] HS-LMW,False,21,0,21,12,5,4
+UNH,[LMW] TBOT,False,16,16,0,8,7,1
+UNH,[LMW] RBOT,False,4,0,4,2,2,0
+UNH,[LMW] DBOT-LMW,False,11,0,11,5,3,3
+UNH,[LMW] TTOP,False,6,0,6,3,0,3
+UNH,[LMW] RTOP,False,7,0,7,4,2,1
+UNH,[LMW] BBOT,False,8,8,0,0,3,5
+UNH,[LMW] BTOP,False,3,0,3,0,2,1
+UNP,MA crossover 10/50,True,163,82,81,87,35,41
+UNP,MACD 12/26/9,True,476,239,237,296,95,85
+UNP,Momentum 12/9,True,908,472,436,550,171,187
+UNP,Breakout 20-day,True,379,243,136,236,67,76
+UNP,Breakout 50-day,True,249,176,73,154,46,49
+UNP,Price vs SMA 10,True,841,423,418,510,160,171
+UNP,Price vs SMA 50,True,339,171,168,198,66,75
+UNP,Price vs SMA 200,True,127,67,60,61,25,41
+UNP,RSI 14,True,382,141,241,224,82,76
+UNP,Bollinger 20/2.0,True,253,120,133,145,50,58
+UNP,ROC 12,True,313,156,157,195,51,67
+UNP,Support bounce,True,51,51,0,27,8,16
+UNP,Resistance bounce,True,34,0,34,11,6,17
+UNP,Island top,True,6,0,6,5,1,0
+UNP,Rounding top,True,17,0,17,8,4,5
+UNP,Island bottom,True,6,6,0,5,0,1
+UNP,Rounding bottom,True,23,23,0,15,2,6
+UNP,Head-and-shoulders top,True,6,0,6,4,0,2
+UNP,Rectangle,True,43,30,13,26,7,10
+UNP,Cup and handle,True,2,2,0,2,0,0
+UNP,Double bottom,True,8,8,0,4,2,2
+UNP,Bull flag,True,2,2,0,1,1,0
+UNP,Inverse head-and-shoulders,True,8,8,0,4,2,2
+UNP,Triple bottom,True,1,1,0,1,0,0
+UNP,Bear pennant,True,1,0,1,1,0,0
+UNP,Bear flag,True,1,0,1,1,0,0
+UNP,Double top,True,2,0,2,0,0,2
+UNP,Ascending triangle,True,1,1,0,0,0,1
+UNP,Squeeze Play I (market P/C - open-interest substitute),False,1,0,1,0,0,1
+UNP,Tsunami (stock P/C),True,1,0,1,0,0,1
+UNP,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+UNP,Squeeze Play II-B (stock IV),True,1,1,0,0,0,1
+UNP,Squeeze Play II-B (VIX 50/100),True,84,34,50,52,15,17
+UNP,Fast volatility swing (VIX),True,724,368,356,425,154,145
+UNP,"Squeeze Play II-A (VIX, tuned)",False,30,26,4,19,7,4
+UNP,Alexander 5% filter,False,321,161,160,207,64,50
+UNP,[GEX] Put-wall hold,False,3,3,0,0,0,3
+UNP,[GEX] Call-wall rejection,False,12,0,12,0,0,12
+UNP,[GEX] Flip cross,False,2,1,1,0,0,2
+UNP,[LMW] DBOT-LMW,False,22,0,22,10,3,9
+UNP,[LMW] BBOT,False,9,9,0,7,2,0
+UNP,[LMW] DTOP-LMW,False,41,41,0,33,5,3
+UNP,[LMW] TBOT,False,14,14,0,11,1,2
+UNP,[LMW] RTOP,False,9,0,9,9,0,0
+UNP,[LMW] BTOP,False,10,0,10,8,2,0
+UNP,[LMW] IHS-LMW,False,28,28,0,15,4,9
+UNP,[LMW] RBOT,False,10,0,10,6,2,2
+UNP,[LMW] HS-LMW,False,21,0,21,14,4,3
+UNP,[LMW] TTOP,False,10,0,10,7,2,1
+URI,MA crossover 10/50,True,151,76,75,94,28,29
+URI,MACD 12/26/9,True,430,220,210,251,89,90
+URI,Momentum 12/9,True,871,443,428,524,185,162
+URI,Breakout 20-day,True,420,271,149,253,84,83
+URI,Breakout 50-day,True,283,195,88,163,61,59
+URI,Price vs SMA 10,True,773,411,362,450,152,171
+URI,Price vs SMA 50,True,260,134,126,155,58,47
+URI,Price vs SMA 200,True,135,67,68,80,23,32
+URI,RSI 14,True,421,156,265,258,85,78
+URI,Bollinger 20/2.0,True,259,120,139,150,42,67
+URI,ROC 12,True,309,157,152,179,52,78
+URI,Resistance bounce,True,33,0,33,24,9,0
+URI,Support bounce,True,33,33,0,23,10,0
+URI,Bear flag,True,3,0,3,1,1,1
+URI,Island top,True,6,0,6,1,3,2
+URI,Rounding bottom,True,24,24,0,12,4,8
+URI,Rounding top,True,23,0,23,9,7,7
+URI,Inverse head-and-shoulders,True,8,8,0,4,3,1
+URI,Double top,True,10,0,10,4,4,2
+URI,Rectangle,True,10,6,4,6,1,3
+URI,Double bottom,True,9,9,0,4,1,4
+URI,Descending triangle,True,1,0,1,1,0,0
+URI,Ascending triangle,True,2,2,0,1,0,1
+URI,Head-and-shoulders top,True,3,0,3,1,2,0
+URI,Bull pennant,True,1,1,0,1,0,0
+URI,Island bottom,True,5,5,0,2,1,2
+URI,Symmetrical triangle,True,1,0,1,1,0,0
+URI,Bull flag,True,5,5,0,1,1,3
+URI,Squeeze Play II-B (stock IV),True,1,0,1,0,0,1
+URI,Squeeze Play II-B (VIX 50/100),True,90,36,54,56,17,17
+URI,Fast volatility swing (VIX),True,724,368,356,425,154,145
+URI,"Squeeze Play II-A (VIX, tuned)",False,32,28,4,21,8,3
+URI,Alexander 5% filter,False,595,297,298,386,109,100
+URI,[GEX] Put-wall hold,False,11,11,0,0,0,11
+URI,[GEX] Call-wall rejection,False,11,0,11,0,0,11
+URI,[GEX] Flip cross,False,17,10,7,0,0,17
+URI,[LMW] DTOP-LMW,False,20,20,0,12,4,4
+URI,[LMW] TBOT,False,14,14,0,8,3,3
+URI,[LMW] HS-LMW,False,7,0,7,4,1,2
+URI,[LMW] DBOT-LMW,False,7,0,7,7,0,0
+URI,[LMW] IHS-LMW,False,9,9,0,8,0,1
+URI,[LMW] TTOP,False,7,0,7,3,2,2
+URI,[LMW] BTOP,False,3,0,3,3,0,0
+URI,[LMW] BBOT,False,4,4,0,2,0,2
+URI,[LMW] RTOP,False,4,0,4,2,1,1
+URI,[LMW] RBOT,False,2,0,2,1,1,0
+WAT,MA crossover 10/50,True,160,81,79,89,41,30
+WAT,MACD 12/26/9,True,462,232,230,282,90,90
+WAT,Momentum 12/9,True,847,438,409,505,159,183
+WAT,Breakout 20-day,True,383,240,143,227,80,76
+WAT,Breakout 50-day,True,254,171,83,147,56,51
+WAT,Price vs SMA 10,True,829,425,404,500,155,174
+WAT,Price vs SMA 50,True,312,157,155,182,61,69
+WAT,Price vs SMA 200,True,143,75,68,73,35,35
+WAT,RSI 14,True,400,166,234,240,88,72
+WAT,Bollinger 20/2.0,True,286,137,149,181,55,50
+WAT,ROC 12,True,287,148,139,150,61,76
+WAT,Resistance bounce,True,27,0,27,12,9,6
+WAT,Support bounce,True,48,48,0,15,17,16
+WAT,Descending triangle,True,1,0,1,1,0,0
+WAT,Double top,True,8,0,8,4,2,2
+WAT,Head-and-shoulders top,True,7,0,7,5,1,1
+WAT,Inverse head-and-shoulders,True,12,12,0,8,3,1
+WAT,Rectangle,True,28,17,11,19,6,3
+WAT,Rounding top,True,28,0,28,17,6,5
+WAT,Bear flag,True,3,0,3,2,1,0
+WAT,Island top,True,4,0,4,4,0,0
+WAT,Rounding bottom,True,19,19,0,12,1,6
+WAT,Ascending triangle,True,3,3,0,3,0,0
+WAT,Bull pennant,True,3,3,0,3,0,0
+WAT,Double bottom,True,5,5,0,1,3,1
+WAT,Bull flag,True,2,2,0,2,0,0
+WAT,Island bottom,True,5,5,0,2,1,2
+WAT,Triple bottom,True,1,1,0,1,0,0
+WAT,Cup and handle,True,2,2,0,0,1,1
+WAT,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+WAT,Tsunami (stock P/C),True,1,0,1,0,0,1
+WAT,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+WAT,Squeeze Play II-B (VIX 50/100),True,78,34,44,51,10,17
+WAT,Fast volatility swing (VIX),True,724,368,356,425,154,145
+WAT,"Squeeze Play II-A (VIX, tuned)",False,32,30,2,19,8,5
+WAT,Alexander 5% filter,False,360,180,180,210,59,91
+WAT,[GEX] Put-wall hold,False,10,10,0,0,0,10
+WAT,[GEX] Call-wall rejection,False,13,0,13,0,0,13
+WAT,[GEX] Flip cross,False,2,1,1,0,0,2
+WAT,[LMW] DBOT-LMW,False,19,0,19,10,2,7
+WAT,[LMW] HS-LMW,False,22,0,22,14,3,5
+WAT,[LMW] BBOT,False,7,7,0,6,1,0
+WAT,[LMW] TTOP,False,12,0,12,8,1,3
+WAT,[LMW] DTOP-LMW,False,24,24,0,17,1,6
+WAT,[LMW] IHS-LMW,False,12,12,0,8,4,0
+WAT,[LMW] RTOP,False,15,0,15,10,3,2
+WAT,[LMW] BTOP,False,5,0,5,5,0,0
+WAT,[LMW] TBOT,False,11,11,0,4,4,3
+WAT,[LMW] RBOT,False,9,0,9,5,2,2
+WMT,MA crossover 10/50,True,170,83,87,110,23,37
+WMT,MACD 12/26/9,True,453,229,224,277,88,88
+WMT,Momentum 12/9,True,850,440,410,520,163,167
+WMT,Breakout 20-day,True,379,244,135,214,77,88
+WMT,Breakout 50-day,True,245,172,73,133,55,57
+WMT,Price vs SMA 10,True,795,410,385,497,147,151
+WMT,Price vs SMA 50,True,360,184,176,225,61,74
+WMT,Price vs SMA 200,True,174,90,84,111,40,23
+WMT,RSI 14,True,395,169,226,223,88,84
+WMT,Bollinger 20/2.0,True,280,133,147,169,61,50
+WMT,ROC 12,True,282,139,143,165,64,53
+WMT,Support bounce,True,78,78,0,60,12,6
+WMT,Resistance bounce,True,93,0,93,78,5,10
+WMT,Rounding top,True,19,0,19,14,4,1
+WMT,Rounding bottom,True,34,34,0,19,8,7
+WMT,Rectangle,True,32,20,12,16,9,7
+WMT,Bull flag,True,3,3,0,2,1,0
+WMT,Triple bottom,True,4,4,0,2,1,1
+WMT,Head-and-shoulders top,True,6,0,6,6,0,0
+WMT,Inverse head-and-shoulders,True,11,11,0,4,4,3
+WMT,Triple top,True,3,0,3,2,1,0
+WMT,Double bottom,True,4,4,0,3,0,1
+WMT,Bull pennant,True,1,1,0,1,0,0
+WMT,Double top,True,4,0,4,1,0,3
+WMT,Island top,True,3,0,3,2,0,1
+WMT,Island bottom,True,1,1,0,1,0,0
+WMT,Ascending triangle,True,1,1,0,0,1,0
+WMT,Bear flag,True,2,0,2,0,1,1
+WMT,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+WMT,Squeeze Play I (market P/C - open-interest substitute),False,1,1,0,0,0,1
+WMT,Squeeze Play II-B (VIX 50/100),True,89,37,52,55,17,17
+WMT,Fast volatility swing (VIX),True,724,368,356,425,154,145
+WMT,"Squeeze Play II-A (VIX, tuned)",False,32,26,6,22,6,4
+WMT,Alexander 5% filter,False,220,110,110,129,38,53
+WMT,[GEX] Put-wall hold,False,14,14,0,0,0,14
+WMT,[GEX] Call-wall rejection,False,12,0,12,0,0,12
+WMT,[GEX] Flip cross,False,13,6,7,0,0,13
+WMT,[LMW] DTOP-LMW,False,43,43,0,26,6,11
+WMT,[LMW] DBOT-LMW,False,19,0,19,9,5,5
+WMT,[LMW] HS-LMW,False,22,0,22,14,4,4
+WMT,[LMW] IHS-LMW,False,36,36,0,24,5,7
+WMT,[LMW] TBOT,False,11,11,0,7,0,4
+WMT,[LMW] BBOT,False,7,7,0,4,2,1
+WMT,[LMW] RTOP,False,9,0,9,5,3,1
+WMT,[LMW] TTOP,False,3,0,3,1,1,1
+WMT,[LMW] BTOP,False,5,0,5,1,3,1
+WMT,[LMW] RBOT,False,11,0,11,5,5,1
+WST,MA crossover 10/50,True,146,74,72,89,26,31
+WST,MACD 12/26/9,True,465,231,234,288,77,100
+WST,Momentum 12/9,True,842,404,438,500,173,169
+WST,Breakout 20-day,True,381,224,157,226,89,66
+WST,Breakout 50-day,True,243,163,80,148,57,38
+WST,Price vs SMA 10,True,813,416,397,503,142,168
+WST,Price vs SMA 50,True,277,153,124,163,48,66
+WST,Price vs SMA 200,True,102,52,50,41,25,36
+WST,RSI 14,True,401,150,251,229,90,82
+WST,Bollinger 20/2.0,True,289,135,154,170,53,66
+WST,ROC 12,True,301,144,157,185,59,57
+WST,Support bounce,True,26,26,0,18,0,8
+WST,Resistance bounce,True,26,0,26,14,0,12
+WST,Rounding bottom,True,25,25,0,14,6,5
+WST,Double bottom,True,12,12,0,7,2,3
+WST,Ascending triangle,True,5,5,0,2,0,3
+WST,Head-and-shoulders top,True,4,0,4,2,1,1
+WST,Rounding top,True,21,0,21,11,4,6
+WST,Double top,True,4,0,4,2,0,2
+WST,Inverse head-and-shoulders,True,8,8,0,3,2,3
+WST,Rectangle,True,18,9,9,10,6,2
+WST,Island top,True,3,0,3,1,1,1
+WST,Bear flag,True,1,0,1,1,0,0
+WST,Cup and handle,True,3,3,0,2,0,1
+WST,Island bottom,True,3,3,0,2,0,1
+WST,Bull pennant,True,2,2,0,1,1,0
+WST,Bull flag,True,1,1,0,0,1,0
+WST,Descending triangle,True,1,0,1,0,1,0
+WST,Triple bottom,True,1,1,0,0,1,0
+WST,Squeeze Play I (equity P/C),True,2,1,1,0,0,2
+WST,Tsunami (stock P/C),True,1,0,1,0,0,1
+WST,Tsunami (stock P/C - open-interest substitute),False,1,0,1,0,0,1
+WST,Squeeze Play II-B (VIX 50/100),True,83,34,49,50,16,17
+WST,Fast volatility swing (VIX),True,724,368,356,425,154,145
+WST,"Squeeze Play II-A (VIX, tuned)",False,33,29,4,22,6,5
+WST,Alexander 5% filter,False,355,178,177,205,57,93
+WST,[GEX] Put-wall hold,False,7,7,0,0,0,7
+WST,[GEX] Call-wall rejection,False,7,0,7,0,0,7
+WST,[GEX] Flip cross,False,7,4,3,0,0,7
+WST,[LMW] HS-LMW,False,23,0,23,20,2,1
+WST,[LMW] BTOP,False,4,0,4,3,1,0
+WST,[LMW] BBOT,False,4,4,0,3,0,1
+WST,[LMW] IHS-LMW,False,27,27,0,17,8,2
+WST,[LMW] DBOT-LMW,False,22,0,22,16,5,1
+WST,[LMW] TTOP,False,8,0,8,6,2,0
+WST,[LMW] DTOP-LMW,False,30,30,0,23,4,3
+WST,[LMW] TBOT,False,12,12,0,8,2,2
+WST,[LMW] RTOP,False,5,0,5,4,0,1
+WST,[LMW] RBOT,False,3,0,3,3,0,0

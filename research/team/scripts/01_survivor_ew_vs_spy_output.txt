@@ -1,0 +1,4 @@
+2002-01..2026-12: EW survivors CAGR 17.3%, SPY 10.0%, gap +7.3%/yr, names 367-509
+2002-01..2016-12: EW survivors CAGR 16.7%, SPY 6.7%, gap +10.0%/yr, names 367-471
+2017-01..2021-06: EW survivors CAGR 23.3%, SPY 17.7%, gap +5.6%/yr, names 471-496
+2021-07..2026-12: EW survivors CAGR 14.0%, SPY 13.2%, gap +0.8%/yr, names 496-509

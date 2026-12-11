@@ -1,0 +1,9 @@
+{
+ "champion": "included, 77 stocks with ratings",
+ "universe": 513,
+ "first_signal": "2002-09-30",
+ "last_day": "2026-11-04",
+ "variants_tried": 11,
+ "mom_top_sector_share_mean": 0.2950139587499373,
+ "mom_top_sector_share_max": 0.5098039215686274
+}

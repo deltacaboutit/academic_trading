@@ -1,0 +1,1021 @@
+ticker,rule,live_days,outcome
+MSFT,Rounding top,3,stop
+MSFT,Rectangle,14,stop
+MSFT,Double bottom,36,stop
+MSFT,Rounding bottom,11,stop
+MSFT,Rounding top,4,stop
+MSFT,Rectangle,4,stop
+MSFT,Rectangle,3,stop
+MSFT,Rounding bottom,38,stop
+MSFT,Rounding top,20,time
+MSFT,Double top,3,stop
+MSFT,Bear flag,11,stop
+MSFT,Island top,2,target
+MSFT,Rounding bottom,36,stop
+MSFT,Double bottom,4,stop
+MSFT,Island top,10,target
+MSFT,Rounding top,15,stop
+MSFT,Rectangle,21,stop
+MSFT,Rectangle,5,stop
+MSFT,Rectangle,30,stop
+MSFT,Rounding bottom,21,stop
+MSFT,Island top,2,target
+MSFT,Rounding top,27,target
+MSFT,Rectangle,2,target
+MSFT,Inverse head-and-shoulders,21,target
+MSFT,Rectangle,30,target
+MSFT,Cup and handle,81,time
+MSFT,Rounding bottom,18,stop
+MSFT,Rounding top,6,stop
+MSFT,Rounding bottom,5,target
+MSFT,Rectangle,3,stop
+MSFT,Rounding bottom,9,stop
+MSFT,Double top,3,stop
+MSFT,Rounding top,5,stop
+MSFT,Rounding top,6,stop
+MSFT,Rounding bottom,4,stop
+MSFT,Double bottom,14,stop
+MSFT,Rectangle,12,stop
+MSFT,Bull flag,4,stop
+MSFT,Rounding top,5,stop
+MSFT,Island bottom,2,target
+MSFT,Rounding bottom,8,target
+MSFT,Rounding bottom,22,stop
+MSFT,Double bottom,3,stop
+MSFT,Head-and-shoulders top,5,target
+MSFT,Rounding top,3,stop
+MSFT,Double bottom,21,target
+MSFT,Rectangle,4,stop
+MSFT,Rounding top,7,stop
+MSFT,Bear flag,23,stop
+MSFT,Inverse head-and-shoulders,8,stop
+MSFT,Rectangle,8,stop
+MSFT,Rectangle,7,stop
+MSFT,Rectangle,4,stop
+MSFT,Rectangle,6,stop
+MSFT,Rounding bottom,137,target
+MSFT,Island bottom,4,stop
+MSFT,Island top,2,target
+MSFT,Island top,7,stop
+MSFT,Inverse head-and-shoulders,24,target
+MSFT,Double bottom,5,stop
+MSFT,Head-and-shoulders top,7,stop
+MSFT,Bull flag,35,time
+MSFT,Rectangle,5,stop
+MSFT,Rounding bottom,18,target
+MSFT,Double bottom,25,stop
+MSFT,Rounding top,10,stop
+MSFT,Double bottom,3,target
+MSFT,Rounding bottom,45,time
+MSFT,Rectangle,3,target
+MSFT,Rounding bottom,4,stop
+MSFT,Rectangle,3,stop
+MSFT,Rectangle,3,stop
+MSFT,Rounding top,3,target
+MSFT,Rectangle,4,stop
+MSFT,Rectangle,4,stop
+MSFT,Double top,3,stop
+MSFT,Island bottom,2,target
+MSFT,Rectangle,19,target
+MSFT,Double bottom,59,time
+MSFT,Rectangle,15,stop
+MSFT,Rectangle,16,target
+MSFT,Rectangle,3,stop
+MSFT,Rounding top,2,stop
+MSFT,Inverse head-and-shoulders,43,target
+MSFT,Rounding top,3,stop
+MSFT,Inverse head-and-shoulders,5,stop
+MSFT,Rectangle,3,stop
+MSFT,Island top,3,stop
+MSFT,Double bottom,114,time
+MSFT,Bull flag,7,stop
+MSFT,Island bottom,2,target
+MSFT,Head-and-shoulders top,5,stop
+MSFT,Ascending triangle,3,stop
+MSFT,Inverse head-and-shoulders,3,stop
+MSFT,Ascending triangle,40,target
+MSFT,Bull pennant,34,stop
+MSFT,Rectangle,12,target
+MSFT,Rounding top,5,stop
+MSFT,Head-and-shoulders top,11,stop
+MSFT,Rounding top,6,stop
+MSFT,Island top,2,target
+MSFT,Rounding bottom,23,time
+MSFT,Rounding bottom,3,stop
+MSFT,Rounding top,4,stop
+MSFT,Rectangle,4,stop
+MSFT,Island bottom,4,stop
+MSFT,Rounding top,6,stop
+MSFT,Inverse head-and-shoulders,12,stop
+MSFT,Head-and-shoulders top,3,stop
+MSFT,Inverse head-and-shoulders,5,target
+MSFT,Rectangle,18,stop
+MSFT,Triple bottom,11,stop
+MSFT,Rectangle,11,stop
+MSFT,Island top,3,stop
+MSFT,Rounding bottom,4,stop
+MSFT,Island top,2,target
+MSFT,Rounding top,18,stop
+MSFT,Rounding bottom,3,stop
+MSFT,Island top,2,target
+MSFT,Rounding bottom,44,time
+MSFT,Rounding bottom,4,stop
+MSFT,Rounding bottom,3,stop
+WMT,Rounding top,2,stop
+WMT,Rounding bottom,47,time
+WMT,Rectangle,23,stop
+WMT,Bull flag,31,stop
+WMT,Rounding top,9,stop
+WMT,Rectangle,9,stop
+WMT,Rectangle,8,stop
+WMT,Rounding bottom,15,stop
+WMT,Rounding top,17,time
+WMT,Rounding bottom,17,stop
+WMT,Triple bottom,11,stop
+WMT,Head-and-shoulders top,9,stop
+WMT,Rectangle,11,stop
+WMT,Rounding top,22,target
+WMT,Rectangle,23,target
+WMT,Rounding top,20,time
+WMT,Inverse head-and-shoulders,10,stop
+WMT,Rounding bottom,15,stop
+WMT,Head-and-shoulders top,3,stop
+WMT,Rounding bottom,7,stop
+WMT,Rectangle,7,stop
+WMT,Rounding bottom,5,target
+WMT,Rounding bottom,3,stop
+WMT,Rounding bottom,7,stop
+WMT,Rounding bottom,8,stop
+WMT,Triple top,42,stop
+WMT,Inverse head-and-shoulders,3,stop
+WMT,Head-and-shoulders top,4,stop
+WMT,Rectangle,26,stop
+WMT,Double bottom,23,stop
+WMT,Rounding bottom,18,target
+WMT,Rounding bottom,3,stop
+WMT,Rectangle,3,stop
+WMT,Rectangle,3,stop
+WMT,Rounding top,42,time
+WMT,Head-and-shoulders top,3,stop
+WMT,Rectangle,8,stop
+WMT,Rectangle,3,stop
+WMT,Rounding bottom,22,stop
+WMT,Rectangle,22,stop
+WMT,Rounding bottom,9,target
+WMT,Inverse head-and-shoulders,26,stop
+WMT,Inverse head-and-shoulders,14,target
+WMT,Bull pennant,3,stop
+WMT,Rounding top,12,stop
+WMT,Head-and-shoulders top,6,stop
+WMT,Triple bottom,6,target
+WMT,Rounding top,5,target
+WMT,Double top,10,stop
+WMT,Double bottom,19,target
+WMT,Rectangle,24,stop
+WMT,Double bottom,3,stop
+WMT,Island top,2,target
+WMT,Rounding bottom,15,target
+WMT,Rounding bottom,3,stop
+WMT,Triple top,15,stop
+WMT,Rectangle,15,stop
+WMT,Rounding bottom,40,stop
+WMT,Rounding top,4,stop
+WMT,Rounding top,5,target
+WMT,Head-and-shoulders top,3,stop
+WMT,Rounding top,15,stop
+WMT,Rounding bottom,7,stop
+WMT,Rectangle,5,target
+WMT,Island top,3,target
+WMT,Rounding bottom,5,stop
+WMT,Rounding bottom,15,stop
+WMT,Rectangle,11,stop
+WMT,Rounding top,7,stop
+WMT,Rounding top,3,stop
+WMT,Island bottom,2,target
+WMT,Bull flag,16,stop
+WMT,Rounding top,21,time
+WMT,Inverse head-and-shoulders,8,stop
+WMT,Rounding bottom,3,stop
+WMT,Inverse head-and-shoulders,30,target
+WMT,Bull flag,28,time
+WMT,Rounding bottom,10,target
+WMT,Ascending triangle,24,target
+WMT,Rounding bottom,5,stop
+WMT,Bear flag,52,time
+WMT,Rounding top,6,stop
+WMT,Rectangle,6,stop
+WMT,Rectangle,4,stop
+WMT,Rounding bottom,7,stop
+WMT,Inverse head-and-shoulders,12,target
+WMT,Rectangle,3,stop
+WMT,Inverse head-and-shoulders,8,stop
+WMT,Rounding bottom,8,stop
+WMT,Rounding bottom,19,time
+WMT,Rounding bottom,10,stop
+WMT,Rectangle,10,stop
+WMT,Triple bottom,4,stop
+WMT,Rectangle,10,target
+WMT,Rounding bottom,4,stop
+WMT,Triple top,25,stop
+WMT,Rounding top,2,stop
+WMT,Rounding top,7,stop
+WMT,Rectangle,3,stop
+WMT,Rectangle,10,target
+WMT,Rectangle,4,target
+WMT,Rounding top,3,stop
+WMT,Rectangle,5,stop
+WMT,Double top,3,stop
+WMT,Double top,5,stop
+WMT,Triple bottom,28,stop
+WMT,Rectangle,31,stop
+WMT,Inverse head-and-shoulders,9,stop
+WMT,Island top,11,time
+WMT,Inverse head-and-shoulders,5,stop
+WMT,Rectangle,3,stop
+WMT,Rectangle,7,stop
+WMT,Rounding bottom,30,time
+WMT,Rectangle,36,time
+WMT,Rounding bottom,23,time
+WMT,Rectangle,4,stop
+WMT,Rectangle,3,stop
+WMT,Rounding bottom,14,target
+WMT,Rounding bottom,11,target
+WMT,Inverse head-and-shoulders,15,stop
+WMT,Rectangle,12,stop
+WMT,Double bottom,3,stop
+WMT,Rounding bottom,12,stop
+WMT,Rounding bottom,31,target
+WMT,Rounding bottom,15,target
+WMT,Double top,5,stop
+WMT,Rounding top,7,stop
+WMT,Bear flag,9,stop
+UNP,Island top,4,target
+UNP,Rounding top,6,stop
+UNP,Rounding top,10,stop
+UNP,Island bottom,3,stop
+UNP,Rounding bottom,8,target
+UNP,Rounding bottom,6,target
+UNP,Island bottom,2,target
+UNP,Head-and-shoulders top,44,time
+UNP,Rectangle,3,stop
+UNP,Rounding bottom,3,stop
+UNP,Rounding bottom,3,stop
+UNP,Rounding bottom,16,stop
+UNP,Cup and handle,14,stop
+UNP,Rounding top,22,stop
+UNP,Rounding bottom,17,stop
+UNP,Double bottom,31,time
+UNP,Island top,2,target
+UNP,Rectangle,3,stop
+UNP,Head-and-shoulders top,8,stop
+UNP,Bull flag,48,time
+UNP,Rectangle,8,stop
+UNP,Rectangle,5,stop
+UNP,Rectangle,3,stop
+UNP,Rectangle,10,stop
+UNP,Rounding bottom,9,stop
+UNP,Cup and handle,8,stop
+UNP,Rectangle,18,target
+UNP,Inverse head-and-shoulders,6,stop
+UNP,Rectangle,15,target
+UNP,Rounding top,8,stop
+UNP,Rectangle,4,stop
+UNP,Rounding bottom,3,stop
+UNP,Rounding top,3,stop
+UNP,Inverse head-and-shoulders,4,target
+UNP,Double bottom,7,stop
+UNP,Rounding bottom,21,time
+UNP,Rounding bottom,5,target
+UNP,Rounding bottom,3,stop
+UNP,Rectangle,3,stop
+UNP,Rectangle,32,time
+UNP,Rectangle,6,stop
+UNP,Rectangle,5,target
+UNP,Head-and-shoulders top,2,target
+UNP,Rectangle,4,target
+UNP,Rounding top,5,stop
+UNP,Island bottom,6,stop
+UNP,Island top,4,stop
+UNP,Island bottom,2,target
+UNP,Rounding bottom,12,target
+UNP,Island top,5,stop
+UNP,Rectangle,5,stop
+UNP,Rectangle,11,stop
+UNP,Rectangle,35,target
+UNP,Inverse head-and-shoulders,5,stop
+UNP,Rectangle,5,stop
+UNP,Rectangle,7,stop
+UNP,Inverse head-and-shoulders,3,stop
+UNP,Rectangle,5,stop
+UNP,Rectangle,8,stop
+UNP,Rectangle,33,target
+UNP,Rectangle,10,target
+UNP,Rectangle,3,stop
+UNP,Triple bottom,11,stop
+UNP,Rectangle,19,target
+UNP,Rounding bottom,4,stop
+UNP,Rounding bottom,21,time
+UNP,Double bottom,16,target
+UNP,Rounding top,50,time
+UNP,Rectangle,53,time
+UNP,Head-and-shoulders top,33,target
+UNP,Island bottom,3,stop
+UNP,Bear pennant,36,time
+UNP,Rounding top,4,stop
+UNP,Bear flag,8,stop
+UNP,Island top,3,target
+UNP,Rounding bottom,16,stop
+UNP,Double bottom,24,time
+UNP,Rounding top,15,stop
+UNP,Rounding bottom,2,target
+UNP,Rectangle,37,time
+UNP,Rectangle,4,stop
+UNP,Rectangle,44,time
+UNP,Rectangle,28,time
+UNP,Bull flag,22,stop
+UNP,Double bottom,4,stop
+UNP,Rounding top,9,stop
+UNP,Rounding bottom,3,stop
+UNP,Rounding top,21,stop
+UNP,Island top,2,target
+UNP,Inverse head-and-shoulders,3,stop
+UNP,Inverse head-and-shoulders,7,stop
+UNP,Double bottom,26,time
+UNP,Rectangle,55,time
+UNP,Rectangle,3,stop
+UNP,Rectangle,10,target
+UNP,Rounding top,5,stop
+UNP,Rectangle,13,stop
+UNP,Inverse head-and-shoulders,10,stop
+UNP,Rectangle,10,stop
+UNP,Rounding top,4,stop
+UNP,Inverse head-and-shoulders,3,target
+UNP,Rectangle,20,target
+UNP,Rectangle,14,target
+UNP,Rounding bottom,15,stop
+UNP,Rounding top,35,stop
+UNP,Rounding top,5,stop
+UNP,Rectangle,3,stop
+UNP,Rounding bottom,85,stop
+UNP,Rounding bottom,23,time
+UNP,Double top,4,stop
+UNP,Rounding bottom,3,stop
+UNP,Island bottom,2,target
+UNP,Double top,6,stop
+UNP,Rectangle,6,stop
+UNP,Rectangle,8,stop
+UNP,Rectangle,13,target
+UNP,Rounding top,4,stop
+UNP,Ascending triangle,15,stop
+UNP,Rounding top,3,stop
+UNP,Head-and-shoulders top,8,stop
+UNP,Double bottom,7,stop
+UNP,Double bottom,8,target
+UNP,Rounding bottom,8,stop
+UNP,Head-and-shoulders top,3,stop
+UNP,Rectangle,3,stop
+UNP,Rectangle,10,target
+UNP,Rounding bottom,8,stop
+ED,Rounding bottom,4,stop
+ED,Rounding top,3,stop
+ED,Double bottom,8,stop
+ED,Rounding bottom,6,target
+ED,Bull flag,16,stop
+ED,Rounding top,8,target
+ED,Rounding bottom,3,stop
+ED,Rounding bottom,3,stop
+ED,Rounding top,11,stop
+ED,Rounding bottom,3,stop
+ED,Rounding bottom,34,target
+ED,Rounding bottom,3,stop
+ED,Rectangle,22,stop
+ED,Head-and-shoulders top,7,stop
+ED,Double top,34,stop
+ED,Rounding top,34,stop
+ED,Rounding bottom,3,stop
+ED,Rounding bottom,3,stop
+ED,Rounding top,54,stop
+ED,Rectangle,15,target
+ED,Rounding top,9,stop
+ED,Rounding bottom,9,target
+ED,Rounding bottom,6,target
+ED,Head-and-shoulders top,6,target
+ED,Rounding top,3,stop
+ED,Rectangle,4,stop
+ED,Rectangle,3,stop
+ED,Rectangle,10,target
+ED,Rounding bottom,14,stop
+ED,Bear flag,5,stop
+ED,Rounding top,3,target
+ED,Rounding bottom,3,stop
+ED,Rectangle,31,target
+ED,Rounding bottom,3,target
+ED,Rounding top,15,stop
+ED,Island bottom,11,time
+ED,Triple bottom,3,stop
+ED,Double bottom,3,stop
+ED,Rounding bottom,3,stop
+ED,Ascending triangle,3,stop
+ED,Rectangle,3,stop
+ED,Head-and-shoulders top,8,stop
+ED,Rectangle,16,stop
+ED,Rounding bottom,5,target
+ED,Inverse head-and-shoulders,21,time
+ED,Bull flag,15,stop
+ED,Rectangle,3,stop
+ED,Rounding top,18,time
+ED,Rounding top,7,stop
+ED,Double bottom,40,target
+ED,Bull flag,46,time
+ED,Triple bottom,56,time
+ED,Double bottom,37,time
+ED,Rectangle,56,time
+ED,Rectangle,31,stop
+ED,Bear pennant,27,time
+ED,Rectangle,10,stop
+ED,Rectangle,7,stop
+ED,Rounding bottom,19,time
+ED,Rectangle,10,stop
+ED,Rectangle,4,stop
+ED,Rectangle,16,stop
+ED,Double bottom,48,time
+ED,Rounding bottom,55,time
+ED,Inverse head-and-shoulders,5,target
+ED,Rounding top,9,target
+ED,Rounding top,3,stop
+ED,Rectangle,21,stop
+ED,Rounding top,3,stop
+ED,Rounding top,2,stop
+ED,Triple bottom,48,stop
+ED,Rounding bottom,24,target
+ED,Cup and handle,3,stop
+ED,Rounding bottom,10,stop
+ED,Rounding bottom,20,time
+ED,Inverse head-and-shoulders,41,stop
+ED,Ascending triangle,6,stop
+ED,Rounding top,35,stop
+ED,Rounding top,9,stop
+ED,Descending triangle,3,stop
+ED,Rectangle,6,stop
+ED,Rectangle,31,stop
+ED,Double top,7,stop
+ED,Rounding top,4,stop
+ED,Rectangle,4,stop
+ED,Rounding top,9,stop
+ED,Bull flag,35,stop
+ED,Rectangle,3,stop
+ED,Rectangle,5,stop
+ED,Head-and-shoulders top,4,stop
+ED,Rectangle,6,stop
+ED,Rectangle,5,stop
+ED,Rectangle,8,target
+ED,Double bottom,57,time
+ED,Rectangle,9,stop
+ED,Island top,4,target
+ED,Rounding top,19,stop
+ED,Rectangle,19,stop
+ED,Rounding bottom,3,stop
+ED,Rounding bottom,3,stop
+ED,Rounding top,7,stop
+ED,Rectangle,19,target
+ED,Inverse head-and-shoulders,12,target
+ED,Rounding top,9,stop
+ED,Rectangle,9,stop
+ED,Rectangle,13,stop
+ED,Rectangle,10,stop
+ED,Rectangle,8,stop
+ED,Bear flag,26,stop
+ED,Rectangle,19,stop
+ED,Rounding bottom,30,open
+KLAC,Double bottom,6,stop
+KLAC,Bear flag,2,stop
+KLAC,Island top,3,stop
+KLAC,Head-and-shoulders top,4,stop
+KLAC,Ascending triangle,20,stop
+KLAC,Island top,2,target
+KLAC,Head-and-shoulders top,2,stop
+KLAC,Double bottom,3,stop
+KLAC,Rectangle,3,stop
+KLAC,Double top,3,stop
+KLAC,Rounding top,4,stop
+KLAC,Bull flag,38,time
+KLAC,Rounding bottom,16,time
+KLAC,Double top,24,stop
+KLAC,Rounding bottom,3,stop
+KLAC,Rectangle,21,target
+KLAC,Rectangle,18,target
+KLAC,Rounding top,35,stop
+KLAC,Rectangle,3,stop
+KLAC,Inverse head-and-shoulders,15,target
+KLAC,Cup and handle,4,stop
+KLAC,Bull flag,8,stop
+KLAC,Rectangle,5,stop
+KLAC,Inverse head-and-shoulders,4,stop
+KLAC,Rounding bottom,7,stop
+KLAC,Rounding top,10,stop
+KLAC,Rectangle,3,stop
+KLAC,Rectangle,6,stop
+KLAC,Rounding top,19,target
+KLAC,Inverse head-and-shoulders,6,stop
+KLAC,Rounding bottom,2,stop
+KLAC,Double top,7,stop
+KLAC,Rounding bottom,34,time
+KLAC,Rounding top,38,time
+KLAC,Rectangle,3,stop
+KLAC,Rounding top,6,stop
+KLAC,Rectangle,3,stop
+KLAC,Rounding bottom,31,target
+KLAC,Double bottom,10,stop
+KLAC,Rounding top,18,time
+KLAC,Double top,22,stop
+KLAC,Inverse head-and-shoulders,6,stop
+KLAC,Rectangle,6,stop
+KLAC,Head-and-shoulders top,4,stop
+KLAC,Inverse head-and-shoulders,17,stop
+KLAC,Island top,5,target
+KLAC,Rounding top,17,stop
+KLAC,Double bottom,27,time
+KLAC,Rounding top,3,stop
+KLAC,Island top,6,stop
+KLAC,Rounding bottom,21,stop
+KLAC,Rounding top,16,time
+KLAC,Island top,2,target
+KLAC,Double bottom,16,stop
+KLAC,Head-and-shoulders top,6,target
+KLAC,Rectangle,4,stop
+KLAC,Inverse head-and-shoulders,19,target
+KLAC,Rounding bottom,14,target
+KLAC,Island bottom,6,target
+KLAC,Bear flag,4,stop
+KLAC,Rounding top,8,target
+KLAC,Rounding bottom,4,stop
+KLAC,Rounding bottom,21,stop
+KLAC,Island top,2,target
+KLAC,Rounding top,33,time
+KLAC,Inverse head-and-shoulders,14,target
+KLAC,Rectangle,15,target
+KLAC,Rounding top,10,stop
+KLAC,Double bottom,3,stop
+KLAC,Rounding bottom,3,stop
+KLAC,Cup and handle,43,time
+KLAC,Rounding bottom,9,stop
+KLAC,Head-and-shoulders top,7,stop
+KLAC,Rounding bottom,19,time
+KLAC,Double bottom,7,stop
+KLAC,Head-and-shoulders top,3,stop
+KLAC,Island bottom,10,stop
+KLAC,Triple top,35,stop
+KLAC,Double bottom,39,target
+KLAC,Rounding top,21,stop
+KLAC,Bull flag,58,time
+KLAC,Head-and-shoulders top,5,target
+KLAC,Rounding top,9,stop
+KLAC,Rounding top,3,stop
+KLAC,Island bottom,11,target
+KLAC,Island top,5,stop
+KLAC,Rounding top,14,stop
+KLAC,Inverse head-and-shoulders,3,stop
+KLAC,Rounding bottom,6,target
+KLAC,Rectangle,6,stop
+KLAC,Head-and-shoulders top,3,stop
+KLAC,Rounding bottom,10,stop
+KLAC,Double bottom,5,stop
+KLAC,Double top,3,stop
+KLAC,Bear flag,29,stop
+KLAC,Double top,4,stop
+KLAC,Rounding bottom,8,stop
+KLAC,Island bottom,5,stop
+KLAC,Island top,3,target
+KLAC,Rounding bottom,14,stop
+KLAC,Island top,2,target
+KLAC,Rectangle,10,target
+KLAC,Double bottom,3,stop
+KLAC,Island bottom,3,target
+KLAC,Rectangle,11,stop
+KLAC,Rectangle,10,stop
+KLAC,Island bottom,4,stop
+KLAC,Inverse head-and-shoulders,12,target
+KLAC,Rounding bottom,10,target
+KLAC,Double bottom,4,target
+KLAC,Rounding bottom,17,time
+KLAC,Island top,3,target
+KLAC,Rectangle,4,stop
+KLAC,Rectangle,41,time
+KLAC,Double top,42,time
+KLAC,Island top,4,stop
+KLAC,Rounding top,5,stop
+KLAC,Rounding top,2,stop
+KLAC,Bull flag,6,stop
+KLAC,Rectangle,7,target
+KLAC,Island bottom,2,target
+KLAC,Rounding top,24,open
+AIG,Rounding top,12,stop
+AIG,Rectangle,9,stop
+AIG,Rectangle,3,stop
+AIG,Descending triangle,4,stop
+AIG,Inverse head-and-shoulders,7,stop
+AIG,Double bottom,3,stop
+AIG,Rounding top,10,target
+AIG,Double top,33,stop
+AIG,Triple top,29,stop
+AIG,Rectangle,25,stop
+AIG,Inverse head-and-shoulders,4,stop
+AIG,Bear flag,42,stop
+AIG,Double top,6,stop
+AIG,Rectangle,6,stop
+AIG,Bull flag,25,stop
+AIG,Head-and-shoulders top,9,stop
+AIG,Descending triangle,4,stop
+AIG,Rectangle,4,stop
+AIG,Rounding top,11,stop
+AIG,Rounding top,3,stop
+AIG,Inverse head-and-shoulders,16,target
+AIG,Rectangle,13,target
+AIG,Rounding bottom,14,stop
+AIG,Head-and-shoulders top,24,stop
+AIG,Triple top,22,stop
+AIG,Rectangle,18,stop
+AIG,Inverse head-and-shoulders,16,target
+AIG,Cup and handle,52,target
+AIG,Cup and handle,90,time
+AIG,Rounding bottom,4,stop
+AIG,Rounding top,19,stop
+AIG,Rounding top,4,stop
+AIG,Head-and-shoulders top,2,target
+AIG,Rounding top,20,stop
+AIG,Rectangle,3,stop
+AIG,Rounding top,4,stop
+AIG,Rectangle,3,stop
+AIG,Island bottom,2,stop
+AIG,Island top,2,target
+AIG,Inverse head-and-shoulders,10,stop
+AIG,Bear pennant,2,stop
+AIG,Rounding bottom,2,stop
+AIG,Head-and-shoulders top,14,target
+AIG,Island bottom,2,stop
+AIG,Rounding bottom,2,stop
+AIG,Double bottom,13,stop
+AIG,Inverse head-and-shoulders,10,stop
+AIG,Inverse head-and-shoulders,2,target
+AIG,Double bottom,7,stop
+AIG,Rounding bottom,7,stop
+AIG,Rounding bottom,3,target
+AIG,Rounding bottom,7,target
+AIG,Rounding bottom,3,stop
+AIG,Island top,2,target
+AIG,Inverse head-and-shoulders,37,target
+AIG,Rounding bottom,19,target
+AIG,Bull flag,7,stop
+AIG,Rectangle,7,target
+AIG,Bull pennant,4,stop
+AIG,Rounding bottom,14,stop
+AIG,Rounding bottom,7,stop
+AIG,Ascending triangle,9,target
+AIG,Rectangle,9,target
+AIG,Rectangle,5,target
+AIG,Ascending triangle,23,stop
+AIG,Rounding top,4,stop
+AIG,Inverse head-and-shoulders,17,target
+AIG,Island top,3,stop
+AIG,Rectangle,3,stop
+AIG,Rectangle,29,time
+AIG,Double bottom,10,stop
+AIG,Rectangle,28,time
+AIG,Rounding bottom,3,stop
+AIG,Rounding top,17,stop
+AIG,Rounding top,19,time
+AIG,Rounding top,5,stop
+AIG,Rounding bottom,18,time
+AIG,Rounding bottom,18,time
+AIG,Rounding top,2,stop
+AIG,Island top,8,target
+AIG,Rounding top,3,stop
+AIG,Head-and-shoulders top,21,target
+AIG,Rectangle,21,target
+AIG,Bull pennant,18,stop
+AIG,Island bottom,2,target
+AIG,Rounding top,4,stop
+AIG,Inverse head-and-shoulders,35,time
+AIG,Rectangle,4,stop
+AIG,Double bottom,3,stop
+AIG,Rounding bottom,3,stop
+AIG,Triple top,121,time
+AIG,Double top,64,time
+AIG,Island bottom,7,stop
+AIG,Rectangle,3,stop
+AIG,Head-and-shoulders top,9,stop
+AIG,Rectangle,9,stop
+AIG,Rounding top,7,target
+AIG,Rectangle,7,target
+AIG,Rounding top,118,stop
+AIG,Inverse head-and-shoulders,3,stop
+AIG,Rectangle,7,stop
+AIG,Head-and-shoulders top,5,stop
+AIG,Double top,12,stop
+AIG,Rectangle,11,stop
+AIG,Rectangle,7,stop
+AIG,Rectangle,7,stop
+AIG,Rounding top,10,target
+AIG,Rounding top,8,target
+AIG,Rounding top,9,target
+AIG,Rounding top,50,stop
+AIG,Rounding top,8,stop
+AIG,Rounding top,2,stop
+AIG,Rounding bottom,18,time
+AIG,Rounding bottom,20,stop
+AIG,Rounding bottom,5,stop
+AIG,Rectangle,10,target
+AIG,Rectangle,6,target
+AIG,Double bottom,56,time
+AIG,Rounding bottom,52,time
+AIG,Rounding top,4,stop
+AIG,Double bottom,9,stop
+AIG,Rounding bottom,5,stop
+AIG,Double bottom,7,stop
+AIG,Rounding top,16,time
+AIG,Descending triangle,3,stop
+AIG,Inverse head-and-shoulders,4,target
+AIG,Island top,5,target
+AIG,Rounding bottom,36,time
+AIG,Island bottom,2,target
+AIG,Ascending triangle,19,time
+AIG,Rounding bottom,8,stop
+AIG,Ascending triangle,5,stop
+AIG,Rectangle,5,stop
+AIG,Rectangle,33,time
+AIG,Rectangle,3,stop
+AIG,Inverse head-and-shoulders,35,time
+AIG,Rectangle,15,stop
+AIG,Rectangle,3,stop
+AIG,Rounding bottom,6,stop
+AIG,Triple top,3,stop
+AIG,Rectangle,3,stop
+AIG,Head-and-shoulders top,17,stop
+AIG,Rounding bottom,9,target
+AIG,Rounding bottom,16,stop
+AIG,Double bottom,13,stop
+AIG,Double top,15,stop
+AIG,Inverse head-and-shoulders,13,stop
+AIG,Head-and-shoulders top,2,target
+AIG,Rectangle,3,stop
+AIG,Rectangle,4,stop
+AIG,Bear pennant,6,stop
+AIG,Double bottom,81,open
+LLY,Double top,32,target
+LLY,Island bottom,5,stop
+LLY,Head-and-shoulders top,12,stop
+LLY,Rounding bottom,7,stop
+LLY,Double bottom,20,stop
+LLY,Rounding top,3,stop
+LLY,Rounding bottom,22,time
+LLY,Inverse head-and-shoulders,2,target
+LLY,Rounding bottom,10,stop
+LLY,Rounding bottom,6,stop
+LLY,Rounding top,7,stop
+LLY,Double bottom,6,stop
+LLY,Head-and-shoulders top,19,target
+LLY,Double top,3,stop
+LLY,Rounding top,3,stop
+LLY,Island top,2,target
+LLY,Rectangle,15,stop
+LLY,Rounding bottom,30,time
+LLY,Triple bottom,46,stop
+LLY,Rectangle,7,stop
+LLY,Rounding bottom,3,stop
+LLY,Rounding bottom,33,stop
+LLY,Head-and-shoulders top,3,stop
+LLY,Rectangle,27,stop
+LLY,Rounding top,5,stop
+LLY,Rounding top,13,target
+LLY,Inverse head-and-shoulders,3,stop
+LLY,Rectangle,3,stop
+LLY,Ascending triangle,12,stop
+LLY,Rectangle,12,stop
+LLY,Rounding top,30,time
+LLY,Head-and-shoulders top,3,stop
+LLY,Head-and-shoulders top,8,target
+LLY,Inverse head-and-shoulders,23,stop
+LLY,Rectangle,7,stop
+LLY,Rectangle,3,stop
+LLY,Double bottom,12,target
+LLY,Rounding top,8,stop
+LLY,Bull flag,7,stop
+LLY,Rectangle,4,stop
+LLY,Rectangle,3,stop
+LLY,Inverse head-and-shoulders,6,stop
+LLY,Rounding bottom,6,stop
+LLY,Rounding bottom,3,stop
+LLY,Rectangle,21,stop
+LLY,Inverse head-and-shoulders,10,stop
+LLY,Rectangle,3,stop
+LLY,Rounding top,20,time
+LLY,Double bottom,8,stop
+LLY,Inverse head-and-shoulders,3,stop
+LLY,Rectangle,19,target
+LLY,Inverse head-and-shoulders,3,stop
+LLY,Bull flag,11,stop
+LLY,Rectangle,3,stop
+LLY,Rectangle,3,stop
+LLY,Island bottom,3,target
+LLY,Rectangle,8,target
+LLY,Island bottom,7,target
+LLY,Rounding bottom,11,target
+LLY,Island top,9,target
+LLY,Double top,6,stop
+LLY,Rounding bottom,6,target
+LLY,Double bottom,22,target
+LLY,Head-and-shoulders top,7,stop
+LLY,Rectangle,3,stop
+LLY,Rectangle,3,target
+LLY,Triple bottom,5,stop
+LLY,Double bottom,11,target
+LLY,Island top,2,target
+LLY,Head-and-shoulders top,9,stop
+LLY,Rectangle,9,stop
+LLY,Rounding bottom,5,stop
+LLY,Head-and-shoulders top,13,stop
+LLY,Rectangle,5,stop
+LLY,Inverse head-and-shoulders,9,target
+LLY,Rounding bottom,17,time
+LLY,Double top,54,stop
+LLY,Island bottom,11,stop
+LLY,Rounding top,16,stop
+LLY,Rounding bottom,3,stop
+LLY,Double bottom,25,stop
+LLY,Rounding top,5,stop
+LLY,Rectangle,6,stop
+LLY,Rectangle,3,stop
+LLY,Inverse head-and-shoulders,21,stop
+LLY,Bull flag,59,time
+LLY,Bull flag,51,time
+LLY,Bull flag,56,time
+LLY,Double bottom,3,stop
+LLY,Rounding top,17,target
+LLY,Rectangle,11,stop
+LLY,Head-and-shoulders top,4,stop
+LLY,Rectangle,3,stop
+LLY,Rectangle,19,stop
+LLY,Rectangle,17,target
+LLY,Rounding bottom,64,stop
+LLY,Rounding bottom,3,stop
+LLY,Rectangle,7,target
+LLY,Rectangle,7,target
+LLY,Inverse head-and-shoulders,9,target
+LLY,Rounding bottom,6,target
+LLY,Rectangle,2,target
+LLY,Rectangle,12,target
+LLY,Rounding bottom,41,target
+LLY,Double top,6,stop
+LLY,Double bottom,46,time
+LLY,Rounding bottom,64,time
+LLY,Bull flag,61,time
+LLY,Double bottom,18,stop
+LLY,Rounding top,3,stop
+LLY,Rectangle,18,target
+LLY,Head-and-shoulders top,17,target
+LLY,Rectangle,3,stop
+LLY,Rectangle,25,target
+LLY,Rounding bottom,19,target
+LLY,Head-and-shoulders top,2,target
+LLY,Double bottom,16,target
+LLY,Rectangle,14,target
+LLY,Head-and-shoulders top,2,target
+LLY,Rounding top,6,target
+LLY,Rectangle,6,target
+LLY,Rounding top,8,stop
+LLY,Island bottom,5,target
+LLY,Double bottom,20,stop
+LLY,Island bottom,5,target
+LLY,Inverse head-and-shoulders,17,stop
+LLY,Rectangle,2,target
+LLY,Head-and-shoulders top,6,stop
+LLY,Rounding top,6,stop
+LLY,Island bottom,11,time
+LLY,Rounding bottom,4,target
+LLY,Triple top,3,stop
+NKE,Island top,11,time
+NKE,Bear flag,21,stop
+NKE,Head-and-shoulders top,8,stop
+NKE,Head-and-shoulders top,6,stop
+NKE,Inverse head-and-shoulders,3,stop
+NKE,Double bottom,28,target
+NKE,Rectangle,28,target
+NKE,Rounding bottom,5,target
+NKE,Rectangle,4,stop
+NKE,Rounding top,4,stop
+NKE,Rounding top,3,target
+NKE,Double bottom,3,stop
+NKE,Rectangle,26,stop
+NKE,Bear flag,3,stop
+NKE,Double top,16,stop
+NKE,Rounding bottom,16,target
+NKE,Rounding bottom,38,target
+NKE,Rectangle,8,target
+NKE,Head-and-shoulders top,26,stop
+NKE,Bull flag,30,target
+NKE,Rectangle,5,stop
+NKE,Rounding bottom,19,time
+NKE,Double bottom,39,time
+NKE,Rounding bottom,3,stop
+NKE,Rectangle,3,stop
+NKE,Rounding bottom,19,time
+NKE,Double bottom,10,stop
+NKE,Rounding top,6,stop
+NKE,Rectangle,3,stop
+NKE,Bear flag,13,target
+NKE,Rounding top,25,time
+NKE,Rectangle,4,target
+NKE,Rounding top,3,stop
+NKE,Island top,3,stop
+NKE,Triple top,4,stop
+NKE,Rounding top,4,stop
+NKE,Rectangle,14,target
+NKE,Rounding bottom,9,target
+NKE,Rounding top,8,stop
+NKE,Island top,2,target
+NKE,Rounding top,28,stop
+NKE,Double top,15,stop
+NKE,Rounding bottom,25,stop
+NKE,Rounding top,5,stop
+NKE,Double bottom,21,stop
+NKE,Rectangle,4,stop
+NKE,Rectangle,13,target
+NKE,Descending triangle,9,target
+NKE,Rounding top,4,stop
+NKE,Bear flag,5,stop
+NKE,Rounding bottom,22,target
+NKE,Rounding bottom,12,stop
+NKE,Island top,6,target
+NKE,Rounding top,9,target
+NKE,Bull pennant,44,time
+NKE,Rounding bottom,3,stop
+NKE,Rounding bottom,5,stop
+NKE,Rectangle,5,stop
+NKE,Rectangle,11,stop
+NKE,Rounding bottom,18,target
+NKE,Rectangle,9,stop
+NKE,Rounding bottom,16,time
+NKE,Rectangle,43,time
+NKE,Rectangle,21,stop
+NKE,Rectangle,14,target
+NKE,Rounding top,4,stop
+NKE,Double bottom,3,stop
+NKE,Head-and-shoulders top,5,target
+NKE,Rectangle,16,stop
+NKE,Inverse head-and-shoulders,5,stop
+NKE,Rounding top,16,target
+NKE,Rounding bottom,9,stop
+NKE,Bear flag,15,stop
+NKE,Bear flag,7,stop
+NKE,Rounding bottom,35,stop
+NKE,Rounding top,15,stop
+NKE,Rounding bottom,60,target
+NKE,Rounding bottom,15,stop
+NKE,Head-and-shoulders top,4,stop
+NKE,Rectangle,3,stop
+NKE,Rectangle,3,stop
+NKE,Rounding top,21,stop
+NKE,Rounding top,5,stop
+NKE,Rectangle,9,stop
+NKE,Double bottom,46,time
+NKE,Bull pennant,13,stop
+NKE,Head-and-shoulders top,3,stop
+NKE,Island top,5,stop
+NKE,Rounding top,3,stop
+NKE,Island bottom,2,target
+NKE,Bear flag,52,time
+NKE,Rounding top,3,stop
+NKE,Head-and-shoulders top,15,stop
+NKE,Inverse head-and-shoulders,2,target
+NKE,Rounding bottom,19,target
+NKE,Rectangle,8,stop
+NKE,Island bottom,2,target
+NKE,Double top,4,stop
+NKE,Rounding top,4,stop
+NKE,Bear flag,3,stop
+NKE,Head-and-shoulders top,8,target
+NKE,Island bottom,2,target
+NKE,Bull pennant,14,stop
+NKE,Rectangle,7,stop
+NKE,Island bottom,9,target
+NKE,Island top,5,stop
+NKE,Rounding top,16,target
+NKE,Rectangle,21,target
+NKE,Island bottom,9,target
+NKE,Inverse head-and-shoulders,5,stop
+NKE,Island top,2,target
+NKE,Rounding top,6,stop
+NKE,Rectangle,6,stop
+NKE,Bear pennant,53,time
+NKE,Rounding top,34,stop
+NKE,Rounding bottom,10,stop
+NKE,Island top,2,target
+NKE,Head-and-shoulders top,36,time
+NKE,Rounding top,11,stop
+NKE,Bear flag,16,target
+NKE,Rounding top,13,target
+NKE,Rectangle,9,stop
+NKE,Island bottom,11,time
+NKE,Island bottom,11,time
+NKE,Rectangle,5,stop
+NKE,Bear pennant,54,open
