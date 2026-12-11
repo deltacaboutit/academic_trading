@@ -238,7 +238,7 @@ def _tb_card(model, prob, is_cand, last_row, window, side):
         card["note"] = (f"Today is a fresh {window}-day closing {side}. Normal rate shown is for such days.")
     else:
         card["note"] = (f"Not at a fresh {window}-day closing {side}, so today cannot be a {word} "
-                        f"by definition (chance ~0).")
+                        f"by definition, so the chance is about 0")
     return card
 
 

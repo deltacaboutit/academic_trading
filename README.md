@@ -256,6 +256,8 @@ The rules use **yesterday's** levels, because today's levels are only known afte
 
 #### How the GEX levels are calculated (mixed method, decided 2026-10-21)
 
+*Price basis.* The levels are calculated in real strike dollars, but the charts and rules use prices adjusted for dividends and splits. Before any comparison, the flip and walls are converted to the adjusted basis (multiplied by adjusted close ÷ actually traded close for that day); a day where this factor is unknown gets no level. The Forward tab's option clues still use the unconverted levels until its models are next retrained.
+
 GEX (gamma exposure) estimates how much hedging options market makers must do as the price moves. It is calculated
 from every contract with an expiry up to 90 days out and open interest of at least 5:
 
@@ -296,7 +298,7 @@ about 10–20 minutes. Tickers that fail are retried once automatically. At the 
 
 | File | Contents |
 | --- | --- |
-| `price_data/<TICKER>.parquet` | One row per trading day. Open, High, Low and Close are adjusted for splits and dividends (what the tool analyses). Volume, `Close_raw` (the real closing price, which the option strikes refer to), Dividends and Splits. |
+| `price_data/<TICKER>.parquet` | One row per trading day. Open, High, Low and Close are adjusted for splits and dividends (what the tool analyses). Volume, `Close_raw` (the closing price adjusted for splits only — after a later split it is NOT the price the option strikes referred to; `atrade.data.traded_closes` rebuilds that), Dividends and Splits. |
 | `price_data/manifest.csv` | One line per ticker: first and last day, number of days, quick data checks, and any download error. |
 
 The data serves as real test data, so the rules can be checked on real prices instead of simulated ones. The tool
@@ -318,7 +320,7 @@ and git keeps the old copies (about 100 MB each time). To fetch only tickers tha
 | 6 Sentiment | 5 / 21 / 50 / 100 oscillators; Squeeze Play I, Squeeze Play II A and B, Tsunami, and the fast volatility swing; extreme readings measured against the record so far. |
 | 7 Rating | Weights 0.35 / 0.40 / 0.25, the ±0.40 rule with the 2-of-3 and veto conditions, the strong-trend context check, the 2-day confirmation, and the reasons for every rating. |
 | 8 Trade plan | Table 5.3 targets and time limits; stop after 2 closes back across the broken line or a 4% loss; entry at the next open; early close on an opposite signal. |
-| 9 Validation | 60/20/20 time split; one-sided Welch t-tests against buy-and-hold (buys, sells, buy-minus-sell); 0.05% commission plus 0.05% half-spread per trade; hit rates; pattern outcomes; the Bernoulli test across stocks. |
+| 9 Validation | 60/20/20 time split; one-sided tests against buy-and-hold (buys, sells, buy-minus-sell) with Newey–West standard errors, so overlapping h-day returns are not counted as independent, and a Holm correction across all the rules on a stock; 0.05% commission plus 0.05% half-spread per trade; hit rates; pattern outcomes; the Bernoulli test across stocks. |
 
 ### Version 2
 
@@ -374,8 +376,8 @@ These are labelled "tool choice" in the code, so they are easy to find and chang
 14. **LMW directions.** A pattern gets a vote only if the pooled training-data tests find it informative; the vote follows the direction its returns lean. Until the research run has set them, HS/IHS/DTOP/DBOT use their usual directions in the shadow ratings and the rest are information-only. A directed pattern votes when the close breaks its outer boundary within 20 days.
 15. **DTW threshold.** The book's threshold of 15 comes from its S&P 500 example; real two-month queries often have no match that close. So the panel also lists the 10 closest non-overlapping matches, marked "closest".
 16. **Forecast accuracy** divides prices by the break-day close, so patterns from different stocks and years can be pooled.
-17. **Reality Check / SPA** use each rule's daily return over buy-and-hold (positions held for the judging period, costs on changes), close to close.
-18. **Weight tuning** maximises the average, across stocks, of each rating trade's return after costs minus buy-and-hold, on the training period. The weights step by 0.1 and the cut-off is chosen from 0.3, 0.4 and 0.5.
+17. **Reality Check / SPA** use each rule's daily return over buy-and-hold (positions held for the judging period, costs on changes). A rule enters at the next day's open: the overnight move after the signal belongs to the old position. The rating-variants table uses the same timing.
+18. **Weight tuning** maximises the average, across stocks, of each rating trade's return after costs minus buy-and-hold, on the training period. Training, validation and final test are the same calendar dates for every stock (a stock listed late simply has less training data), so no stock's training period overlaps another's final test. *Use only rules that passed* picks rules on the validation period, never the final test. All pooled results use today's S&P 500 members, so companies that failed or left the index are missing (survivorship bias), which flatters buy-and-hold. The weights step by 0.1 and the cut-off is chosen from 0.3, 0.4 and 0.5.
 19. **Broken artificial histories are redrawn.** For a stock with a huge one-day crash and very persistent volatility (for example FISV under GARCH-M), an artificial history can occasionally spiral until its price reaches zero or infinity. That history is thrown away and a new one drawn, and the count is shown on the Validation tab. The research run uses only `price_data/` (including `^VIX`), and a stock that still fails is listed under "Stocks that failed" rather than stopping its batch.
 20. **The seven added patterns** (from PatternFinder 2.5; the book has no rules for them, so each rule names its source in `atrade/patterns.py`):
     - **Triangles and rectangles** use five alternating turning points, as in Lo, Mamaysky & Wang (2000), with a window of 7 days (the same as wedges). A side counts as "flat" when its points are within 4% of each other, the same tolerance as triple tops. Ascending triangles may only break up, and descending triangles only down. Symmetrical triangles and rectangles may break either way. A triangle must break between half and three-quarters of the way to its apex, the point where its two lines meet (Edwards & Magee). The target is the pattern's height at its widest part, measured from the broken line.
