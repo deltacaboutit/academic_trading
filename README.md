@@ -47,6 +47,46 @@ A program that runs on your own Windows computer and opens in your web browser. 
 | Data quality | What the cleaning step found and changed. |
 | Settings | Weights, cut-offs, filters, costs and more. Values are saved in `data\settings.json`. |
 | Pattern guide | Every chart pattern with a made-up textbook example (drawn from what the tool's own rules find in it), what it looks like and may mean, the tool's exact rule, its target, the statuses, and a glossary of the words used. |
+| Forward | Three experimental forward-looking indicators — **top risk**, **bottom chance** and **trend continuation** — each as a probability next to its normal (base) rate, with the clues behind it; a pressure gauge; an expected ~20-day price range from options-implied volatility; key option levels; and a full correlation read-out (the stock's sector, how it tracks its sector and the market, which sectors are strong, and how joined-up the sectors are). See *Forward-looking indicators* below. |
+
+## 2a. Forward-looking indicators (the Forward tab)
+
+These three indicators are **new and separate from the official Buy/Sell/Hold rating**. Where the rating scores
+today's evidence, these estimate what is likely to happen *next*. They answer three questions for the latest day:
+
+- **Is this a top?** (a high the price falls away from)
+- **Is this a bottom?** (a low the price climbs away from)
+- **Will the current up- or down-trend continue, reverse, or stall** over the next few weeks?
+
+**How they are built.** Each past day is first labelled from what happened *after* it, using the stock's own normal
+daily swing (its ATR) so the same rule fits a calm utility and a jumpy chip maker. A top is a local high followed by a
+fall of at least 2 ATRs; a bottom is the mirror; trend continuation uses a triple-barrier test (which 2-ATR move comes
+first — with the trend, against it, or neither). About 29 clues per day are then measured — how stretched price is from
+its averages, RSI and Bollinger position, momentum divergence, volume climaxes and the volume point of control, options
+levels (call/put walls, gamma flip, put/call ratios, implied volatility, VIX), and sector/market relative strength and
+correlation — each standardised using only its own past so nothing peeks ahead. A logistic regression (a standard
+method that weighs the clues into a probability) is trained **pooled across many stocks**, because real tops and bottoms
+are rare, and tested **walk-forward** (trained on early years, judged on later years it never saw).
+
+**How well they work (walk-forward, ~200 stocks).** The top and bottom models reach an AUC near **0.87–0.90** and, when
+they fire, flag real tops/bottoms about **5–7× more often than the base rate**. The **trend-continuation model shows
+almost no edge** (AUC ≈ 0.52) — honestly reported, and in line with the research finding that trend continuation is very
+hard to predict. The options clues are a thin, best-effort layer today because only a few months of options history
+exist; they will strengthen as more is collected. **This is a research tool, not financial advice.**
+
+**Training the models.** The app loads the saved models from `results/forward_*.json`. To rebuild them:
+
+```
+ATRADE_OFFLINE=1 python -m atrade.forward_backtest --save          # all stocks + all history, scorecard, saves models
+ATRADE_OFFLINE=1 python -m atrade.forward_backtest --limit 40      # quick scorecard on 40 stocks, no save
+```
+
+`--save` trains on the whole universe by default (the shipped models must see every
+stock); a plain run without `--save` samples 120 stocks for a quick scorecard. Pass
+`--limit N` to override either.
+
+The sector ETFs used for the correlation layer (XLK, XLF, XLV, …) live in `price_data/` like the other prices;
+`python -m atrade.download_prices --tickers XLK XLF XLV XLY XLP XLE XLI XLB XLRE XLU XLC` refreshes them.
 
 ## 2b. Putting the tool online for free (Streamlit Community Cloud)
 
@@ -166,6 +206,10 @@ The inbox appears after the first nightly sync run. On your own computer, the sa
   then blend the two expiries by the square root of their days to expiry. Watchtower's own value is kept on the days copied from
   it; the daily collector calculates it from the chain on every other day. On the days where both exist, the two agree to within
   a few hundredths of a point. GEX levels: see *How the GEX levels are calculated* below.
+
+**Tuning the Squeeze Play II-A thresholds.** The entry threshold, exit threshold and price-trigger days (for longs and shorts separately) are settings, not fixed numbers — see `sp2a_entry`, `sp2a_exit`, `sp2a_trig_long` and `sp2a_trig_short` in `atrade/config.py`. A time-split tuning study (tune on the earlier years, test on the later years, across all S&P 500 stocks, costs included) is written up in **`results/sentiment_tuning/FINDINGS.md`**, with the full results tables alongside it. Its short version: on the long-history market-wide sentiment sources (the VIX and the Cboe equity put/call ratio), **no setting beat buy-and-hold, in or out of sample** — so the extended system built from that study is off by default and does not vote.
+
+**Market stress / capitulation card (Rating tab).** The Rating tab shows an **information-only** "Market stress / capitulation" card that detects market-wide stress and major bottoms from a *correlation-to-volatility* composite (a cross-stock correlation proxy + a VIX spike + drawdown). Like the GEX add-on it has **no vote in the rating** — it is a *coincident* detector of major bottoms (it flags the 2018, 2020, 2022 and 2025 crashes on the day) but it **cannot call tops** and does **not** predict forward returns, so it is a risk/alert tool, not a buy/sell timer. It is computed by `atrade/regime.py` from the shipped `price_data/` panel and the VIX; the full study (with out-of-sample numbers) is in **`results/sentiment_tuning/PHASE3_FINDINGS.md`**, and `frozen_research/phase3/` holds the original (frozen, unmaintained) research code. The bottom detector has two presets: **`major`** (drawdown < −18%; major crashes only, ~86% recall at ~100% precision since 2010) and **`correction`** (drawdown < −10%; also ordinary ~10% pullbacks, ~91% recall / ~84% precision). The card on the Rating tab shows the current reading; `atrade/regime.py` is the maintained source for it.
 
 ### GEX (gamma exposure) — an add-on, not from the books
 
@@ -352,6 +396,8 @@ atrade/                    the analysis engine, one file per framework
 options_data/              daily options summary + sync bookkeeping (full chains are on the Release; see section 3)
 .github/workflows/         options_collect.yml (daily collection), options_sync.yml (temporary Watchtower backup), options_import.yml, research.yml
 results/                   research results (bootstrap per stock, summaries, tuned weights)
+  sentiment_tuning/        Framework 6 tuning + volatility studies: FINDINGS.md, REGIME/SECTOR/PHASE3 write-ups and tables
+frozen_research/phase3/    FROZEN, not maintained — the volatility-regime/bottom study (maintained version is atrade/regime.py)
 price_data/                25 years of daily prices per stock (test and validation data)
 tests/                     formula, look-ahead, data-store and GEX checks
 data/                      created on first run: saved prices and settings (not uploaded)
