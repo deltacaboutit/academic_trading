@@ -1,0 +1,13 @@
+,0
+stocks,120.0
+trades,140969.0
+stop_exits,40487.0
+share_stopped,0.28720498833076774
+mean_stop_exit,-0.05582527487179177
+median_stop_exit,-0.049526362205533525
+p5_stop_exit,-0.09115259136781732
+p1_stop_exit,-0.14062894928971253
+worst_stop_exit,-0.47486032844898174
+share_worse_than_-6pct,0.24593079260009384
+share_worse_than_-10pct,0.036258552127843506
+share_gapped_through_at_open,0.21340183268703533
