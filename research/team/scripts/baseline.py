@@ -61,7 +61,9 @@ ETFS = {"SPY", "QQQ", "IWM", "XLB", "XLC", "XLE", "XLF", "XLG", "XLI", "XLK", "X
         "XLV", "XLY", "^VIX", "_VIX"}
 BOUNDS = {"train_start": "2001-10-15", "valid_start": "2017-01-01", "test_start": "2021-07-01"}
 PURGE = 20
-SPLITS = ("Train", "Validation", "Test", "Full")
+SPLITS = ("Train", "Validation", "Test", "Test_post2021_10", "Full")
+# Test_post2021_10: Test from 2021-11-01, after the engine's own per-stock Validation block ends for every
+# full-history stock (validation.blocks rows 60-80 % end 2021-10-13..29) - see oos_map().
 REGIMES = ("SPY>200d", "SPY<200d", "VIX<20", "VIX>=20", "2008", "2020", "2022")
 MIN_DAYS = 252          # per-stock metrics need at least one year in the split
 
@@ -200,7 +202,8 @@ class Harness:
         c = self.cal
         iv = c.searchsorted(pd.Timestamp(b["valid_start"])); it = c.searchsorted(pd.Timestamp(b["test_start"]))
         return {"Train": (c[0], c[iv - purge - 1]), "Validation": (c[iv], c[it - purge - 1]),
-                "Test": (c[it], c[-1]), "Full": (c[0], c[-1])}
+                "Test": (c[it], c[-1]), "Test_post2021_10": (c[c.searchsorted(pd.Timestamp("2021-11-01"))], c[-1]),
+                "Full": (c[0], c[-1])}
 
     def prices(self, ticker: str) -> pd.DataFrame:
         if ticker not in self._px:
