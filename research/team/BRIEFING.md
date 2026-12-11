@@ -30,7 +30,10 @@ All tunable settings live in `atrade/config.py` → `DEFAULTS`.
 (weights may be overridden by `results/tuned_weights.json` via `analysis.apply_tuned_weights`
 — that file is STALE, made before the PR #13 fixes). Buy if score ≥ +0.40, sell if ≤ −0.40,
 a 2-of-3 agreement rule, a veto at 0.5, 2-day confirmation; volume multiplies each vote by
-1/0.5/0. Only rules that "passed" on the Validation block vote (`analysis.select_passed_rules`).
+1/0.5/0. **Correction (found by Agents 2, 3, 6):** `only_passed_rules` is False and
+`use_tuned_weights` is False by default (`config.py:104-105`), so in the shipped champion
+**all rules vote** with the book weights; `select_passed_rules` and `tuned_weights.json` are
+used only when those switches are turned on.
 Get it per stock with:
 
 ```python
