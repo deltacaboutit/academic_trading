@@ -49,6 +49,14 @@ def clean(raw: pd.DataFrame, s: dict, calendar: pd.DatetimeIndex | None = None):
     For them a bar is removed if its DAY was not a trading day, and missing bars are not
     filled in, because the market's opening hours vary (half days); the 5%-missing rule
     is then not checked.
+
+    Hindsight in the cleaning (accepted, documented): two steps use the NEXT day's price.
+    The bad-quote test needs the next close to see that a big move was reversed, and the
+    gap filling interpolates between the last price before a gap and the first one after
+    it. So a historical bad print or missing day is repaired with information that did not
+    exist on that day, and on the latest day a bad print cannot be detected at all. The
+    back-tests therefore run on slightly cleaner data than a live rating sees. Both steps
+    touch very few rows; the change log marks each such row as using the next day's price.
     """
     from .data import is_intraday
     intraday = is_intraday(raw.index)
@@ -86,6 +94,7 @@ def clean(raw: pd.DataFrame, s: dict, calendar: pd.DatetimeIndex | None = None):
     df.loc[bad.fillna(False), ["Open", "High", "Low", "Close"]] = np.nan
 
     # bad quote: a big one-day move that is fully reversed the next day
+    # (HINDSIGHT: needs the next day's close; the last day can never be flagged)
     mv = float(s["bad_quote_move"])
     cc = df["Close"]
     prev, nxt = cc.shift(1), cc.shift(-1)
@@ -94,7 +103,8 @@ def clean(raw: pd.DataFrame, s: dict, calendar: pd.DatetimeIndex | None = None):
     bq = (jump & back).fillna(False)
     for d in df.index[bq]:
         note(d, "Bad quote (big move reversed next day)", "Prices set to missing",
-             f"close {cc[d]:.2f} between {prev[d]:.2f} and {nxt[d]:.2f}")
+             f"close {cc[d]:.2f} between {prev[d]:.2f} and {nxt[d]:.2f} "
+             "(hindsight: used the next day's price, not known on the day)")
     df.loc[bq, ["Open", "High", "Low", "Close"]] = np.nan
 
     big = ((cc / prev - 1).abs() > 0.40) & ~bq
@@ -111,8 +121,11 @@ def clean(raw: pd.DataFrame, s: dict, calendar: pd.DatetimeIndex | None = None):
     worst_year = int(yearly.idxmax()) if len(yearly) else None
     worst_share = float(yearly.max()) if len(yearly) else 0.0
     for d in missing_days:
-        note(d, "Missing trading day", "Filled by straight-line interpolation")
+        note(d, "Missing trading day", "Filled by straight-line interpolation",
+             "hindsight: used the next known day's price, not known on the day")
     n_interp = int(miss.sum())
+    # HINDSIGHT: linear interpolation uses the first price AFTER the gap (limit_area="inside"
+    # means a gap at the very end is never filled, so the live day itself is not invented).
     df[["Open", "High", "Low", "Close", "Volume"]] = (
         df[["Open", "High", "Low", "Close", "Volume"]].interpolate(method="linear", limit_area="inside"))
     df = df.dropna(subset=["Close"])

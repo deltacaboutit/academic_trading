@@ -123,6 +123,11 @@ TWIN_NOTE = ("Each real pattern trade is compared with 200 pretend trades on the
              "from the same month as one group, because they share the same market moves.")
 
 
+SURVIVORSHIP_NOTE = ("Survivorship bias: the stocks are today's S&P 500, so companies that failed, were bought out or "
+                     "left the index are missing. That flatters buy-and-hold and makes bottom patterns look more reliable "
+                     "than they were.")
+
+
 def pct(x, digits=1):
     return "–" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x * 100:+.{digits}f}%"
 
@@ -289,7 +294,8 @@ with tabs[0]:
         st.subheader("[GEX] Gamma levels — information only")
         g1, g2, g3 = st.columns(3)
         g1.metric("Put wall", lvl("put_wall_price")); g2.metric("Gamma flip", lvl("gex_flip")); g3.metric("Call wall", lvl("call_wall_price"))
-        st.caption(f"Levels from {df.index[k]:%d %b %Y}; % is the distance from today's close. GEX is not in either book, so it "
+        st.caption(f"Levels from {df.index[k]:%d %b %Y}, converted from strike dollars to the same split- and dividend-adjusted "
+                   "prices as the chart; % is the distance from today's close. GEX is not in either book, so it "
                    "has no vote in the rating; its signals are tested on the Back-test tab (rules starting with [GEX]).")
 
     ms = cached_market_stress()
@@ -848,6 +854,7 @@ with tabs[8]:
         st.write(f"Research run of **{info['stocks']} stocks**, {info['created']}. "
                  + ("Split by exchange." if info.get("exchange_split") else
                     "No exchange split yet (run download_info_windows.bat)."))
+        st.caption(SURVIVORSHIP_NOTE)
         tw = load_json("tuned_weights.json")
         st.subheader("Framework 7 – tuned rating weights")
         if tw and tw.get("tuned"):
@@ -966,7 +973,8 @@ with tabs[7]:
                 rows.append({"Rule": rule, "Stocks tested": N_, "Beat buy-and-hold": x_, "Method": bt["method"],
                              "z": None if np.isnan(bt["z"]) else round(bt["z"], 2), "p-value": round(bt["p"], 3)})
             st.dataframe(pd.DataFrame(rows).sort_values("p-value"), hide_index=True)
-            st.caption("For fewer than 30 stocks the exact binomial probability is used instead of the z-score.")
+            st.caption("For fewer than 30 stocks the exact binomial probability is used instead of the z-score. "
+                       + SURVIVORSHIP_NOTE)
 
 # ========================================================= OPTIONS DATA ====
 with tabs[9]:
@@ -1079,7 +1087,8 @@ with tabs[11]:
                                                         f"sentiment {_tw['w_sentiment']}, cut-off {_tw['cutoff']}"
                                                         if _tw else "No research run yet."))
             onlyp = st.checkbox("Use only rules that passed the back-test on this stock", bool(S["only_passed_rules"]),
-                                help="Framework 9's pass rule. Note: this uses the final-test results, so the rating's own back-test is no longer a clean test.")
+                                help="Framework 9's pass rule (steps 2 + 7), judged on the validation period only - the data before the "
+                                     "final test - so the rating's own final-test back-test stays out of sample.")
         with a2:
             st.markdown("**Signals (Frameworks 3–5)**")
             ftype = st.selectbox("False-signal filter", ["time", "price", "wholeday", "none"],

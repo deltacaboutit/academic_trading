@@ -13,6 +13,8 @@ Stage 3 writes results/summary/*.csv and results/tuned_weights.json.
 
 Nothing here looks at the final-test block when choosing anything: the LMW width and
 directions and the rating weights are all chosen on the TRAINING block (first 60%).
+For the rating weights the blocks are calendar dates shared by all stocks (first 60% of
+the union of trading dates), so no stock's Training overlaps another's Final test.
 """
 from __future__ import annotations
 
@@ -124,6 +126,7 @@ def stock_job(ticker: str, B: int, s: dict = DEFAULTS) -> str:
     q.assign(ticker=ticker).to_csv(work / f"{ticker}_rules.csv", index=False)
     sc = r["rating"][["T", "R", "S"]].copy(); sc["close"] = r["df"]["Close"].to_numpy()
     sc["open"] = r["df"]["Open"].to_numpy()
+    sc["date"] = pd.to_datetime(r["df"].index)   # tune_weights splits all stocks on the same calendar dates
     sc.to_parquet(work / f"{ticker}_scores.parquet")
     c = r["df"]["Close"].to_numpy(float)
     rows = []
@@ -197,17 +200,68 @@ def rating_metric(T, R, S, w, cut, veto, k, open_, close, a, b, h, cost_rt) -> t
     return float(net[m].mean() - np.nanmean(mk)), int(m.sum())
 
 
+def _score_dates(d: pd.DataFrame) -> pd.DatetimeIndex | None:
+    """Trading dates of a saved *_scores.parquet: the 'date' column (new files) or a
+    DatetimeIndex (older files kept the price index). None if neither is there."""
+    if "date" in d.columns:
+        return pd.DatetimeIndex(pd.to_datetime(d["date"]))
+    if isinstance(d.index, pd.DatetimeIndex):
+        return d.index
+    return None
+
+
+def calendar_bounds(all_dates, s: dict) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """One set of calendar cut dates for EVERY stock: the first Validation day and the first
+    Final-test day, using the same 60/20/20 fractions as validation.blocks but applied to the
+    union of all stocks' trading dates (so it follows the longest history)."""
+    u = pd.DatetimeIndex(sorted(set(pd.to_datetime(pd.Index(all_dates)))))
+    n = len(u)
+    a = int(n * float(s["split_train"]))
+    b = int(n * (float(s["split_train"]) + float(s["split_valid"])))
+    return u[min(a, n - 1)], u[min(b, n - 1)]
+
+
+def date_blocks(dates, bounds: tuple) -> dict:
+    """Map one stock's (sorted) trading dates to row ranges by calendar date: Training =
+    before bounds[0], Validation = bounds[0] .. bounds[1) , Final test = from bounds[1].
+    Same shape as validation.blocks. A late-listed stock simply has a short or empty
+    Training block instead of a Training block that overlaps other stocks' Final test."""
+    d = pd.DatetimeIndex(pd.to_datetime(pd.Index(dates)))
+    n = len(d)
+    a = int(d.searchsorted(bounds[0], side="left"))
+    b = int(d.searchsorted(bounds[1], side="left"))
+    return {"Training": (0, a), "Validation": (a, b), "Final test": (b, n), "Whole history": (0, n)}
+
+
 def tune_weights(s: dict = DEFAULTS, log=print, step: float = 0.1, cuts=(0.3, 0.4, 0.5)) -> dict:
     """Framework 7: choose weights and cut-off on the TRAINING block of all stocks; check
-    them once on the validation block; report the final test as-is."""
+    them once on the validation block; report the final test as-is.
+
+    The blocks are CALENDAR blocks shared by all stocks (calendar_bounds / date_blocks).
+    Splitting each stock at a fraction of its own history let a late-listed stock's
+    Training overlap other stocks' Final test in time (e.g. the 2020 crash), leaking
+    market-wide test information into the tuning. Old score files without dates fall back
+    to the per-stock fraction split, with a warning."""
     from .validation import blocks
     files = sorted((WORK / "stocks").glob("*_scores.parquet"))
-    data = []
+    raw = []
     for f in files:
         d = pd.read_parquet(f)
-        n = len(d)
+        raw.append((d, _score_dates(d)))
+    dated = [dt for _, dt in raw if dt is not None]
+    bounds = calendar_bounds(np.concatenate([dt.values for dt in dated]), s) if dated else None
+    data = []
+    undated = 0
+    for d, dt in raw:
+        if dt is not None and bounds is not None:
+            blk = date_blocks(dt, bounds)
+        else:
+            blk = blocks(len(d), s); undated += 1
         data.append((d["T"].to_numpy(), d["R"].to_numpy(), d["S"].to_numpy(), d["open"].to_numpy(),
-                     d["close"].to_numpy(), blocks(n, s)))
+                     d["close"].to_numpy(), blk))
+    if undated:
+        log(f"WARNING: {undated} score file(s) have no dates (made by an older run); they are split by "
+            "fraction of their own history, which can overlap other stocks' final test. Re-run stage 2.")
     h = int(s["judge_period"]); cost = 2 * (float(s["cost_one_way"]) + float(s["spread_one_way"]))
     grid = [(round(a, 2), round(b, 2), round(1 - a - b, 2)) for a in np.arange(0, 1.0001, step)
             for b in np.arange(0, 1.0001 - a, step)]
@@ -233,8 +287,13 @@ def tune_weights(s: dict = DEFAULTS, log=print, step: float = 0.1, cuts=(0.3, 0.
                 best = (v, w, cut)
     save_table(pd.DataFrame(table), "summary/weight_tuning_grid.csv")
     framework = ((float(s["w_trend"]), float(s["w_reversal"]), float(s["w_sentiment"])), float(s["buy_cutoff"]))
-    out = {"chosen_on": "training block (first 60%) of all stocks", "holding_period": h,
+    out = {"chosen_on": "training block (calendar dates before the validation start, same for all stocks)",
+           "holding_period": h,
            "objective": "mean (rating trade return after costs - buy-and-hold), averaged over stocks"}
+    if bounds is not None:
+        out["validation_starts"] = str(bounds[0].date()); out["final_test_starts"] = str(bounds[1].date())
+    if undated:
+        out["stocks_split_by_fraction"] = undated
     if best is None:
         out["tuned"] = None
     else:
