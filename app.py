@@ -1225,22 +1225,30 @@ with tabs[14]:
         st.markdown(f"**{est['ticker']}** · close **{est['close']:.2f}** on {est['asof']} · currently in **{state_name}**")
 
         c1, c2, c3 = st.columns(3)
+        def _tb_metric(card, title):
+            # Off a "candidate" day (not a fresh 10-day closing high/low) a top/bottom is
+            # impossible by definition, so show ~0% and say why instead of a model number.
+            if not card.get("candidate", True) and np.isfinite(card.get("prob", np.nan)):
+                st.metric(title, "≈0%")
+                st.caption(card.get("note", ""))
+                return
+            lift = f"{card['lift']:.1f}× normal" if np.isfinite(card.get("lift", np.nan)) else ""
+            st.metric(title, _p(card["prob"]), lift, delta_color="off")
+            if np.isfinite(card.get("base_rate", np.nan)):
+                st.caption(f"{card.get('note', '')} Normal rate: {_p(card['base_rate'], 1)}")
+            for r in card["reasons"]:
+                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            wf = card.get("walk_forward") or {}
+            if wf.get("auc") is not None and wf.get("baseline_auc") is not None:
+                st.markdown(f"<span class='small-note'>⚠ Weak: in testing its score (AUC) was "
+                            f"{wf['auc']:.2f}, against {wf['baseline_auc']:.2f} for a trivial one-clue rule "
+                            f"(0.50 = pure guessing). Treat it as background only.</span>",
+                            unsafe_allow_html=True)
+
         with c1:
-            tp = est["top"]
-            lift = f"{tp['lift']:.1f}× normal" if np.isfinite(tp.get("lift", np.nan)) else ""
-            st.metric("Top risk (next ~20 days)", _p(tp["prob"]), lift, delta_color="off")
-            if np.isfinite(tp.get("base_rate", np.nan)):
-                st.caption(f"Normal rate: {_p(tp['base_rate'], 1)}")
-            for r in tp["reasons"]:
-                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            _tb_metric(est["top"], "Top risk (next ~20 days)")
         with c2:
-            bp = est["bottom"]
-            lift = f"{bp['lift']:.1f}× normal" if np.isfinite(bp.get("lift", np.nan)) else ""
-            st.metric("Bottom chance (next ~20 days)", _p(bp["prob"]), lift, delta_color="off")
-            if np.isfinite(bp.get("base_rate", np.nan)):
-                st.caption(f"Normal rate: {_p(bp['base_rate'], 1)}")
-            for r in bp["reasons"]:
-                st.markdown(f"<span class='small-note'>• {r['label']}</span>", unsafe_allow_html=True)
+            _tb_metric(est["bottom"], "Bottom chance (next ~20 days)")
         with c3:
             cont = est["continuation"]
             if "continue" in cont:
@@ -1348,11 +1356,21 @@ with tabs[14]:
                 "relative strength and correlation. Each is standardised using only its own past, so nothing peeks "
                 "ahead.\n\n"
                 "**Models.** A logistic regression (a standard method that weighs the clues into a probability) is "
-                "trained pooled across many stocks, because real tops and bottoms are rare. It is tested "
-                "walk-forward (train on the early years, test on later years the model never saw). In that test the "
-                "top and bottom models reached an AUC near 0.86–0.91 and fired 5–8× more often on real tops/bottoms "
-                "than the base rate; the continuation model showed almost no edge, which matches the research "
-                "finding that trend-continuation is very hard to predict.\n\n"
+                "trained pooled across many stocks, because real tops and bottoms are rare. A top needs today's close "
+                "to be above the previous 10 closes (a fresh 10-day high), and that half is already visible on the "
+                "day — so the top model is trained and judged **only on fresh 10-day highs** (the bottom model only "
+                "on fresh 10-day lows), and answers: *given a fresh high, will it turn out to be the top?* On any "
+                "other day the chance is about 0 by definition.\n\n"
+                "**How well they work.** Tested walk-forward on ~500 stocks: trained on data before one calendar "
+                "date (April 2019) for every stock, with the last 40 days before it left out so no answer leaks "
+                "across, and judged on 2019 onward. AUC is a score from 0.5 (pure guessing) to 1 (perfect). "
+                "Top model: AUC **0.53**, against **0.51** for the trivial rule \"how far is today above the last "
+                "10 closes\"; its top 10% of days were real tops 17.9% of the time against a normal 14.5% "
+                "(1.2×; the trivial rule: 1.1×). Bottom model: AUC **0.51**, the same as the trivial rule — "
+                "**no real edge**. Trend continuation: AUC **0.53** (trivial rule 0.51) — a small edge, mostly "
+                "from the market's own trend. An earlier version quoted AUC 0.87–0.91 for tops and bottoms; that "
+                "number came almost entirely from the \"fresh 10-day high\" part of the definition (the trivial "
+                "rule alone scored about 0.91–0.94 that way), not from forecasting skill.\n\n"
                 "**Options history is short** (a few months), so the options clues are a thin, best-effort layer "
                 "today and will strengthen as more data is collected. This is a research tool, not financial advice.")
     st.info(DISCLAIMER)

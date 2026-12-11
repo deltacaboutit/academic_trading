@@ -5,7 +5,12 @@ This ties the pieces together. For the latest day it reports:
 
 * **Top risk** and **bottom chance** - the trained models' probabilities, each
   next to the normal (base) rate and the resulting "lift" (how many times more
-  likely than usual).
+  likely than usual). The models only judge "candidate" days: a top needs today's
+  close to be above the previous 10 closes (a fresh 10-day high), a bottom below
+  them. On any other day the chance is about 0 by definition, and that is what
+  is shown instead of a model probability. Even on candidate days the models
+  are little or no better than a trivial one-clue baseline in testing (top AUC
+  0.53 vs 0.51, bottom 0.51 vs 0.51; see README section 2a).
 * **Trend continuation** - the odds the current up- or down-trend continues,
   reverses, or stalls over the next few weeks. (This indicator is weak - see the
   note it carries - and is shown for context.)
@@ -29,6 +34,7 @@ import pandas as pd
 
 from . import data as D
 from . import forward_features as FF
+from . import forward_labels as FL
 from . import forward_model as M
 from . import sectors as S
 from .cleaning import clean
@@ -174,8 +180,15 @@ def forward_estimate(ticker: str, s: dict | None = None, refresh: bool = False,
             return np.nan
         return float(M.apply_model(model, table.iloc[[-1]])[0])
 
-    top_p = prob_last(top_m, feats)
-    bot_p = prob_last(bot_m, feats)
+    # The top / bottom models were trained only on candidate days (a fresh
+    # window-day closing high / low, known on the day). Off a candidate day a
+    # top (bottom) is impossible by definition, so the chance is ~0 and the model
+    # is not applied (its probability would be uncalibrated there).
+    window = int((top_m or bot_m or {}).get("candidate_window", 10))
+    cand_top, cand_bot = FL.candidate_days(df, window)
+    is_cand_top, is_cand_bot = bool(cand_top[-1]), bool(cand_bot[-1])
+    top_p = prob_last(top_m, feats) if is_cand_top else (0.0 if top_m else np.nan)
+    bot_p = prob_last(bot_m, feats) if is_cand_bot else (0.0 if bot_m else np.nan)
 
     # continuation -> continue / reverse / stall
     cont = {"state": cur_state}
@@ -192,12 +205,9 @@ def forward_estimate(ticker: str, s: dict | None = None, refresh: bool = False,
     out = {
         "ticker": ticker, "asof": df.index[-1].date(), "close": float(df["Close"].iloc[-1]),
         "trend_state": cur_state,
-        "top": {"prob": top_p, "base_rate": top_m["base_rate"] if top_m else np.nan,
-                "lift": M.lift(top_p, top_m["base_rate"]) if top_m else np.nan,
-                "reasons": _reasons(top_m, last, want_sign=+1)},
-        "bottom": {"prob": bot_p, "base_rate": bot_m["base_rate"] if bot_m else np.nan,
-                   "lift": M.lift(bot_p, bot_m["base_rate"]) if bot_m else np.nan,
-                   "reasons": _reasons(bot_m, last, want_sign=+1)},
+        "top": _tb_card(top_m, top_p, is_cand_top, last, window, "high"),
+        "bottom": _tb_card(bot_m, bot_p, is_cand_bot, last, window, "low"),
+        "candidate_window": window,
         "continuation": cont,
         "continuation_reasons": _reasons(con_m, cont_feats.iloc[-1], want_sign=+1) if cur_state != 0 else [],
         "pressure": pressure, "gauge": M.pressure_to_gauge(pressure),
@@ -208,6 +218,28 @@ def forward_estimate(ticker: str, s: dict | None = None, refresh: bool = False,
         "df": df, "features": feats,
     }
     return out
+
+
+def _tb_card(model, prob, is_cand, last_row, window, side):
+    """The top (side='high') or bottom (side='low') card. ``base_rate`` is the
+    rate among candidate days (what the model was trained on); ``note`` explains
+    a non-candidate day in plain words."""
+    word = "top" if side == "high" else "bottom"
+    card = {"prob": prob, "candidate": is_cand,
+            "base_rate": model["base_rate"] if model else np.nan,
+            "base_rate_all_days": (model or {}).get("base_rate_all_days", np.nan),
+            "walk_forward": (model or {}).get("walk_forward"),
+            "lift": np.nan, "reasons": [], "note": ""}
+    if model is None:
+        return card
+    if is_cand:
+        card["lift"] = M.lift(prob, model["base_rate"])
+        card["reasons"] = _reasons(model, last_row, want_sign=+1)
+        card["note"] = (f"Today is a fresh {window}-day closing {side}. Normal rate shown is for such days.")
+    else:
+        card["note"] = (f"Not at a fresh {window}-day closing {side}, so today cannot be a {word} "
+                        f"by definition (chance ~0).")
+    return card
 
 
 # ------------------------------------------------------------ plain text ----
@@ -224,18 +256,19 @@ def render_text(est: dict) -> str:
     def pct(x):
         return f"{x:.0%}" if np.isfinite(x) else "n/a"
 
-    tp = t["top"]
-    if np.isfinite(tp["prob"]):
-        L.append(f"Top risk (next ~20d): {pct(tp['prob'])}  (normal {pct(tp['base_rate'])}, "
-                 f"{tp['lift']:.1f}x)" if np.isfinite(tp['lift']) else f"Top risk: {pct(tp['prob'])}")
+    for key, title in (("top", "Top risk (next ~20d)"), ("bottom", "Bottom chance (next ~20d)")):
+        tp = t[key]
+        if not np.isfinite(tp["prob"]):
+            continue
+        if tp.get("candidate", True) and np.isfinite(tp.get("lift", np.nan)):
+            L.append(f"{title}: {pct(tp['prob'])}  (normal on such days {pct(tp['base_rate'])}, "
+                     f"{tp['lift']:.1f}x; weak - little or no better than a trivial baseline in testing)")
+        elif tp.get("candidate", True):
+            L.append(f"{title}: {pct(tp['prob'])}")
+        else:
+            L.append(f"{title}: ~0%  ({tp.get('note', '')})")
         if tp["reasons"]:
             L.append("   because: " + "; ".join(r["label"] for r in tp["reasons"]))
-    bp = t["bottom"]
-    if np.isfinite(bp["prob"]):
-        L.append(f"Bottom chance: {pct(bp['prob'])}  (normal {pct(bp['base_rate'])}, "
-                 f"{bp['lift']:.1f}x)" if np.isfinite(bp['lift']) else f"Bottom chance: {pct(bp['prob'])}")
-        if bp["reasons"]:
-            L.append("   because: " + "; ".join(r["label"] for r in bp["reasons"]))
     c = t["continuation"]
     if "continue" in c:
         L.append(f"Trend: {pct(c['continue'])} continues / {pct(c['reverse'])} reverses / "
