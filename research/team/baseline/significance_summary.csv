@@ -1,0 +1,6 @@
+strategy,stocks,sig_better,sig_worse,median_ann_diff
+champion,518,0,0,-0.13050472008463931
+champion_sticky,518,0,0,-0.041907859472430684
+champion_longshort,518,0,0,-0.14595250064027243
+sma200,518,0,3,-0.0847245350924522
+mom_12_1,518,0,0,-0.044869877924185196
