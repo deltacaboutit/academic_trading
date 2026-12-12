@@ -24,6 +24,15 @@ between 1 am and 9 am (2026-11-23, 11-30, 12-01, 12-02, 12-03, 12-07) were broke
 Yahoo only serves the current chain, so a session missed in its window cannot be collected later
 (the Watchtower backup sync can fill it; see .github/workflows/options_repair.yml).
 
+Open interest is one day old: Yahoo's open interest is the clearing house's count, published once a day
+early in the morning, so on the evening of day T it is the count at the end of T-1 (volume, IV and spot
+are day T's). In the stored data the day-to-day change in open interest follows the previous day's
+volume (rank correlation ~0.4), not the same day's (~0.05). Collecting in the morning would give the
+fresher count, but before the open Yahoo's IVs and quotes are broken, so the evening is kept.
+
+Health (added Dec 2026): `--health` (the "Options data health" workflow, every weekday morning) fails
+when the last finished session is missing, incomplete or broken, so a missed evening is never silent.
+
 Sanity check (added Dec 2026): each stock's day is compared with that stock's own last 10
 sessions; it "looks broken" when total open interest is below 25% of its recent median or the
 30-day IV index is more than 3x above or below its recent median. One stock can change for real
@@ -209,6 +218,49 @@ def quarantine(dates, store=None, chain_dir=None, reasons: dict | None = None, l
     log(f"Quarantined {len(days)} sessions ({', '.join(map(str, days))}): "
         f"{rows} summary rows and {files} per-stock chain files changed.")
     return {"sessions": [str(d) for d in days], "summary_rows": rows, "chain_files": files}
+
+
+def health(now: dt.datetime | None = None, store=None, min_share: float = 0.95, log=print) -> bool:
+    """Morning check of the last finished session: is it there, complete and not broken? Safe to run
+    at any time (it only reads the stored summary). Returns False (a red X in the workflow) when the
+    session is missing, has fewer than `min_share` of the wanted stocks, or fails the sanity check,
+    so an evening in which no collection run started inside the window is never silent."""
+    now = (now or dt.datetime.now(NY)).astimezone(NY)
+    session = session_day(now)
+    if in_collect_window(session, now):            # tonight's collection may still be running
+        session = trading_days(session - dt.timedelta(days=12), session - dt.timedelta(days=1))[-1]
+    uni = OS.universe(store)
+    state = load_state(store)
+    skip = to_skip(session, state) & set(uni)
+    wanted = len(uni) - len(skip)
+    have = already_have(session, store) & set(uni)
+    s = OS.read_summary(store=store)
+    bad = find_bad_sessions(s) if not s.empty else {}
+    run = state.get(str(session), {})
+    log(f"Session {session}: {len(have)} of {wanted} stocks stored"
+        + (f"; last collection run {run['last_run']}" if run.get("last_run") else "; no collection run recorded"))
+    ok = True
+    if str(session) in bad:
+        log(f"BROKEN: {bad[str(session)]}. Run the 'Options data repair' workflow.")
+        ok = False
+    if wanted and len(have) < min_share * wanted:
+        log("MISSING: " + ("no collection run started between 4:15 and 11:30 pm New York time (GitHub started "
+                           "the scheduled runs too late), or Yahoo failed. " if not have else "")
+            + "Yahoo cannot serve a past day; the 'Options data repair' workflow can fill it from the "
+              "Watchtower backup if it has the day.")
+        ok = False
+    recent = s[s["date"].dt.date >= session - dt.timedelta(days=21)] if not s.empty else s
+    days = trading_days(session - dt.timedelta(days=21), session)
+    counts = recent.groupby(recent["date"].dt.date)["ticker"].size() if len(recent) else {}
+    gaps = [str(d) for d in days if d not in counts or counts[d] < min_share * wanted]
+    if gaps:
+        log(f"Sessions missing or incomplete in the last 3 weeks: {' '.join(gaps)}")
+    broken = [d for d in sorted(bad) if days[0] <= dt.date.fromisoformat(d) <= session]
+    if broken:
+        log(f"Sessions failing the sanity check in the last 3 weeks: {' '.join(broken)}")
+    if ok:
+        log("OK.")
+    return ok
 
 
 def watchtower_labels(dates) -> list[str]:
@@ -535,10 +587,14 @@ def main(argv=None):
                     help="one-off: put the walls of all past summary days at strikes")
     ap.add_argument("--rates-file", help="with --recompute-walls: saved FRED DGS3MO series instead of FRED")
     ap.add_argument("--find-bad", action="store_true", help="list stored sessions that fail the sanity check")
+    ap.add_argument("--health", action="store_true",
+                    help="fail unless the last finished session is stored, complete and not broken")
     ap.add_argument("--quarantine", nargs="*", metavar="DATE",
                     help="remove these sessions (none given: every session --find-bad lists) from the summary "
                          "and the per-stock files; prints labels=... for the Watchtower backup sync")
     a = ap.parse_args(argv)
+    if a.health:
+        return 0 if health() else 1
     if a.find_bad:
         bad = find_bad_sessions()
         for d, why in bad.items():

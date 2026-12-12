@@ -243,3 +243,22 @@ def test_find_bad_sessions_and_quarantine(tmp_path):
     q = CC.json.loads((tmp_path / "quarantine.json").read_text())
     assert set(q) == set(bad) and "open interest" in q[str(bad_oi)]["reason"]
     assert CC.watchtower_labels(["2026-11-23"]) == ["2026-11-23", "2026-11-24"]
+
+
+def test_health_check_fails_on_missing_or_broken_sessions(tmp_path):
+    tickers = [f"T{i:02d}" for i in range(8)]
+    (tmp_path / "universe.txt").write_text("\n".join(tickers) + "\n")
+    morning = lambda d: dt.datetime.combine(d, dt.time(9, 30), CC.NY)
+    dates = _history(tmp_path, tickers, oi=50_000, iv=40.0, days=14)
+    last = dates[-1]
+    nxt = CC.trading_days(last + dt.timedelta(days=1), last + dt.timedelta(days=7))[0]
+    assert CC.health(morning(nxt), tmp_path, log=lambda m: None)                       # complete and fine
+    after = CC.trading_days(nxt + dt.timedelta(days=1), nxt + dt.timedelta(days=7))[0]
+    assert not CC.health(morning(after), tmp_path, log=lambda m: None)                 # `nxt` was never collected
+    s = OS.read_summary(store=tmp_path)
+    s.loc[s["date"].dt.date == last, ["call_oi", "put_oi"]] = 100.0                    # a broken snapshot
+    for f in (tmp_path / "summary").glob("*"): f.unlink()
+    OS.upsert_summary(s.assign(date=s["date"].dt.date), tmp_path)
+    msgs = []
+    assert not CC.health(morning(nxt), tmp_path, log=msgs.append)
+    assert any(m.startswith("BROKEN") for m in msgs)

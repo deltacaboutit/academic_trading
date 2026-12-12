@@ -134,12 +134,12 @@ what Watchtower collected, in the same way:
 - every call and put with open interest of at least 5,
 - the strike, implied volatility, open interest, volume, bid, ask, last price and the day's closing price.
 
-**When it runs.** The main run is at about 4:45 pm New York time (5:45 pm in summer). Catch-up runs follow at about
-7:15 pm and 9:45 pm (an hour later in summer), all on the same evening. Each run only fetches stocks that don't have the
-day yet, so after a good main run the catch-ups finish in a minute. A stock that fails is retried three times, then once
-more at the end of the run, and then by the catch-ups. Only the last evening catch-up shows a red X, and only if fewer
-than 95% of stocks have the day. The file `options_data/collect_state.json` lists each day's count and any stocks that
-failed.
+**When it runs.** Five tries, all in the evening of the trading day: about 4:37, 6:07, 7:37, 9:07 and 10:07 pm New York
+time in winter (an hour later in summer). Each try only fetches stocks that don't have the day yet, so after a good
+first try the others finish in about a minute. A stock that fails is retried three times, then once more at the end
+of the run, and then by the later tries. The file `options_data/collect_state.json` lists each day's count and any
+stocks that failed. There are five tries because GitHub often starts scheduled runs late: in Nov-Dec 2026 the delays
+ranged from 30 minutes to 13 hours.
 
 **Evening only.** The collector only runs from 4:15 pm to 11:30 pm New York time on the trading day itself. During
 market hours Yahoo's chains show the live, unfinished day. Overnight and before the open, Yahoo rebuilds its option data
@@ -152,6 +152,18 @@ day's chains, so a missed day cannot be collected later.
 interest is below 25% of normal, or its 30-day IV index is more than 3 times above or below normal. One stock can
 change for real, so a single stock is never thrown out. But if more than half the stocks in a run look broken, the
 run stops, removes what it saved for that day, and shows a red X.
+
+**Health check.** The *Options data health* workflow runs every weekday morning, at about 9:23 am New York time
+(10:23 am in summer). It turns red, and GitHub e-mails you, if yesterday's session is missing, has fewer than 95% of
+the stocks, or fails the sanity check. A missed evening is therefore never silent. On your machine,
+`python -m atrade.collect_chains --health` does the same check.
+
+**Open interest is one day old.** Yahoo's open interest (the number of open contracts) comes from the clearing house,
+which publishes it once a day, early the next morning. So the open interest collected on the evening of day *T* is the
+count at the end of day *T−1*. Volume, implied volatility and price are day *T*'s. The stored data confirms this: the
+change in open interest from one day to the next follows the previous day's volume (rank correlation about 0.4), not
+the same day's (about 0.05). Everything built on open interest (put/call open-interest ratios, GEX, walls) is
+therefore one trading day behind. That is a delay, not look-ahead.
 
 **Repairing broken days.** Actions → *Options data repair* → *Run workflow*. It finds the stored days that fail the same
 check (or takes the dates you type), removes them from the summary and from the per-stock files, and records them in
