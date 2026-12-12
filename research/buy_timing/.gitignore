@@ -1,0 +1,5 @@
+cache/
+__pycache__/
+# the repo-root .gitignore ignores lib/ and data/ (Python template); re-include ours
+!lib/
+!data/

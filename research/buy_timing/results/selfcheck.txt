@@ -1,0 +1,32 @@
+1) always-true signal, no dedup: primary alpha by split x horizon
+     split  horizon       n   alpha  t_alpha
+     Train        5 1535064 0.00006  0.08887
+Validation        5  484137 0.00009  0.37141
+     Train       10 1535064 0.00014  0.05662
+Validation       10  484137 0.00010  0.15437
+     Train       20 1535064 0.00030  0.08692
+Validation       20  484137 0.00005 -0.04402
+     Train       60 1535064 0.00049  0.11757
+Validation       60  484137 0.00030  0.08632
+     Train      120 1535064 0.00010  0.01179
+Validation      120  484137 0.00055  0.14949
+   max |alpha| = 0.00055  -> PASS (< 0.2%)
+2) PEEKING signal (fwd_ret_20 > 5%, uses the future): primary alpha
+     split  horizon     n  alpha  t_alpha
+     Train        5 40917 0.0093   9.7138
+Validation        5 13060 0.0057   5.2929
+     Train       10 40917 0.0170  14.7641
+Validation       10 13060 0.0167   8.0572
+     Train       20 40917 0.0634  27.5214
+Validation       20 13060 0.0615  18.7427
+     Train       60 40917 0.0554   8.6576
+Validation       60 13060 0.0592   5.9462
+     Train      120 40917 0.0498   3.4238
+Validation      120 13060 0.0508   3.6300
+   Train 20d alpha = 0.063 -> PASS (leakage would be obvious)
+3) hand re-computation on ['AAPL', 'JPM', 'XOM'], 6 random dates each, 378 outcome values: max rel. error 2.96e-08 -> PASS
+4) look-ahead, cut 2010-06-30: 10249 rows x 73 features for ['AAPL', 'JPM', 'XOM', 'GOOGL', 'PLD'] -> PASS
+4) look-ahead, cut 2019-03-29: 21254 rows x 73 features for ['AAPL', 'JPM', 'XOM', 'GOOGL', 'PLD'] -> PASS
+5) evaluate() without reveal_test returns splits ['Train', 'Validation'] -> PASS
+
+OVERALL: PASS (5/5)
