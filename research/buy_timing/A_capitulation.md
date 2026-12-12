@@ -309,7 +309,7 @@ A finer depth benchmark (same year, 2.5-point dd_252 bins) gives the same number
 
 - The finalists only work **in corrections and bear markets**. The rare signals with SPY above its 200-day
   average add about nothing.
-- F1 is positive in 13 of 14 Train years with an `alpha_dd` value (2010 is −1.7%), not only in 2008.
+- F1's 60-day `alpha_dd` is positive in 12 of the 13 Train years that have both signals and a depth benchmark (2003–2016 without 2013; 2002 has no benchmark). The exception is 2010 (−1.7%). So it is not only 2008.
 - **Concentration.** Train has 48 signal months. Validation has only 9–15: F1's Validation signals are
   80% from Dec 2018, Oct 2018 and Mar 2018, plus Feb 2020. The Validation t-statistics, e.g. +11.1 at
   120 days, rest on about 9 monthly observations and are **not trustworthy as precision**. Treat them as
@@ -398,7 +398,7 @@ in Train), which shows how much deep-crash survivors flatter plain `alpha`.
 - **The VIX-based washout (F3) and the VIX term structure (FQ/FS vixterm variants):** weaker than breadth
   in Validation (VIX can spike before breadth breaks, as on 2020-02-24 to 27). This matters, because
   breadth is the survivor-biased gauge.
-- **Sensitivity of F1/F2.** Values are 60d `alpha_dd`, Train \| Validation.
+- **Sensitivity of F1/F2.** Values are 60d `alpha_dd`, Train \| Validation. The F1 sweeps were run on the base that also has the idiosyncratic filter (`A_idio5_atr >= -1`); F1 itself is the FQ_i-99 variant.
   - **F1, breadth cut** 0.15 → 0.35: +6.1/+8.4 → +4.6/+5.0. Monotone: the deeper the washout, the better.
   - **F1, RSI(2) cut** 2 → 15: +5.5/+6.4 → +4.6/+6.1. Flat.
   - **F1, volume cut** 1.25× → none: +6.0/+9.2 → +5.2/+1.7. The volume filter is what carries Validation.
