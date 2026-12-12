@@ -51,6 +51,41 @@ def apply_tuned_weights(s: dict) -> dict:
     return s
 
 
+def select_passed_rules(by_rule: dict, df: pd.DataFrame, s: dict, min_signals: int = 5) -> set:
+    """Rules allowed to vote when 'Use only rules that passed' is on.
+
+    Chosen WITHOUT the Final test, so the rating's own final-test back-test stays out of
+    sample: the pass rule of validation.pass_table (steps 2 + 7: at the judging holding
+    period, mean return after costs beats buy-and-hold with the overlap-robust one-sided
+    test, Holm-corrected across the rules, and at least `min_signals` trades) is applied to
+    the VALIDATION block instead of the Final
+    test. Prices and signals are cut at the start of the Final test first, so no trade or
+    market return that runs into the Final test is used. The stored bootstrap (step 3) is
+    not used here: it is fitted on the whole history and judged on the Final test.
+    """
+    from .validation import _hac_welch, holm_adjust, market_returns, rule_trades
+    a_v, b_v = blocks(len(df), s)["Validation"]
+    pre = df.iloc[:b_v]                                  # nothing from the Final test onwards
+    open_ = pre["Open"].to_numpy(float); close = pre["Close"].to_numpy(float)
+    h = int(s["judge_period"]); alpha = float(s["alpha"])
+    cost_rt = 2 * (float(s["cost_one_way"]) + float(s["spread_one_way"]))
+    mk = market_returns(open_, close, h)[a_v:b_v]; tm = np.arange(a_v, b_v)
+    ok = ~np.isnan(mk); mk = mk[ok]; tm = tm[ok]
+    cand = []                                            # (rule, p, beats market)
+    for rule, sigs in by_rule.items():
+        ti, gi, gross, net = rule_trades([x for x in sigs if x.idx < b_v], open_, close, h, cost_rt)
+        m = (ti >= a_v) & (ti < b_v)
+        nt = net[m]
+        if len(nt) < min_signals or not len(mk):
+            continue
+        _, p = _hac_welch(nt, mk, ti[m], tm, h)          # same test as validation.evaluate_rules
+        cand.append((rule, p if np.isfinite(p) else 1.0, nt.mean() > mk.mean()))
+    if not cand:
+        return set()
+    p_holm = holm_adjust([c[1] for c in cand])           # same correction as validation.pass_table
+    return {r for (r, _, beats), ph in zip(cand, p_holm) if ph < alpha and beats}
+
+
 def _market_bars(bar: str, years: int, index) -> pd.Series | None:
     """SPY's closes in the same bar size as the stock (for the market checks)."""
     try:
@@ -148,7 +183,7 @@ def analyze(ticker: str, s: dict, refresh: bool = False, progress=None, prices=N
     sig_gex: list = []
     try:
         if ticker.upper() != "DEMO" and bar == "day":
-            gex_lv = D.load_gex(ticker, df.index)
+            gex_lv = D.load_gex(ticker, df.index, df["Close"].to_numpy(float))   # levels in the adjusted-price basis
         if gex_lv is not None:
             sig_gex = gex_signals(df, gex_lv)
     except Exception:
@@ -164,7 +199,10 @@ def analyze(ticker: str, s: dict, refresh: bool = False, progress=None, prices=N
     passes = full_pass_table(res, s, verdict_table(boot, s) if boot else None)
     allowed = None
     if s.get("only_passed_rules"):
-        allowed = set(passes.loc[passes["verdict"].str.startswith("Passed"), "rule"])
+        # Pick the rules on data BEFORE the Final test (Validation block, step 2 + 7 pass rule),
+        # not from `passes` (which is the Final-test table): the rating is back-tested on the
+        # Final test below, so choosing its rules there would make that back-test in-sample.
+        allowed = select_passed_rules(by_rule, df, s)
 
     step("Framework 7: rating engine")
     rating_df, index = run_rating(n, all_sigs, state, rv, s, allowed)
@@ -188,11 +226,11 @@ def analyze(ticker: str, s: dict, refresh: bool = False, progress=None, prices=N
     a_ft, b_ft = blocks(n, s)["Final test"]
     cost1 = float(s["cost_one_way"]) + float(s["spread_one_way"])
     rc_rules = {k: v for k, v in by_rule.items() if not k.startswith("Alexander")}
-    rc = reality_check(rule_daily_excess(rc_rules, c, int(s["judge_period"]), 2 * cost1, a_ft, b_ft))
+    rc = reality_check(rule_daily_excess(rc_rules, c, int(s["judge_period"]), 2 * cost1, a_ft, b_ft, open_=o))
     fc = forecast_accuracy(sig_pat, c, a_ft, b_ft)
     fc_all = forecast_accuracy(sig_pat, c)
     robust = robustness_checks(by_rule, df, s)
-    variants = pd.DataFrame([{"variant": nm, **rating_performance(rr["rating"].to_numpy(), c, a_ft, b_ft, cost1)}
+    variants = pd.DataFrame([{"variant": nm, **rating_performance(rr["rating"].to_numpy(), c, a_ft, b_ft, cost1, open_=o)}
                              for nm, rr in (("A - official (textbook)", rating_df), ("B - LMW patterns", rating_b),
                                             ("C - both, half weight", rating_c))])
     a_tr, b_tr = blocks(n, s)["Training"]

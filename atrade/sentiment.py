@@ -194,9 +194,22 @@ def sentiment_signals(series: dict, df, s: dict):
     status: list[dict] = []
 
     def have(name, need):
+        # Whole-history count: decides only whether a system is computed at all and what
+        # the status table shows (on the live day this IS the count up to today). Which
+        # past days may carry a signal is decided causally by known()/gate() below.
         arr = series.get(name)
         cnt = 0 if arr is None else int((~np.isnan(arr)).sum())
         return arr is not None and cnt >= need, cnt
+
+    def known(name):
+        """Data days of `name` known up to and including each day t (no look-ahead)."""
+        arr = series.get(name)
+        return np.zeros(n, int) if arr is None else np.cumsum(~np.isnan(np.asarray(arr, float)))
+
+    def gate(new_sigs, name, need):
+        """Keep only signals on days by which the series already had `need` data days."""
+        cc = known(name)
+        return [g for g in new_sigs if 0 <= g.idx < n and cc[g.idx] >= need]
 
     SUB = " - open-interest substitute"
 
@@ -206,19 +219,28 @@ def sentiment_signals(series: dict, df, s: dict):
             g.kind = "benchmark"
         return new_sigs
 
+    def mute_once_real(new_sigs, real_name, need):
+        """Mute a substitute's signal only on days when the real series was already active
+        (had `need` days up to that day), so past substitute votes do not depend on data
+        that arrived later."""
+        cc = known(real_name)
+        return [mute([g])[0] if cc[g.idx] >= need else g for g in new_sigs]
+
     # Squeeze Play I on the equity-only put/call ratio (Cboe import or the
     # tool's own market-wide ratio from all S&P 500 stocks). Open-interest
     # version is a labelled substitute until enough volume days exist.
     real_ok, cnt = have("equity_pc", 60)
     if real_ok:
         pc = series["equity_pc"]
-        sigs += squeeze_play_1(oscillator(pc, 5, 21), oscillator(pc, 21, 50), h, l, c, "Squeeze Play I (equity P/C)", s)
+        sigs += gate(squeeze_play_1(oscillator(pc, 5, 21), oscillator(pc, 21, 50), h, l, c, "Squeeze Play I (equity P/C)", s),
+                     "equity_pc", 60)
     status.append({"system": "Squeeze Play I", "data": "Equity-only put/call ratio (volume)", "days": cnt, "needed": 60, "active": real_ok, "votes": real_ok})
     ok, cnt = have("equity_pc_oi", 60)
     if ok:
         pc = series["equity_pc_oi"]
-        x = squeeze_play_1(oscillator(pc, 5, 21), oscillator(pc, 21, 50), h, l, c, "Squeeze Play I (market P/C" + SUB + ")", s)
-        sigs += mute(x) if real_ok else x
+        x = gate(squeeze_play_1(oscillator(pc, 5, 21), oscillator(pc, 21, 50), h, l, c,
+                                "Squeeze Play I (market P/C" + SUB + ")", s), "equity_pc_oi", 60)
+        sigs += mute_once_real(x, "equity_pc", 60)
     status.append({"system": "Squeeze Play I" + SUB, "data": "Market-wide put/call ratio from open interest",
                    "days": cnt, "needed": 60, "active": ok, "votes": ok and not real_ok})
 
@@ -233,21 +255,23 @@ def sentiment_signals(series: dict, df, s: dict):
             x = squeeze_play_2a(o50, o, h, l, c, "Squeeze Play II-A (stock P/C" + suffix + ")", s)
             x += squeeze_play_2b(o50, h, l, c, 3, int(s["sp2b_hold"]), "Squeeze Play II-B (stock P/C" + suffix + ")",
                                  "the stock's put/call ratio" + suffix, s)
-            sigs += x if (real or not have("stock_pc", 110)[0]) else mute(x)
+            x = gate(x, key, 110)
+            sigs += x if real else mute_once_real(x, "stock_pc", 110)
         status.append({"system": "Squeeze Play II-A and II-B" + suffix, "data": label, "days": cnt, "needed": 110,
                        "active": ok, "votes": ok and (real or not have("stock_pc", 110)[0])})
         ok2, cnt2 = have(key, 60)
         if ok2:
             x = tsunami(oscillator(series[key], 21, 50), n, int(s["tsunami_hold"]), s, "Tsunami (stock P/C" + suffix + ")")
-            sigs += x if (real or not have("stock_pc", 60)[0]) else mute(x)
+            x = gate(x, key, 60)
+            sigs += x if real else mute_once_real(x, "stock_pc", 60)
         status.append({"system": "Tsunami Sentiment Wave" + suffix, "data": label, "days": cnt2, "needed": 60,
                        "active": ok2, "votes": ok2 and (real or not have("stock_pc", 60)[0])})
 
     # Stock's own implied volatility: Squeeze Play II-B, 21/50, 1-day trigger
     ok, cnt = have("stock_iv", 60)
     if ok:
-        sigs += squeeze_play_2b(oscillator(series["stock_iv"], 21, 50), h, l, c, 1, int(s["sp2b_hold"]),
-                                "Squeeze Play II-B (stock IV)", "the stock's implied volatility", s)
+        sigs += gate(squeeze_play_2b(oscillator(series["stock_iv"], 21, 50), h, l, c, 1, int(s["sp2b_hold"]),
+                                     "Squeeze Play II-B (stock IV)", "the stock's implied volatility", s), "stock_iv", 60)
     status.append({"system": "Squeeze Play II-B on implied volatility", "data": "Stock's own implied volatility", "days": cnt, "needed": 60, "active": ok, "votes": ok})
 
     # VIX: Squeeze Play II-B and the fast volatility swing
@@ -255,18 +279,20 @@ def sentiment_signals(series: dict, df, s: dict):
     ok, cnt = have("vix", int(sl) + 10)
     if ok:
         vx = series["vix"]
-        sigs += squeeze_play_2b(oscillator(vx, int(f), int(sl)), h, l, c, int(s["vix_trigger_days"]), int(s["sp2b_hold"]),
-                                f"Squeeze Play II-B (VIX {f}/{sl})", "the VIX", s)
-        sigs += fast_vol_swing(oscillator(vx, 1, 10), n, s, "Fast volatility swing (VIX)")
+        sigs += gate(squeeze_play_2b(oscillator(vx, int(f), int(sl)), h, l, c, int(s["vix_trigger_days"]), int(s["sp2b_hold"]),
+                                     f"Squeeze Play II-B (VIX {f}/{sl})", "the VIX", s), "vix", int(sl) + 10)
+        sigs += gate(fast_vol_swing(oscillator(vx, 1, 10), n, s, "Fast volatility swing (VIX)"), "vix", int(sl) + 10)
     status.append({"system": "Squeeze Play II-B + fast volatility swing", "data": "VIX", "days": cnt, "needed": int(sl) + 10, "active": ok, "votes": ok})
 
     # Extended Squeeze Play II-A on long-history, market-wide sentiment (the VIX
     # and the Cboe equity put/call ratio). Added so the strategy can be tuned
     # over 13-25 years. Tuned with a time-split sweep (results/sentiment_tuning):
     # at the best settings it still LOSES to buy-and-hold in every period, so it
-    # is OFF by default and, when on, is kept out of the live Buy/Sell vote
-    # (back-tested only) unless the user explicitly re-weights it.
-    enable = bool(s.get("sp2a_extended_enable", False))
+    # is OFF by default and is ALWAYS kept out of the live Buy/Sell vote
+    # (back-tested only, kind="benchmark"), whether or not it is enabled -
+    # as CLAUDE.md and config.py promise. The systems are computed either way
+    # so their back-test rows are always available; `sp2a_extended_enable`
+    # never makes them vote (earlier versions let them vote when enabled).
     for key, osc_fs, params, label in (
         ("vix", (50, 100),
          (s["sp2a_vix_entry"], s["sp2a_vix_exit"], s["sp2a_vix_trig_long"], s["sp2a_vix_trig_short"]),
@@ -280,8 +306,8 @@ def sentiment_signals(series: dict, df, s: dict):
             eX, xX, tl, ts = params
             x = squeeze_play_2a(oscillator(series[key], *osc_fs), o, h, l, c, label, s,
                                 entry_X=eX, exit_X=xX, trig_long=tl, trig_short=ts)
-            sigs += x if enable else mute(x)       # non-voting unless enabled
+            sigs += mute(gate(x, key, 120))        # never votes (back-test only)
         status.append({"system": label, "data": f"{key} 50/100 oscillator",
-                       "days": cnt, "needed": 120, "active": ok, "votes": ok and enable})
+                       "days": cnt, "needed": 120, "active": ok, "votes": False})
 
     return sigs, status

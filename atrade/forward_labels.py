@@ -52,6 +52,62 @@ def _atr(df, w: int = 14) -> np.ndarray:
                        df["Close"].to_numpy(float), w)
 
 
+def candidate_days(df, window: int = 10):
+    """Days that already pass the *backward* half of the top / bottom definition.
+
+    Returns ``(cand_top, cand_bottom)`` boolean arrays. ``cand_top[t]`` is True
+    when the close on day ``t`` is higher than every one of the previous
+    ``window`` closes (a fresh ``window``-day closing high); ``cand_bottom[t]``
+    is the mirror (a fresh ``window``-day closing low). The first ``window``
+    days are never candidates.
+
+    Only closes up to and including day ``t`` are used, so this is known on the
+    day - no peeking. Every confirmed top (see :func:`label_tops_bottoms`) is a
+    candidate, because a top must beat the ``window`` closes on each side. That
+    is why the top / bottom models are trained and judged *only on candidate
+    days*: on all days, simply noticing "today is a fresh 10-day high" already
+    looks like great skill, but it is just the label's own definition. On
+    candidate days the honest question is "given a fresh 10-day high, will it
+    turn out to be the top?".
+    """
+    close = np.asarray(df["Close"] if hasattr(df, "columns") else df, float)
+    n = len(close)
+    cand_top = np.zeros(n, bool)
+    cand_bot = np.zeros(n, bool)
+    if n <= window:
+        return cand_top, cand_bot
+    from numpy.lib.stride_tricks import sliding_window_view as swv
+    win = swv(close[:-1], window)                 # win[i] = close[i:i+window] -> prior window of day i+window
+    pmax = np.nanmax(win, axis=1)
+    pmin = np.nanmin(win, axis=1)
+    cur = close[window:]
+    with np.errstate(invalid="ignore"):
+        cand_top[window:] = cur > pmax
+        cand_bot[window:] = cur < pmin
+    return cand_top, cand_bot
+
+
+def prior_extreme_ratio(df, window: int = 10):
+    """The trivial one-clue baseline for tops and bottoms, known on the day.
+
+    Returns ``(top_score, bottom_score)``: ``close / max(previous window
+    closes)`` and ``min(previous window closes) / close``. Higher means more
+    top-like (or bottom-like). Any model has to beat this to show real
+    forward-looking skill. ``NaN`` for the first ``window`` days."""
+    close = np.asarray(df["Close"] if hasattr(df, "columns") else df, float)
+    n = len(close)
+    top = np.full(n, np.nan)
+    bot = np.full(n, np.nan)
+    if n <= window:
+        return top, bot
+    from numpy.lib.stride_tricks import sliding_window_view as swv
+    win = swv(close[:-1], window)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        top[window:] = close[window:] / np.nanmax(win, axis=1)
+        bot[window:] = np.nanmin(win, axis=1) / close[window:]
+    return top, bot
+
+
 def label_tops_bottoms(df, window: int = 10, drop_atr: float = 2.0, horizon: int = 40,
                        atr_w: int = 14):
     """Mark confirmed tops and bottoms.

@@ -176,11 +176,42 @@ def daily_levels(chain_one, spot, r=0.045):
     return out
 
 
+# ------------------------------------------------------------- price basis -----
+
+PRICE_LEVELS = ("gex_flip", "call_wall_price", "put_wall_price")
+
+
+def to_adjusted_basis(lv: dict, adj_close, raw_close) -> dict:
+    """Put the price levels (flip and walls) into the same basis as the analysed prices.
+
+    Walls are option strikes and the flip is a spot level, so they are in the dollars that
+    actually traded that day. The analysed OHLC are split- AND dividend-adjusted, which
+    lowers past prices by every later dividend and divides them by every later split.
+    factor(t) = adjusted close(t) / actually-traded close(t); each level is multiplied by
+    it. Where the factor cannot be computed the level is set to NaN (no signal that day)
+    rather than comparing prices in two different bases. Dollar GEX amounts are unchanged.
+    """
+    adj = np.asarray(adj_close, float); raw = np.asarray(raw_close, float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        f = adj / raw
+    f = np.where(np.isfinite(f) & (f > 0), f, np.nan)
+    out = dict(lv)
+    for k in PRICE_LEVELS:
+        if out.get(k) is not None:
+            out[k] = np.asarray(out[k], float) * f
+    out["price_factor"] = f
+    return out
+
+
 # ------------------------------------------------------------- signals -----
 
 def gex_signals(df, lv: dict) -> list[Signal]:
     """Back-test-only signals. Levels from the PREVIOUS day are used on day t, so
-    nothing is used before it was known (the levels need the day's close)."""
+    nothing is used before it was known (the levels need the day's close).
+
+    `lv` must already be in the same price basis as `df` (data.load_gex with adj_close
+    does this via to_adjusted_basis); raw strike dollars against adjusted prices are off
+    by the later dividends and splits."""
     c = df["Close"].to_numpy(float); h = df["High"].to_numpy(float); l = df["Low"].to_numpy(float)
     out = []
 

@@ -6,7 +6,9 @@ A COINCIDENT detector of market-wide stress and major bottoms, built from a
     CORR20 = Var(index returns) / mean Var(stock returns)   over 20 trading days
              (rises when stocks fall together — systemic stress)
     VSPIKE = VIX / its own 50-day average   (a volatility spike)
-    DD     = drawdown from the trailing 252-day peak
+    DD     = drawdown from the all-time running peak (highest close so far, as in
+             the Phase 3 research; after a crash the gate stays open for years,
+             e.g. 2009-2012)
     EXT    = price vs its 200-day average
 
 It flags major market bottoms well (catches the 2018/2020/2022/2025 crashes on
