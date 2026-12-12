@@ -38,6 +38,11 @@ books plus PatternFinder. The engine lives in `atrade/`, one file per "Framework
   `research/raw_return_timing/FINDINGS.md`: no long-only cash or bond-rotation timing
   rule beat buy-and-hold on raw return out of sample (Reality Check p ≈ 0.8–0.9);
   leverage beat it only through the leverage itself. Nothing there is wired in.
+- **Research team first assignment (Dec 2026) → `research/team/COMMITTEE_REPORT.md`.**
+  Ten agent audits + independent validation. Shipped champion (all rules vote, book weights;
+  `only_passed_rules`/`use_tuned_weights` are False) long/flat made +0.5%/yr vs +13.8% equal-weight
+  buy-and-hold in Test 2021-07→2026-11; its back-test scores Sells as shorts (`validation.py:556`).
+  Shared evaluator: `research/team/scripts/baseline.py`. Champion unchanged; roadmap in the report.
 - **Forward indicators have little real skill.** Scored honestly (only on fresh
   10-day highs/lows, one calendar cut with a purge), top AUC ≈ 0.53 and bottom
   ≈ 0.51 vs a trivial baseline of ≈ 0.51; the old 0.87–0.90 was mostly the label's
