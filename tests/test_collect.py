@@ -157,3 +157,89 @@ def test_force_and_explicit_tickers_ignore_the_skip(tmp_path, monkeypatch):
     for f in tmp_path.glob("summary/*"): f.unlink()                         # so DEAD needs the session again
     r = CC.collect(["DEAD"], session, yf=FakeYF(yahoo_like(), session=session), skip_stalled=False, **kw)
     assert r["ok"] == 1 and r["skipped"] == []
+
+
+# ---- evening window, sanity check and quarantine (Dec 2026) ----------------------------------
+
+def test_collection_only_in_the_evening_of_the_session_day():
+    ny, s = CC.NY, dt.date(2026, 10, 21)
+    assert CC.in_collect_window(s, dt.datetime(2026, 10, 21, 16, 30, tzinfo=ny))
+    assert CC.in_collect_window(s, dt.datetime(2026, 10, 21, 23, 0, tzinfo=ny))
+    assert not CC.in_collect_window(s, dt.datetime(2026, 10, 21, 23, 45, tzinfo=ny))   # too late
+    assert not CC.in_collect_window(s, dt.datetime(2026, 10, 22, 1, 15, tzinfo=ny))    # overnight rebuild
+    assert not CC.in_collect_window(s, dt.datetime(2026, 10, 22, 7, 15, tzinfo=ny))    # next morning
+    assert not CC.in_collect_window(s, dt.datetime(2026, 10, 21, 15, 0, tzinfo=ny))    # market still open
+    assert not CC.in_collect_window(dt.date(2026, 10, 24), dt.datetime(2026, 10, 24, 18, 0, tzinfo=ny))  # Saturday
+
+
+def test_collect_refuses_outside_the_window(tmp_path, monkeypatch):
+    monkeypatch.setattr(CC, "risk_free_rate", lambda s, store=None: 0.04)
+    yf = FakeYF(yahoo_like())
+    late = dt.datetime(2026, 10, 20, 2, 0, tzinfo=CC.NY)           # 2 am after the 2026-10-19 session
+    r = CC.collect(["AAA"], SESSION, store=tmp_path, chain_dir=tmp_path / "chains", yf=yf,
+                   sleep=lambda s: None, log=lambda m: None, enforce_window=True, now=late)
+    assert r.get("outside_window") and r["ok"] == 0 and yf.calls == []
+    ok = dt.datetime(2026, 10, 19, 18, 0, tzinfo=CC.NY)
+    r = CC.collect(["AAA"], SESSION, store=tmp_path, chain_dir=tmp_path / "chains", yf=yf,
+                   sleep=lambda s: None, log=lambda m: None, enforce_window=True, now=ok)
+    assert r["ok"] == 1
+
+
+def _history(store, tickers, oi, iv=np.nan, days=12, end=SESSION):
+    dates = CC.trading_days(end - dt.timedelta(days=30), end - dt.timedelta(days=1))[-days:]
+    rows = [{"date": d, "ticker": t, "spot": 100.0, "call_oi": oi / 2, "put_oi": oi / 2, "ivx_30d": iv,
+             "source": "yahoo"} for d in dates for t in tickers]
+    OS.upsert_summary(pd.DataFrame(rows), store)
+    return dates
+
+
+def test_a_run_where_most_stocks_look_broken_is_discarded(tmp_path, monkeypatch):
+    monkeypatch.setattr(CC, "risk_free_rate", lambda s, store=None: 0.04)
+    tickers = [f"T{i:02d}" for i in range(12)]
+    _history(tmp_path, tickers, oi=1e8)                            # normal open interest far above today's
+    r = CC.collect(tickers, SESSION, store=tmp_path, chain_dir=tmp_path / "chains", yf=FakeYF(yahoo_like()),
+                   sleep=lambda s: None, log=lambda m: None)
+    assert r["broken"] and r["ok"] == 0
+    s = OS.read_summary(store=tmp_path)
+    assert (s["date"].dt.date == SESSION).sum() == 0               # nothing of the broken run is kept
+    assert OS.read_chain("T00", chain_dir=tmp_path / "chains", download=False).empty
+    st = CC.load_state(tmp_path)[str(SESSION)]
+    assert st["broken_snapshot"] == 12 and st["failed"] == {}      # never counts towards a stall
+
+
+def test_one_stock_changing_for_real_is_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(CC, "risk_free_rate", lambda s, store=None: 0.04)
+    tickers = [f"T{i:02d}" for i in range(12)]
+    _history(tmp_path, tickers, oi=10)                             # today's open interest is normal or higher
+    _history(tmp_path, ["HON"], oi=1e8)                            # ... except one stock whose OI fell for real
+    r = CC.collect(tickers + ["HON"], SESSION, store=tmp_path, chain_dir=tmp_path / "chains",
+                   yf=FakeYF(yahoo_like()), sleep=lambda s: None, log=lambda m: None)
+    assert not r["broken"] and r["ok"] == 13
+
+
+def test_find_bad_sessions_and_quarantine(tmp_path):
+    tickers = [f"T{i:02d}" for i in range(8)]
+    dates = _history(tmp_path, tickers, oi=50_000, iv=40.0, days=14)
+    bad_oi, bad_iv = dates[-3], dates[-1]
+    s = OS.read_summary(store=tmp_path)
+    s.loc[s["date"].dt.date == bad_oi, ["call_oi", "put_oi"]] = 150.0
+    s.loc[s["date"].dt.date == bad_iv, "ivx_30d"] = 4.0
+    s.loc[(s["date"].dt.date == dates[-2]) & (s["ticker"] == "T00"), ["call_oi", "put_oi"]] = 10.0  # one stock only
+    for f in (tmp_path / "summary").glob("*"): f.unlink()
+    OS.upsert_summary(s.assign(date=s["date"].dt.date), tmp_path)
+    bad = CC.find_bad_sessions(store=tmp_path)
+    assert set(bad) == {str(bad_oi), str(bad_iv)}
+    # per-stock chain files with the bad days in them
+    chains = tmp_path / "chains"
+    for t in tickers[:2]:
+        ch = pd.DataFrame({"date": dates, "ticker": t, "spot": 100.0, "expiry_str": "2026-12-18", "strike": 100.0,
+                           "is_call": True, "iv": 0.3, "oi": 10.0})
+        OS.append_stock(t, ch, chain_dir=chains)
+    r = CC.quarantine(sorted(bad), tmp_path, chains, reasons=bad, log=lambda m: None)
+    assert r["summary_rows"] == 2 * len(tickers) and r["chain_files"] == 2
+    left = OS.read_summary(store=tmp_path)["date"].dt.date
+    assert bad_oi not in set(left) and bad_iv not in set(left) and dates[-2] in set(left)
+    assert set(OS.read_chain("T00", chain_dir=chains, download=False)["date"]) == set(dates) - {bad_oi, bad_iv}
+    q = CC.json.loads((tmp_path / "quarantine.json").read_text())
+    assert set(q) == set(bad) and "open interest" in q[str(bad_oi)]["reason"]
+    assert CC.watchtower_labels(["2026-11-23"]) == ["2026-11-23", "2026-11-24"]

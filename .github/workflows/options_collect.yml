@@ -3,13 +3,20 @@ name: Options data collection
 # Downloads every stock's option chain from Yahoo Finance after the close and adds the day to
 #   - one parquet file per stock, kept as assets of the Release "options-data"
 #   - the small daily summary in options_data/summary/ (committed to git)
-# Two runs: the main run after the close, and a catch-up the next morning. Each run only fetches
-# stocks that don't have the session yet, so when the main run succeeded the catch-up finishes in a minute.
-# (GitHub cron times are UTC and don't follow daylight saving; 21:45 UTC is after the close all year.)
+# Three runs, all in the EVENING of the session day: the main run after the close and two catch-ups.
+# Each run only fetches stocks that don't have the session yet, so after a good main run a catch-up
+# finishes in a minute. The collector itself refuses to run outside 4:15-11:30 pm New York time:
+# overnight and early in the morning Yahoo serves broken chains (near-zero open interest, junk IVs),
+# which is what corrupted 2026-11-23, 11-30, 12-01, 12-02, 12-03 and 12-07 when GitHub started the
+# scheduled run hours late. A run GitHub starts too late therefore does nothing.
+# (GitHub cron times are UTC and don't follow daylight saving:
+#   21:45 UTC = 4:45 pm EST / 5:45 pm EDT, 00:15 UTC = 7:15 pm EST / 8:15 pm EDT,
+#   02:45 UTC = 9:45 pm EST / 10:45 pm EDT, all on the same New York evening.)
 on:
   schedule:
-    - cron: "45 21 * * 1-5"   # 5:45 pm EDT / 4:45 pm EST
-    - cron: "15 11 * * 2-6"   # 7:15 am EDT / 6:15 am EST next morning, catch-up
+    - cron: "45 21 * * 1-5"   # main run: 4:45 pm EST / 5:45 pm EDT
+    - cron: "15 0 * * 2-6"    # catch-up: 7:15 pm EST / 8:15 pm EDT, same New York evening
+    - cron: "45 2 * * 2-6"    # last catch-up: 9:45 pm EST / 10:45 pm EDT, same New York evening
   workflow_dispatch:
     inputs:
       tickers:
@@ -82,8 +89,8 @@ jobs:
           done
           exit 1
 
-      # Checked only on the morning catch-up (and manual runs), so a few stocks Yahoo was slow to
-      # publish in the evening don't turn the evening run red; they are fetched by the catch-up.
+      # Checked only on the last evening catch-up (and manual runs), so a few stocks Yahoo was slow to
+      # publish don't turn the main run red; they are fetched by the catch-ups.
       - name: Is the session complete? (red X if fewer than 95% of stocks were collected)
-        if: always() && steps.check.outputs.todo != '0' && (github.event.schedule == '15 11 * * 2-6' || (github.event_name == 'workflow_dispatch' && inputs.tickers == ''))
+        if: always() && steps.check.outputs.todo != '0' && (github.event.schedule == '45 2 * * 2-6' || (github.event_name == 'workflow_dispatch' && inputs.tickers == ''))
         run: python -m atrade.collect_chains --check-complete
