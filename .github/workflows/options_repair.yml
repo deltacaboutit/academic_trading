@@ -1,0 +1,85 @@
+name: Options data repair
+
+# Removes broken option-chain sessions and refills them from the Watchtower backup where it has a good copy.
+#   1. Finds sessions that fail the sanity check (python -m atrade.collect_chains --find-bad), or
+#      takes the dates you type in, and removes them from options_data/summary/ and from every
+#      per-stock file on the Release. They are listed in options_data/quarantine.json.
+#   2. Asks the Watchtower backup (python -m atrade.watchtower) for those days. Watchtower keeps
+#      its own copy of each evening's chains; where it has a full one, the day is filled again.
+#      Yahoo itself cannot be asked again: it only serves the current day's chains.
+#   3. Checks once more and removes anything that still looks broken, then commits.
+# Days Watchtower does not have stay missing; the app treats them like any other gap.
+#
+# Run it from the Actions tab -> "Options data repair" -> Run workflow (dates empty = find them).
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "Sessions to remove, space separated (YYYY-MM-DD); empty = every session the check flags"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-data          # never at the same time as the collection or another options workflow
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-update.txt
+
+      - name: Install libraries
+        run: pip install -r requirements-update.txt
+
+      - name: Download the current per-stock files from the Release
+        run: python -m atrade.release download
+
+      - name: Which sessions are broken?
+        run: python -m atrade.collect_chains --find-bad
+
+      - name: Remove the broken sessions
+        id: quarantine
+        run: |
+          date +%Y-%m-%dT%H:%M:%S > /tmp/started
+          python -m atrade.collect_chains --quarantine ${{ inputs.dates }} | tee /tmp/quarantine
+          grep '^labels=' /tmp/quarantine >> "$GITHUB_OUTPUT"
+
+      - name: Refill from the Watchtower backup
+        if: steps.quarantine.outputs.labels != ''
+        continue-on-error: true      # if Watchtower is gone or lacks the days, they simply stay missing
+        run: python -m atrade.watchtower --work /tmp/watchtower --labels ${{ steps.quarantine.outputs.labels }}
+
+      - name: Remove anything that still looks broken
+        run: |
+          python -m atrade.collect_chains --find-bad | tee /tmp/still
+          if ! grep -q "No broken sessions" /tmp/still; then python -m atrade.collect_chains --quarantine; fi
+
+      - name: Upload changed per-stock files to the Release
+        run: python -m atrade.release upload --since "$(cat /tmp/started)"
+
+      - name: Commit the summary
+        run: |
+          git config user.name  "options-repair-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add options_data
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Options data repair $(TZ=America/New_York date +%F)"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
