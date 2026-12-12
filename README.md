@@ -164,15 +164,33 @@ what Watchtower collected, in the same way:
 - every call and put with open interest of at least 5,
 - the strike, implied volatility, open interest, volume, bid, ask, last price and the day's closing price.
 
-**When it runs.** The main run is at about 4:45 pm New York time. Catch-up runs follow at about 9:30 pm and 7:15 am the
-next morning. Each run only fetches stocks that don't have the day yet, so after a good main run the catch-ups finish in
-a minute. A stock that fails is retried three times, then once more at the end of the run, and then by the catch-ups.
-Only the 7:15 am run shows a red X, and only if fewer than 95% of stocks still have the day. The file
-`options_data/collect_state.json` lists each day's count and any stocks that failed.
+**When it runs.** The main run is at about 4:45 pm New York time (5:45 pm in summer). Catch-up runs follow at about
+7:15 pm and 9:45 pm (an hour later in summer), all on the same evening. Each run only fetches stocks that don't have the
+day yet, so after a good main run the catch-ups finish in a minute. A stock that fails is retried three times, then once
+more at the end of the run, and then by the catch-ups. Only the last evening catch-up shows a red X, and only if fewer
+than 95% of stocks have the day. The file `options_data/collect_state.json` lists each day's count and any stocks that
+failed.
 
-It never collects between 9:25 am and 4:15 pm on a trading day, because Yahoo's chains then show the live,
-unfinished day. **Run it by hand:** Actions → *Options data collection* → *Run workflow*. You can give a few tickers, and choose
-*force* to collect them again.
+**Evening only.** The collector only runs from 4:15 pm to 11:30 pm New York time on the trading day itself. During
+market hours Yahoo's chains show the live, unfinished day. Overnight and before the open, Yahoo rebuilds its option data
+and serves chains with almost no open interest and nonsense implied volatilities. In late 2026, GitHub started the
+scheduled run hours late several times, and six days collected between 1 am and 9 am were broken this way (2026-11-23,
+11-30, 12-01, 12-02, 12-03, 12-07). A run that GitHub starts too late now does nothing. Yahoo only serves the current
+day's chains, so a missed day cannot be collected later.
+
+**Sanity check.** Each stock's day is compared with that stock's own last 10 days. It "looks broken" when its total open
+interest is below 25% of normal, or its 30-day IV index is more than 3 times above or below normal. One stock can
+change for real, so a single stock is never thrown out. But if more than half the stocks in a run look broken, the
+run stops, removes what it saved for that day, and shows a red X.
+
+**Repairing broken days.** Actions → *Options data repair* → *Run workflow*. It finds the stored days that fail the same
+check (or takes the dates you type), removes them from the summary and from the per-stock files, and records them in
+`options_data/quarantine.json`. It then asks the Watchtower backup for a good copy of each removed day. Days the backup
+does not have stay missing; the app treats them like any other gap. On your machine, `python -m atrade.collect_chains
+--find-bad` lists broken days without changing anything.
+
+**Run it by hand:** Actions → *Options data collection* → *Run workflow*. You can give a few tickers, and choose
+*force* to collect them again. A manual run also only collects in the evening window.
 
 Days up to Oct 19, 2026 were copied from your Watchtower repo. The **Watchtower backup sync (temporary)** workflow
 still copies any day the collector missed completely, and never touches a day the collector has. Delete
