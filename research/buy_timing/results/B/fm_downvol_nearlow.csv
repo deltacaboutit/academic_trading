@@ -1,0 +1,7 @@
+split,controls,months,coef_per_sd,t_nw
+Train,0,115,0.00078,0.21427
+Train,5,115,-0.00639,-1.50732
+Train,9,115,-0.00289,-0.47649
+Validation,0,34,-0.00106,-0.22676
+Validation,5,34,-0.01708,-2.07011
+Validation,9,34,-0.01070,-1.04107
