@@ -7,7 +7,7 @@ import pandas as pd
 from research.buy_timing.lib import bt
 from research.buy_timing.scripts.C_features import etf_close, linked, ETF, OUT as CFEAT
 
-AGENT = "C_relative_strength"
+AGENT = "C"
 RES = bt.RESULTS / "C"
 RES.mkdir(parents=True, exist_ok=True)
 PANEL_COLS = ["sector", "tix", "ret_20", "ret_60", "ret_252", "rel_spy_20", "rel_spy_60", "rel_sec_20",

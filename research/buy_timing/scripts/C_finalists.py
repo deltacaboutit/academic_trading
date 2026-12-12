@@ -11,7 +11,6 @@ P["rk_ret_252"] = P["ret_252"].groupby(P["date"]).rank(pct=True)
 d60p = P["dd_60"].shift(1).to_numpy().copy()
 d60p[tix < 1] = np.nan
 pred = np.load(RES / "model_lgb_pred.npy")
-U = ((P["dist_sma200_atr"] < 0) if "dist_sma200_atr" in P else None)
 
 FIN = {
     # F1: momentum leaders during a market correction
@@ -41,8 +40,6 @@ if __name__ == "__main__":
             x = xs_eval(mm, f"{name}|{sname}")
             surv.append(a.merge(x.drop(columns=["n"]), on=["name", "split", "horizon"]))
         S = bt.signal_rows(m)
-        O = bt._outcomes()
-        S = S.merge(O[["date", "ticker", "fwd_xsdd_60"]], on=["date", "ticker"], how="left")
         S["year"] = S["date"].dt.year
         S["alpha_dd_60"] = S["fwd_ret_60"] - S["fwd_dbase_60"]
         S["xsdd_60"] = S["fwd_ret_60"] - S["fwd_xsdd_60"]

@@ -4,3 +4,4 @@ __pycache__/
 !lib/
 !data/
 results/**/*.npy
+__pycache__/
