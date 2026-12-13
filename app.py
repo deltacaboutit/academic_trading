@@ -74,6 +74,16 @@ def cached_market_stress():
 
 
 @st.cache_data(show_spinner=False, ttl=6 * 3600)
+def cached_market_washout():
+    """Broad selling washout light (buy-timing research). Context only, no vote."""
+    try:
+        from atrade.regime import market_washout
+        return market_washout()
+    except Exception:
+        return None
+
+
+@st.cache_data(show_spinner=False, ttl=6 * 3600)
 def cached_forward(ticker: str, day: str, refresh_token: int):
     """Forward-looking estimate (tops / bottoms / continuation + correlation).
     Daily bars only; kept out of the main analysis so the Rating tab stays fast."""
@@ -321,6 +331,34 @@ with tabs[0]:
                    "bottoms — it flags crashes on the day — but it is **not** a top-caller and **not** a buy/sell timer "
                    "(stressed days are often followed by rebounds), so, like the GEX add-on, it has **no vote in the "
                    "rating**. Details: results/sentiment_tuning/PHASE3_FINDINGS.md.")
+
+    mw = cached_market_washout()
+    if mw is not None:
+        st.subheader("Broad selling washout (market timing) — information only")
+        w1, w2, w3 = st.columns(3)
+        w1.metric("Light", mw["light"])
+        w2.metric("10-day net advancers", f"{100 * mw['breadth_ad_10']:+.0f}%",
+                  help="Over the last 10 trading days: (stocks up minus stocks down) as a share of all stocks. "
+                       "GREEN when below -20%.")
+        w3.metric("Last GREEN day", f"{mw['last_green']:%d %b %Y}" if mw["last_green"] is not None else "none in a year")
+        if mw["light"] == "GREEN":
+            st.success("**GREEN — broad selling washout.** Over the last two weeks, decliners have outnumbered "
+                       "advancers by 20% or more of all stocks. Historically this has been a better-than-average "
+                       "time to add to *index or sector fund* holdings, though prices often fell further first.")
+        elif mw["light"] == "RED":
+            st.warning(f"**RED — entrenched bear market.** SPY has closed below its 200-day average for "
+                       f"{mw['spy_days_below_200']} trading days in a row. In this state washouts were not reliable "
+                       "buying points in the 2001-2016 data. This caution is unproven out of sample (only 2 episodes since 2021).")
+        else:
+            st.info("**YELLOW — no washout.** Nothing unusual about market-wide selling right now.")
+        st.caption(
+            f"As of {mw['as_of']:%d %b %Y}, from {mw['n_stocks']} of today's S&P 500 stocks. Research: "
+            "research/buy_timing/D_regime.md and the independent check G_alpha_detective.md. After GREEN days "
+            "the S&P 500 ETF beat its average 60-day return by about +3.2% (2001-2016), +8.2% (2017-mid-2021) and "
+            "+2.2% (mid-2021-2026, the sealed test; not statistically strong on its own, t 1.6). All 9 sector ETFs "
+            "were also better. This is **market timing only**: it does not say which stock to buy, stock-level "
+            "versions added nothing, and half the time SPY dipped another 3% or more first (as much as 18% in 2020). "
+            "Breadth uses today's S&P 500 members, which flatters the past a little. It has **no vote in the rating**.")
 
     st.subheader("Why — signals counting today")
     rows = []

@@ -109,3 +109,71 @@ def market_stress(recent: int = 120) -> dict | None:
         "n_stocks": int(panel.shape[1]),
         "history": hist[["px", "vix", "vspike", "corr20", "dd", "major", "correction"]],
     }
+
+
+# ---------------------------------------------------------------------------
+# Broad selling washout ("GREEN" light) — buy-timing research, information only.
+#
+# Source: research/buy_timing/D_regime.md (rule chosen on 2001-2016 data) and the
+# independent check with a single sealed out-of-sample run,
+# research/buy_timing/G_alpha_detective.md. After GREEN days the S&P 500 ETF did
+# better over the next 60 trading days than after an average day in all three
+# periods (+3.2% / +8.2% / +2.2%; t 3.4 / 2.9 / 1.6), and the 9 sector ETFs did too.
+# It is MARKET timing only: it does not say which stock to buy, and prices often
+# keep falling first. Like the stress card it has NO vote in the rating.
+# ---------------------------------------------------------------------------
+WASHOUT_AD_THR = -0.20      # 10-day net advancers share below this = broad selling washout
+WASHOUT_RED_DAYS = 60       # SPY below its 200-day average this many days in a row = entrenched bear
+WASHOUT_MIN_STOCKS = 50
+_NOT_STOCKS = {"SPY", "QQQ", "IWM", "DIA", "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP",
+               "XLRE", "XLU", "XLV", "XLY"}
+
+
+def washout_series(spy: pd.Series, closes: pd.DataFrame) -> pd.DataFrame:
+    """Causal daily washout reading from SPY closes and a (dates x stocks) close matrix.
+
+    breadth_ad_10 = sum over 10 days of (advancers - decliners) / sum over 10 days of stocks
+    with a price change (the research panel's definition). light = GREEN / YELLOW / RED / n/a.
+    """
+    adv = np.sign(closes.diff()).where(closes.diff().notna())
+    n_valid = adv.notna().sum(axis=1)
+    ad10 = adv.sum(axis=1).rolling(10).sum() / n_valid.rolling(10).sum()
+    ad10[n_valid < WASHOUT_MIN_STOCKS] = np.nan
+    below = spy < spy.rolling(200).mean()
+    run = below.astype(int).groupby((~below).cumsum()).cumsum()
+    run[spy.rolling(200).mean().isna()] = np.nan
+    red = run > WASHOUT_RED_DAYS
+    green = (ad10 < WASHOUT_AD_THR) & ~red
+    light = np.where(red, "RED", np.where(green, "GREEN", "YELLOW"))
+    light = np.where(ad10.isna() | run.isna(), "n/a", light)
+    return pd.DataFrame({"px": spy, "breadth_ad_10": ad10, "spy_days_below_200": run,
+                         "light": light}, index=spy.index)
+
+
+def market_washout(recent: int = 250) -> dict | None:
+    """Latest broad-selling-washout reading plus recent history. None if data is missing."""
+    try:
+        spy = pd.read_parquet(PRICE_DIR / "SPY.parquet", columns=["Close"])["Close"]
+    except Exception:
+        return None
+    spy.index = pd.to_datetime(spy.index).normalize()
+    spy = spy[~spy.index.duplicated(keep="last")].sort_index()
+    closes = _panel_closes(spy)
+    if closes is None:
+        return None
+    closes = closes[[c for c in closes.columns if c not in _NOT_STOCKS]]
+    w = washout_series(spy, closes).dropna(subset=["breadth_ad_10"])
+    if w.empty:
+        return None
+    last = w.iloc[-1]
+    hist = w.tail(recent)
+    green_days = hist.index[hist["light"] == "GREEN"]
+    return {
+        "as_of": w.index[-1],
+        "light": str(last["light"]),
+        "breadth_ad_10": float(last["breadth_ad_10"]),
+        "spy_days_below_200": int(last["spy_days_below_200"]),
+        "last_green": green_days[-1] if len(green_days) else None,
+        "n_stocks": int(closes.shape[1]),
+        "history": hist[["px", "breadth_ad_10", "light"]],
+    }

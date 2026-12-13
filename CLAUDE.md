@@ -86,3 +86,10 @@ books plus PatternFinder. The engine lives in `atrade/`, one file per "Framework
   Surfaced in the app on the Rating tab as an
   **information-only "Market stress / capitulation" card (no vote in the rating**,
   same status as GEX), computed by `atrade/regime.py` from price_data + the VIX.
+- **Buy-timing program (Dec 2026) → `research/buy_timing/ALPHA_DISCOVERY_REPORT.md`.** Long-only "when to buy"
+  study: six teams (A–F) + an independent Alpha Detective (G) with ONE preregistered sealed Test run
+  (`G_preregistration.md`, `test_log.csv`). Only a MARKET-timing effect survived: after a broad selling washout
+  (`breadth_ad_10 < -0.20`, "GREEN") SPY/sector ETFs beat an average day over 60 days in all 3 periods (modest;
+  Test SPY t 1.6). No stock-picking finalist survived survivorship checks (universe = today's S&P 500); waiting
+  for price confirmation cost ~1–3%. Shipped as an information-only Rating-tab card (`regime.market_washout()`,
+  no vote). Research yardstick lesson: split results into same-date stock picking (`alpha_sd`) and fund-level timing.
