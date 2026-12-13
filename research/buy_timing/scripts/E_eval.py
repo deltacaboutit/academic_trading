@@ -19,7 +19,7 @@ from research.buy_timing.lib import bt
 from research.buy_timing.scripts.E_util import summarise, show, extra
 
 LAST = np.datetime64("2021-06-30")
-EXTRA = ["tr60_add_mon", "tr_top3m_share", "tr60_badj_mon", "tr60_badj_t", "va60_add_mon", "va_top3m_share",
+EXTRA = ["tr60_sd", "tr60_sd_t", "va60_sd", "va60_sd_t", "tr60_add_mon", "tr_top3m_share", "tr60_badj_mon", "tr60_badj_t", "va60_add_mon", "va_top3m_share",
          "va60_badj_mon", "va60_badj_t"]
 
 

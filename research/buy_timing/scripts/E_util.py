@@ -30,12 +30,17 @@ def _ensure_resid():
         s = pd.Series(res)
         out["resid60"] = (s - s.groupby([out["date"].dt.year.to_numpy(), bucket.to_numpy()]).transform("mean")
                           ).astype("float32").to_numpy()
+    if "sdbase60" not in out:
+        bucket = pd.cut(out["dd_252"], bt.DD_BUCKETS, labels=False)
+        for h in (20, 60, 120):
+            out[f"sdbase{h}"] = out.groupby([out["date"], bucket])[f"fwd_ret_{h}"].transform("mean").astype("float32")
     return out
 
 
 def extra(mask, h=60) -> dict:
     """alpha_dd as an equal-weight MONTHLY average (each month counts once, so crash months with many
-    signals cannot dominate), the share of signals in the 3 busiest months, and a beta-adjusted
+    signals cannot dominate), alpha_sd = ret minus the mean ret of ALL stocks on the SAME DATE in the same
+    dd_252 bucket (pure stock choice, no market timing), the share of signals in the 3 busiest months, and a beta-adjusted
     depth-matched alpha: (ret - beta_60 * SPY ret) minus the same residual's year x depth-bucket mean."""
     _ensure_resid()
     S = bt.signal_rows(mask)
@@ -55,6 +60,12 @@ def extra(mask, h=60) -> dict:
         r[f"{c}60_badj"] = T["resid60"].mean()
         r[f"{c}60_badj_mon"] = rb.mean()
         r[f"{c}60_badj_t"] = bt.nw_tstat(rb.sort_index().to_numpy(), math.ceil(60 / 21) + 1)
+        for hh in (20, 60, 120):
+            T2 = S[(lab == sp) & S[f"fwd_ret_{hh}"].notna().to_numpy()]
+            sd = (T2[f"fwd_ret_{hh}"] - T2[f"sdbase{hh}"])
+            ms = sd.groupby(T2["date"].dt.to_period("M")).mean()
+            r[f"{c}{hh}_sd"] = sd.mean()
+            r[f"{c}{hh}_sd_t"] = bt.nw_tstat(ms.sort_index().to_numpy(), math.ceil(hh / 21) + 1)
     return r
 
 
