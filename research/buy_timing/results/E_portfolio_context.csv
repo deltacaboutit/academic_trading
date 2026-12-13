@@ -1,0 +1,5 @@
+name,split,start,end,years,cagr,spy_cagr,excess_cagr,sharpe,spy_sharpe,max_dd,spy_max_dd,turnover_per_yr,avg_positions
+all_candidates_random,Train,2001-10-30,2016-12-30,15.1600,0.1778,0.0704,0.1074,0.7346,0.3848,-0.5153,-0.5519,8.3073,19.4188
+all_candidates_random,Validation,2017-01-03,2021-06-30,4.4900,0.2993,0.1770,0.1222,1.2269,0.8761,-0.2858,-0.3372,8.2980,19.6640
+any_stock_random,Train,2001-10-30,2016-12-30,15.1600,0.1409,0.0704,0.0705,0.6722,0.3848,-0.5126,-0.5519,8.3346,19.6702
+any_stock_random,Validation,2017-01-03,2021-06-30,4.4900,0.2690,0.1770,0.0919,1.1823,0.8761,-0.3575,-0.3372,8.4792,19.6640

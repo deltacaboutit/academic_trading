@@ -82,7 +82,8 @@ def fit_predict(D: pd.DataFrame, feats: list[str], cfg: dict, fit_mask: np.ndarr
         yy = y[m]
     model.fit(X, yy)
     pred = np.full(len(D), np.nan)
-    pred[pred_mask] = model.predict(D.loc[pred_mask, feats].to_numpy(np.float32))
+    if pred_mask.any():
+        pred[pred_mask] = model.predict(D.loc[pred_mask, feats].to_numpy(np.float32))
     return model, pred
 
 
