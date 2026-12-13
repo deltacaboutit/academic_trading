@@ -38,6 +38,8 @@ Scripts: `scripts/F_build.py`, `F_lib.py`, `F_s1_events.py` … `F_s6_controls.p
       stocks on *any* day already earns +0.6% / +1.4% on the same measure. Buying them on any 3% down day
       earns +1.0% / +2.5%.
     * So the part that comes from the shock itself is roughly **+0.5 to +1 point at 60 days** in Train.
+  * As a portfolio, the simpler control (top-30% stocks bought on any ≥ 5% down day) made more money
+    than the finalist: 18.7% vs 13.8% CAGR in Train (§8).
   * **A stock hit on a market-wide "panic day"** (10% or more of all stocks fall 4% or more), bought
     5 days later. It is positive in Validation but weak in Train (t 1.2). It does not pass the
     survivorship-free ETF check. It is a weak finalist.
@@ -338,8 +340,20 @@ per side:
 | PANIC_W5, 20 slots | 12.1% / 7.0% / −56% | 15.8% / 17.7% / −45% |
 | GAP_WAIT, 20 slots (buying the "wait" days) | 10.0% / 7.0% / −53% | 21.2% / 17.7% / −36% |
 
-The momentum control portfolio (top-30% stocks on any −3% day, same settings) is in
-`results/F_ctrl_portfolio.csv` (see the addendum at the end).
+**Momentum control portfolios** (same settings, 20 slots; `results/F_ctrl_portfolio.csv`):
+
+| Control | Train CAGR | Train max DD | Validation CAGR | Validation max DD | Avg positions |
+|---|---|---|---|---|---|
+| Top-30% stocks on any −3% day | 17.9% | −59% | 24.8% | −40% | 18 |
+| Top-30% stocks on any −5% day, with or without a broad sell-off | 18.7% | −54% | 37.7% | −35% | 17 |
+
+WINNER_BROAD does *worse* as a portfolio than both controls. The reasons:
+* It fires less often, so about 13 slots are filled on average and the rest of the money sits in SPY.
+* At the signal level, the "broad sell-off" condition adds only about +0.1 to +1.3 points of alpha_dd
+  over "any ≥ 5% drop in a winner" (§5).
+
+**So, as a portfolio, the useful content is "buy 12-month winners on their big down days". The
+broad-market condition is a modest refinement, not the source of the money.**
 
 **Caution.** Every portfolio of today's S&P 500 members beats SPY in this data, partly because of
 survivorship. Even buying on the GAP_WAIT days (the "bad" days) beats SPY. So treat excess CAGR versus

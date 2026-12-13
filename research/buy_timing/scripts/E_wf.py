@@ -40,6 +40,14 @@ CONFIGS = {
     "knn1000": dict(kind="knn", k=1000, feats="knn"),
     "lgb_y120": dict(y="y120"),
     "lgb_y20": dict(y="y20"),
+    # added after the single-feature IC check showed dvol_rank (liquidity/size) is the top feature with a
+    # negative sign in 15/15 Train years: inside today's S&P 500, the small names of the past are the
+    # future index joiners (survivorship), so size is excluded from every model below.
+    "lgb_nosize": dict(feats="nosize"),
+    "lgb_nosize_rank": dict(feats="nosize", target="rank"),
+    "lgb_nosize_leaves31": dict(feats="nosize", leaves=31),
+    "ridge_nosize": dict(kind="ridge", alpha=100.0, feats="nosize"),
+    "lgb_nosize_nomarket": dict(feats="nosize_nomarket"),
 }
 # kNN analog space: a compact, interpretable description of the setup (depth, speed, volatility,
 # volume, location, market context); chosen a priori, not by search.
@@ -53,6 +61,10 @@ def feats_for(cfg):
     f = cfg.get("feats", "all")
     if f == "all":
         return allf
+    if f == "nosize":
+        return [x for x in allf if x != "dvol_rank"]
+    if f == "nosize_nomarket":
+        return [x for x in allf if x != "dvol_rank" and x not in C.MARKET]
     if f == "nomarket":
         return [x for x in allf if x not in C.MARKET]
     if f == "marketonly":

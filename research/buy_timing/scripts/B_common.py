@@ -183,6 +183,8 @@ SUMMARY_COLS = ["n", "alpha", "t_alpha", "alpha_dd", "t_alpha_dd", "ex_spy", "ex
 
 def summarize(tab: pd.DataFrame, name: str) -> dict:
     row = {"variant": name}
+    if not len(tab):
+        return row
     for split in ("Train", "Validation"):
         s = split[:2]
         for h in (20, 60, 120):

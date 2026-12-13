@@ -129,7 +129,7 @@ def etf_eval(E, mask, name):
     return out
 
 
-def main():
+def main(stages=("comp", "fm", "year", "reg", "depth", "etf", "port")):
     P = bt.load_panel(PC)
     tr = load_custom(["tr_ratio_10_60"])["tr_ratio_10_60"]
     F, REFS = finalist_masks(P, tr)
@@ -142,7 +142,7 @@ def main():
     comps["champion_buy"] = bt._to_mask(ch)
     allm = {**F, **REFS, **{k: bt._to_mask(v) for k, v in comps.items()}}
     summ = []
-    for k, m in allm.items():
+    for k, m in (allm.items() if "comp" in stages else []):
         S = bt.signal_rows(m)
         t = bt._table(S, k, (20, 60, 120), bt.COST_RT, "uniform", False)
         tabs.append(t)
@@ -150,19 +150,33 @@ def main():
         r.update(monthly_dd(S))
         summ.append(r)
         print(short(r), flush=True)
-    pd.concat(tabs).to_csv(RES / "final_tables.csv", index=False, float_format="%.5f")
-    pd.DataFrame(summ).to_csv(RES / "final_summary.csv", index=False, float_format="%.5f")
-    # ---------------- FM: does down-volume contraction add beyond controls inside the near-low setup? ----
+    if "comp" in stages:
+        pd.concat(tabs).to_csv(RES / "final_tables.csv", index=False, float_format="%.5f")
+        pd.DataFrame(summ).to_csv(RES / "final_summary.csv", index=False, float_format="%.5f")
+    if "fm" in stages:
+        _fm(P, out, REFS)
+    if "year" in stages:
+        yy = pd.concat({k: by_year(F[k]) for k in F}, axis=1)
+        yy["REF_nearlow"] = by_year(REFS["REF_nearlow_setup"])["mean"]
+        yy.to_csv(RES / "finalists_by_year.csv", float_format="%.4f")
+    if "reg" in stages:
+        _reg(F, allm)
+    if "depth" in stages:
+        _depth(F, P)
+    if "etf" in stages:
+        _etf()
+    if "port" in stages:
+        _port(F, allm)
+
+
+def _fm(P, out, REFS):
     y = (out["fwd_ret_60"] - out["fwd_dbase_60"]).to_numpy(float)
     fm = fm_controls(P, REFS["REF_nearlow_setup"], y)
     fm.to_csv(RES / "fm_downvol_nearlow.csv", index=False, float_format="%.5f")
     print(fm.round(4).to_string())
-    # ---------------- year by year ----------------
-    yy = pd.concat({k: by_year(F[k]) for k in F}, axis=1)
-    yy["REF_nearlow"] = by_year(REFS["REF_nearlow_setup"])["mean"]
-    yy.to_csv(RES / "finalists_by_year.csv", float_format="%.4f")
-    print(yy.round(3).to_string())
-    # ---------------- regimes (exp 8) ----------------
+
+
+def _reg(F, allm):
     reg = []
     for k in list(F) + ["REF_nearlow_setup"]:
         for h in (60, 120):
@@ -171,7 +185,9 @@ def main():
     reg.to_csv(RES / "finalists_regimes.csv", index=False, float_format="%.5f")
     print(reg[["name", "split", "regime_type", "regime", "horizon", "n", "alpha", "alpha_dd", "t_alpha_dd"]]
           .round(4).to_string())
-    # ---------------- depth buckets + survivorship stress ----------------
+
+
+def _depth(F, P):
     dep = []
     for k in F:
         d = depth_buckets(F[k], P)
@@ -181,7 +197,9 @@ def main():
     dep.to_csv(RES / "finalists_depth_survivorship.csv", index=False, float_format="%.5f")
     print(dep[["finalist", "variant", "Tr_n_60", "Tr_alpha_dd_60", "Tr_t_alpha_dd_60", "Va_n_60", "Va_alpha_dd_60",
                "Va_t_alpha_dd_60", "Tr_alpha_dd_120", "Va_alpha_dd_120"]].round(4).to_string())
-    # ---------------- ETFs (no survivorship) ----------------
+
+
+def _etf():
     E = etf_panel()
     below = E.dist_sma50_atr < 0
     em = {
@@ -197,7 +215,9 @@ def main():
     er = pd.DataFrame(er)
     er.to_csv(RES / "etf_check.csv", index=False, float_format="%.5f")
     print(er.round(4).to_string())
-    # ---------------- portfolio simulation ----------------
+
+
+def _port(F, allm):
     ps = []
     for k in list(F) + ["REF_nearlow_setup", "decline_15pct_from_60d_high", "champion_buy"]:
         r = bt.portfolio_sim(allm[k], hold=60, max_positions=20, name=k)
@@ -207,4 +227,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(tuple(sys.argv[1:]) or ("comp", "fm", "year", "reg", "depth", "etf", "port"))
