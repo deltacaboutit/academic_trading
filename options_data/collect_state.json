@@ -1,18 +1,4 @@
 {
- "2026-11-04": {
-  "stocks": 516,
-  "collected": 510,
-  "failed": {
-   "AVB": "ValueError: no price history",
-   "EA": "ValueError: no price history",
-   "EQR": "ValueError: no price history",
-   "KVUE": "ValueError: Yahoo's latest close is 2026-10-30, not 2026-11-04 yet",
-   "PSKY": "ValueError: Yahoo's latest close is 2026-10-22, not 2026-11-04 yet",
-   "WBD": "ValueError: no price history"
-  },
-  "last_run": "2026-11-05T07:19-05:00",
-  "minutes": 10.5
- },
  "2026-11-05": {
   "stocks": 516,
   "collected": 510,
@@ -424,5 +410,17 @@
   ],
   "last_run": "2026-12-17T20:15-05:00",
   "minutes": 16.0
+ },
+ "2026-12-18": {
+  "stocks": 511,
+  "collected": 508,
+  "failed": {},
+  "skipped": [
+   "AES",
+   "KVUE",
+   "TECH"
+  ],
+  "last_run": "2026-12-18T21:12-05:00",
+  "minutes": 13.0
  }
 }
