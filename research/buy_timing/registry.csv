@@ -1,0 +1,605 @@
+experiment_id,agent,hypothesis,variants_tried,best_variant,train_alpha_60,val_alpha_60,t_val,status,notes
+B_ref_setup15,B,REF,1,B_ref_setup15,0.04169,0.05122,2.080,variant,alpha_dd60 Tr=0.0098 (t 0.58) Va=0.0041 (t -0.74); nTr=21048; 
+B_ref_setup20,B,REF,1,B_ref_setup20,0.05427,0.06691,2.222,variant,alpha_dd60 Tr=0.0095 (t -0.09) Va=0.0005 (t -1.01); nTr=15214; 
+B_ref_setup15_rsi2lt10,B,REF,1,B_ref_setup15_rsi2lt10,0.04203,0.05050,2.516,variant,alpha_dd60 Tr=0.0111 (t 1.00) Va=0.0028 (t -0.74); nTr=15596; 
+B_h5_dvchg_lt0,B,H5,1,B_h5_dvchg_lt0,0.04137,0.05708,2.239,variant,alpha_dd60 Tr=0.0086 (t 0.50) Va=0.0068 (t -0.66); nTr=13052; 
+B_h5_dvchg_lt-0.2,B,H5,1,B_h5_dvchg_lt-0.2,0.03922,0.05841,1.977,variant,alpha_dd60 Tr=0.0069 (t 0.48) Va=0.0075 (t -0.69); nTr=8261; 
+B_h5_dvchg_lt-0.4,B,H5,1,B_h5_dvchg_lt-0.4,0.04303,0.05524,1.833,variant,alpha_dd60 Tr=0.0098 (t 0.83) Va=0.0026 (t -0.57); nTr=4263; 
+B_h5_dvslope_lt-0.02,B,H5,1,B_h5_dvslope_lt-0.02,0.04496,0.06124,1.932,variant,alpha_dd60 Tr=0.0088 (t 0.29) Va=0.0063 (t -0.93); nTr=10538; 
+B_h5_dvslope_lt-0.04,B,H5,1,B_h5_dvslope_lt-0.04,0.04437,0.06237,2.520,variant,alpha_dd60 Tr=0.0072 (t 0.04) Va=0.0075 (t -0.69); nTr=6196; 
+B_h5_dvrel10_lt0.8,B,H5,1,B_h5_dvrel10_lt0.8,0.03995,0.05738,1.793,variant,alpha_dd60 Tr=0.0064 (t -0.04) Va=0.0044 (t -0.72); nTr=8217; 
+B_h5_dvrel10_lt0.7,B,H5,1,B_h5_dvrel10_lt0.7,0.04104,0.04999,1.651,variant,alpha_dd60 Tr=0.0095 (t 0.34) Va=-0.0041 (t -0.50); nTr=4729; 
+B_h5_dvrel10_lt0.6,B,H5,1,B_h5_dvrel10_lt0.6,0.04249,0.04118,0.553,variant,alpha_dd60 Tr=0.0119 (t 0.10) Va=-0.0112 (t -0.28); nTr=2109; 
+B_h5_dvchg-0.2_nearlow,B,H5,1,B_h5_dvchg-0.2_nearlow,0.04873,0.07983,2.940,variant,alpha_dd60 Tr=0.0139 (t 1.05) Va=0.0214 (t 0.89); nTr=4924; 
+B_h5_dvrel0.7_nearlow,B,H5,1,B_h5_dvrel0.7_nearlow,0.05041,0.06918,1.931,variant,alpha_dd60 Tr=0.0184 (t 0.88) Va=0.0074 (t 0.02); nTr=2380; 
+B_h5_dvrel0.7_first,B,H5,1,B_h5_dvrel0.7_first,0.03941,0.04959,1.663,variant,alpha_dd60 Tr=0.0083 (t 0.37) Va=-0.0031 (t -0.43); nTr=4470; 
+B_h5_dvchg-0.3_S20,B,H5,1,B_h5_dvchg-0.3_S20,0.05317,0.07068,2.013,variant,alpha_dd60 Tr=0.0084 (t 0.28) Va=0.0015 (t -0.81); nTr=4505; 
+B_h6_addiv_gt0.3,B,H6,1,B_h6_addiv_gt0.3,0.03628,0.05048,2.078,variant,alpha_dd60 Tr=0.0052 (t 0.09) Va=0.0019 (t -1.15); nTr=6406; 
+B_h6_addiv_gt0.5,B,H6,1,B_h6_addiv_gt0.5,0.03798,0.06784,2.528,variant,alpha_dd60 Tr=0.0058 (t -0.07) Va=0.0172 (t -0.90); nTr=2563; 
+B_h6_addiv_gt0.3_ret20neg,B,H6,1,B_h6_addiv_gt0.3_ret20neg,0.04144,0.05677,2.284,variant,alpha_dd60 Tr=0.0079 (t -0.18) Va=0.0068 (t -0.95); nTr=5115; 
+B_h6_cmf_gt0_ret20neg,B,H6,1,B_h6_cmf_gt0_ret20neg,0.03384,0.05088,2.035,variant,alpha_dd60 Tr=0.0022 (t -0.02) Va=0.0061 (t -0.77); nTr=9518; 
+B_h6_cmf_gt0.1_ret20neg,B,H6,1,B_h6_cmf_gt0.1_ret20neg,0.03517,0.05217,1.825,variant,alpha_dd60 Tr=0.0033 (t 0.51) Va=0.0075 (t -1.74); nTr=3725; 
+B_h6_obv_gt0_ret20neg,B,H6,1,B_h6_obv_gt0_ret20neg,0.03404,0.05209,2.310,variant,alpha_dd60 Tr=0.0004 (t -0.33) Va=0.0016 (t -0.79); nTr=8994; 
+B_h6_ll_addiv_pos_fresh,B,H6,1,B_h6_ll_addiv_pos_fresh,0.03607,0.06481,1.983,variant,alpha_dd60 Tr=0.0039 (t 0.60) Va=0.0158 (t -0.81); nTr=3592; 
+B_h6_ll_addiv_gt0.1_fresh,B,H6,1,B_h6_ll_addiv_gt0.1_fresh,0.03015,0.07075,2.711,variant,alpha_dd60 Tr=-0.0051 (t -0.28) Va=0.0249 (t 0.60); nTr=1051; 
+B_h6_ll_obvdiv_pos_fresh,B,H6,1,B_h6_ll_obvdiv_pos_fresh,0.03157,0.04924,1.090,variant,alpha_dd60 Tr=-0.0040 (t -0.69) Va=0.0001 (t -1.52); nTr=2373; 
+B_h6_ll_both_pos_fresh,B,H6,1,B_h6_ll_both_pos_fresh,0.02280,0.04031,0.870,variant,alpha_dd60 Tr=-0.0125 (t -0.53) Va=-0.0066 (t -1.60); nTr=1271; 
+B_h6_clv5_gt0.2,B,H6,1,B_h6_clv5_gt0.2,0.04430,0.05358,1.002,variant,alpha_dd60 Tr=0.0078 (t -0.40) Va=0.0029 (t -1.86); nTr=8995; 
+B_h7_avwap_x_d5,B,H7,1,B_h7_avwap_x_d5,0.03080,0.05743,1.804,variant,alpha_dd60 Tr=0.0008 (t -0.67) Va=0.0062 (t -1.18); nTr=9905; 
+B_h7_avwap_x_d10,B,H7,1,B_h7_avwap_x_d10,0.03068,0.05082,1.477,variant,alpha_dd60 Tr=0.0016 (t -0.53) Va=-0.0017 (t -1.13); nTr=7935; 
+B_h7_avwap_x_d20,B,H7,1,B_h7_avwap_x_d20,0.02917,0.04205,1.454,variant,alpha_dd60 Tr=0.0020 (t 0.22) Va=-0.0082 (t -1.03); nTr=5347; 
+B_h7_avwap_x_d10_vol,B,H7,1,B_h7_avwap_x_d10_vol,0.02844,0.06109,2.013,variant,alpha_dd60 Tr=-0.0005 (t -0.16) Va=0.0161 (t -0.05); nTr=3547; 
+B_h7_avwap_x_d10_dd20,B,H7,1,B_h7_avwap_x_d10_dd20,0.04791,0.06634,1.049,variant,alpha_dd60 Tr=0.0011 (t -0.89) Va=-0.0144 (t -1.47); nTr=5174; 
+B_h7_above_avwap1atr_belowsma50,B,H7,1,B_h7_above_avwap1atr_belowsma50,0.03492,0.05278,1.085,variant,alpha_dd60 Tr=-0.0077 (t -1.97) Va=-0.0040 (t -2.13); nTr=3310; 
+B_h8_hl_tr0.8,B,H8,1,B_h8_hl_tr0.8,0.04474,0.04817,1.987,variant,alpha_dd60 Tr=-0.0104 (t -1.27) Va=-0.0299 (t -0.38); nTr=3677; 
+B_h8_hl_tr0.7,B,H8,1,B_h8_hl_tr0.7,0.04120,0.04848,2.265,variant,alpha_dd60 Tr=-0.0153 (t -1.55) Va=-0.0326 (t -2.04); nTr=1771; 
+B_h8_hl_vr0.8,B,H8,1,B_h8_hl_vr0.8,0.04009,0.05522,1.588,variant,alpha_dd60 Tr=-0.0119 (t -1.94) Va=-0.0192 (t -0.81); nTr=5460; 
+B_h8_hl_vr0.6,B,H8,1,B_h8_hl_vr0.6,0.04018,0.04904,2.716,variant,alpha_dd60 Tr=-0.0121 (t -1.48) Va=-0.0248 (t -0.57); nTr=2966; 
+B_h8_hl_tr0.8_tight,B,H8,1,B_h8_hl_tr0.8_tight,0.02380,0.03828,1.738,variant,alpha_dd60 Tr=-0.0238 (t -2.10) Va=-0.0332 (t -1.00); nTr=2578; 
+B_h8_hl_only,B,H8,1,B_h8_hl_only,0.04094,0.04933,1.829,variant,alpha_dd60 Tr=-0.0077 (t -1.89) Va=-0.0184 (t -0.85); nTr=8828; 
+B_h8_tr0.7_only,B,H8,1,B_h8_tr0.7_only,0.06376,0.05309,2.298,variant,alpha_dd60 Tr=0.0029 (t -0.84) Va=-0.0274 (t 0.61); nTr=3197; 
+B_h8_hl_tr0.8_belowsma50,B,H8,1,B_h8_hl_tr0.8_belowsma50,0.06089,0.06202,2.448,variant,alpha_dd60 Tr=0.0004 (t -1.16) Va=-0.0282 (t -1.19); nTr=2668; 
+B_e2_updown20_gt0_below,B,EXP2,1,B_e2_updown20_gt0_below,0.04745,0.05582,1.785,variant,alpha_dd60 Tr=0.0032 (t -0.58) Va=-0.0048 (t -2.03); nTr=8780; 
+B_e2_updown20_gt0.3_below,B,EXP2,1,B_e2_updown20_gt0.3_below,0.04630,0.05548,1.549,variant,alpha_dd60 Tr=-0.0006 (t -0.76) Va=-0.0053 (t -1.25); nTr=4000; 
+B_e2_upvolchg_gt0.3_below,B,EXP2,1,B_e2_upvolchg_gt0.3_below,0.06205,0.07805,2.931,variant,alpha_dd60 Tr=0.0199 (t 0.18) Va=0.0183 (t -0.87); nTr=6371; 
+B_e2_upvolrel_gt1.3_below,B,EXP2,1,B_e2_upvolrel_gt1.3_below,0.06285,0.06092,2.088,variant,alpha_dd60 Tr=0.0200 (t -0.20) Va=0.0051 (t -1.02); nTr=5578; 
+B_e2_up_gt_down_rel_below,B,EXP2,1,B_e2_up_gt_down_rel_below,0.06145,0.06101,1.800,variant,alpha_dd60 Tr=0.0156 (t -0.31) Va=-0.0087 (t -1.66); nTr=2472; 
+B_e3_rschg_gt0.03_ret20neg,B,EXP3,1,B_e3_rschg_gt0.03_ret20neg,0.05077,0.06378,2.425,variant,alpha_dd60 Tr=0.0144 (t 0.54) Va=0.0089 (t -0.83); nTr=9420; 
+B_e3_relsec_gt0_ret20neg,B,EXP3,1,B_e3_relsec_gt0_ret20neg,0.04365,0.07273,2.378,variant,alpha_dd60 Tr=0.0167 (t 0.68) Va=0.0271 (t -0.93); nTr=7200; 
+B_e3_rshi20_not_pxhi20,B,EXP3,1,B_e3_rshi20_not_pxhi20,0.04966,0.07932,0.697,variant,alpha_dd60 Tr=0.0196 (t 0.00) Va=0.0286 (t -2.16); nTr=3810; 
+B_e3_rshi20_not_pxhi20_ret20neg,B,EXP3,1,B_e3_rshi20_not_pxhi20_ret20neg,0.05254,0.08180,1.359,variant,alpha_dd60 Tr=0.0241 (t 1.14) Va=0.0338 (t -1.41); nTr=3050; 
+B_e4_climax_day,B,EXP4,1,B_e4_climax_day,0.04129,0.05107,2.698,variant,alpha_dd60 Tr=0.0013 (t -1.39) Va=0.0023 (t 0.72); nTr=3043; 
+B_e4_postclimax_held,B,EXP4,1,B_e4_postclimax_held,0.04158,0.05384,2.257,variant,alpha_dd60 Tr=0.0067 (t -0.96) Va=0.0050 (t 0.10); nTr=1960; 
+B_e4_postclimax_held_rv0.6,B,EXP4,1,B_e4_postclimax_held_rv0.6,0.03636,0.05310,2.957,variant,alpha_dd60 Tr=-0.0030 (t -1.22) Va=0.0017 (t -1.03); nTr=1134; 
+B_e4_postclimax_held_rv0.4,B,EXP4,1,B_e4_postclimax_held_rv0.4,0.03642,0.05562,1.292,variant,alpha_dd60 Tr=-0.0071 (t -0.97) Va=-0.0033 (t -1.16); nTr=680; 
+B_e4_postclimax_held_rv0.6_hl,B,EXP4,1,B_e4_postclimax_held_rv0.6_hl,0.03042,0.05182,2.741,variant,alpha_dd60 Tr=-0.0089 (t -2.48) Va=0.0015 (t -0.61); nTr=561; 
+B_e5_failedbd60_setup,B,EXP5,1,B_e5_failedbd60_setup,0.05325,0.05569,2.557,variant,alpha_dd60 Tr=0.0168 (t 1.16) Va=0.0111 (t -1.18); nTr=9004; 
+B_e5_failedbd20_setup,B,EXP5,1,B_e5_failedbd20_setup,0.04148,0.04960,2.430,variant,alpha_dd60 Tr=0.0104 (t 0.88) Va=0.0047 (t -0.52); nTr=14022; 
+B_e5_xsma20_setup,B,EXP5,1,B_e5_xsma20_setup,0.02504,0.04802,1.181,variant,alpha_dd60 Tr=-0.0045 (t -1.31) Va=0.0012 (t -1.04); nTr=14307; 
+B_e5_xsma50_setup,B,EXP5,1,B_e5_xsma50_setup,0.02693,0.03960,1.026,variant,alpha_dd60 Tr=-0.0014 (t -0.94) Va=-0.0053 (t -1.36); nTr=8944; 
+B_e5_brkhi50_setup,B,EXP5,1,B_e5_brkhi50_setup,-0.01454,0.00278,-0.232,variant,alpha_dd60 Tr=-0.0256 (t -2.93) Va=-0.0251 (t -0.77); nTr=4056; 
+B_e5_swinghigh_break_hl,B,EXP5,1,B_e5_swinghigh_break_hl,-0.00275,0.02156,0.138,variant,alpha_dd60 Tr=-0.0251 (t -2.27) Va=-0.0135 (t -1.36); nTr=4453; 
+B_h5c_nearlow_only,B,H5,1,B_h5c_nearlow_only,0.04580,0.05855,2.346,variant,alpha_dd60 Tr=0.0124 (t 0.71) Va=0.0101 (t -0.18); nTr=15362; 
+B_h5c_nearlow_dvchg_gt0.2,B,H5,1,B_h5c_nearlow_dvchg_gt0.2,0.04879,0.05615,2.458,variant,alpha_dd60 Tr=0.0136 (t 0.08) Va=0.0097 (t -0.52); nTr=8222; 
+B_h5_dvchg-0.2_dd20le-0.05,B,H5,1,B_h5_dvchg-0.2_dd20le-0.05,0.04288,0.06956,2.758,variant,alpha_dd60 Tr=0.0102 (t 0.83) Va=0.0151 (t -0.16); nTr=6836; 
+B_h5_dvchg-0.2_dd20le-0.12,B,H5,1,B_h5_dvchg-0.2_dd20le-0.12,0.06263,0.10035,1.838,variant,alpha_dd60 Tr=0.0253 (t 1.20) Va=0.0336 (t 0.25); nTr=2707; 
+B_h5_dvchg-0.2_dd20le-0.15,B,H5,1,B_h5_dvchg-0.2_dd20le-0.15,0.07370,0.10935,1.563,variant,alpha_dd60 Tr=0.0317 (t 1.43) Va=0.0389 (t 0.46); nTr=1611; 
+B_h5_dvchg0.0_nearlow,B,H5,1,B_h5_dvchg0.0_nearlow,0.04835,0.07711,2.850,variant,alpha_dd60 Tr=0.0136 (t 1.02) Va=0.0199 (t 0.18); nTr=8270; 
+B_h5_dvchg-0.1_nearlow,B,H5,1,B_h5_dvchg-0.1_nearlow,0.04700,0.07680,2.446,variant,alpha_dd60 Tr=0.0120 (t 0.91) Va=0.0194 (t 0.13); nTr=6530; 
+B_h5_dvchg-0.3_nearlow,B,H5,1,B_h5_dvchg-0.3_nearlow,0.05301,0.08207,2.787,variant,alpha_dd60 Tr=0.0176 (t 1.66) Va=0.0224 (t 0.98); nTr=3470; 
+B_h5_dvchg-0.4_nearlow,B,H5,1,B_h5_dvchg-0.4_nearlow,0.05566,0.07481,2.438,variant,alpha_dd60 Tr=0.0197 (t 1.94) Va=0.0124 (t 0.50); nTr=2330; 
+B_h5_dvchg-0.2_nearlow_dd252le-0.1,B,H5,1,B_h5_dvchg-0.2_nearlow_dd252le-0.1,0.04100,0.06996,2.313,variant,alpha_dd60 Tr=0.0149 (t 1.25) Va=0.0228 (t 0.67); nTr=5872; 
+B_h5_dvchg-0.2_nearlow_dd252le-0.25,B,H5,1,B_h5_dvchg-0.2_nearlow_dd252le-0.25,0.06847,0.10242,3.655,variant,alpha_dd60 Tr=0.0135 (t 0.77) Va=0.0171 (t 1.14); nTr=3233; 
+B_h5_quiet_allvol_nearlow,B,H5,1,B_h5_quiet_allvol_nearlow,0.04810,0.08089,1.843,variant,alpha_dd60 Tr=0.0114 (t 0.42) Va=0.0245 (t -0.31); nTr=8589; 
+B_h5_quiet_both_nearlow,B,H5,1,B_h5_quiet_both_nearlow,0.05069,0.08012,2.074,variant,alpha_dd60 Tr=0.0160 (t 1.32) Va=0.0212 (t 0.46); nTr=4387; 
+B_h5_dvchg-0.2_upvolup_nearlow,B,H5,1,B_h5_dvchg-0.2_upvolup_nearlow,0.05984,0.08098,2.010,variant,alpha_dd60 Tr=0.0193 (t 0.72) Va=0.0218 (t 0.86); nTr=1549; 
+B_combo_nearlow_clues_ge1,B,COMBO,1,B_combo_nearlow_clues_ge1,0.04814,0.06160,2.301,variant,alpha_dd60 Tr=0.0141 (t 0.83) Va=0.0105 (t -0.61); nTr=12513; 
+B_combo_nearlow_clues_ge2,B,COMBO,1,B_combo_nearlow_clues_ge2,0.04838,0.08281,3.005,variant,alpha_dd60 Tr=0.0158 (t 0.88) Va=0.0288 (t 0.16); nTr=6415; 
+B_combo_nearlow_clues_ge3,B,COMBO,1,B_combo_nearlow_clues_ge3,0.03823,0.11058,3.705,variant,alpha_dd60 Tr=0.0073 (t 0.64) Va=0.0595 (t 0.12); nTr=1941; 
+B_combo_nearlow_clues_eq0,B,COMBO,1,B_combo_nearlow_clues_eq0,0.04880,0.05507,2.196,variant,alpha_dd60 Tr=0.0130 (t 0.52) Va=0.0052 (t -0.30); nTr=9408; 
+B_combo_S15_clues_ge3,B,COMBO,1,B_combo_S15_clues_ge3,0.03726,0.09271,3.590,variant,alpha_dd60 Tr=0.0072 (t 0.10) Va=0.0432 (t 0.42); nTr=3351; 
+B_combo_dvchg_relsec_nearlow,B,COMBO,1,B_combo_dvchg_relsec_nearlow,0.05499,0.09809,1.778,variant,alpha_dd60 Tr=0.0210 (t 1.29) Va=0.0297 (t 0.24); nTr=1807; 
+B_combo_dvchg_addiv_nearlow,B,COMBO,1,B_combo_dvchg_addiv_nearlow,0.05074,0.06158,1.407,variant,alpha_dd60 Tr=0.0173 (t 0.15) Va=0.0066 (t -1.07); nTr=1326; 
+B_combo_dvchg_failedbd60,B,COMBO,1,B_combo_dvchg_failedbd60,0.05119,0.06233,3.304,variant,alpha_dd60 Tr=0.0170 (t 1.54) Va=0.0198 (t -0.07); nTr=2624; 
+B_combo_dvchg_quiet_tr,B,COMBO,1,B_combo_dvchg_quiet_tr,0.05812,0.07791,3.473,variant,alpha_dd60 Tr=0.0177 (t 1.16) Va=0.0061 (t 1.68); nTr=3203; 
+C_H9_trig10_rsQ5,C,H9,1,C_H9_trig10_rsQ5,0.00476,-0.00906,-1.008,explored,alpha_dd60 train +0.0486 (t 6.03) val +0.0322 (t 3.84); xsdd60 train -0.0023 val +0.0068; n train 600 val 387
+C_CIO5_trig10_rsQ1,C,CIO5_losers,1,C_CIO5_trig10_rsQ1,0.08631,0.00437,0.162,explored,alpha_dd60 train +0.0543 (t 2.86) val -0.0497 (t -1.16); xsdd60 train -0.0073 val +0.0097; n train 593 val 383
+C_H9_trig15_rsQ5,C,H9,1,C_H9_trig15_rsQ5,0.03187,0.02872,nan,explored,alpha_dd60 train +0.0998 (t 10.00) val +0.0398 (t nan); xsdd60 train +0.0055 val -0.0036; n train 327 val 194
+C_CIO5_trig15_rsQ1,C,CIO5_losers,1,C_CIO5_trig15_rsQ1,0.09761,0.13792,nan,explored,alpha_dd60 train +0.0759 (t 1.72) val +0.0482 (t nan); xsdd60 train -0.0059 val +0.0125; n train 323 val 192
+C_H9_spydd5_rsQ5,C,H9,1,C_H9_spydd5_rsQ5,-0.01593,0.02137,2.814,explored,alpha_dd60 train +0.0157 (t 1.43) val +0.0537 (t 4.31); xsdd60 train -0.0000 val +0.0038; n train 7969 val 2764
+C_CIO5_spydd5_rsQ1,C,CIO5_losers,1,C_CIO5_spydd5_rsQ1,0.07067,0.06112,4.108,explored,alpha_dd60 train +0.0167 (t 1.27) val +0.0101 (t 0.25); xsdd60 train +0.0069 val +0.0030; n train 7716 val 2725
+C_H9_spydd10_rsQ5,C,H9,1,C_H9_spydd10_rsQ5,-0.02092,0.03657,3.748,explored,alpha_dd60 train +0.0129 (t 0.86) val +0.0653 (t 4.92); xsdd60 train -0.0018 val +0.0002; n train 4285 val 960
+C_CIO5_spydd10_rsQ1,C,CIO5_losers,1,C_CIO5_spydd10_rsQ1,0.09251,0.07707,3.723,explored,alpha_dd60 train +0.0145 (t 0.81) val -0.0099 (t -0.33); xsdd60 train +0.0103 val +0.0028; n train 4121 val 928
+C_H9_spydd15_rsQ5,C,H9,1,C_H9_spydd15_rsQ5,-0.03941,0.06711,14.375,explored,alpha_dd60 train -0.0060 (t 0.07) val +0.0788 (t 4.85); xsdd60 train -0.0032 val -0.0052; n train 2839 val 527
+C_CIO5_spydd15_rsQ1,C,CIO5_losers,1,C_CIO5_spydd15_rsQ1,0.09902,0.16486,9.871,explored,alpha_dd60 train +0.0065 (t 0.16) val +0.0402 (t 1.57); xsdd60 train +0.0196 val +0.0078; n train 2689 val 500
+C_H9_spydd20_rsQ5,C,H9,1,C_H9_spydd20_rsQ5,-0.05508,0.13736,nan,explored,alpha_dd60 train -0.0249 (t -1.29) val +0.1047 (t nan); xsdd60 train -0.0021 val -0.0074; n train 1965 val 187
+C_CIO5_spydd20_rsQ1,C,CIO5_losers,1,C_CIO5_spydd20_rsQ1,0.09408,0.37807,nan,explored,alpha_dd60 train -0.0085 (t -0.49) val +0.2154 (t nan); xsdd60 train +0.0229 val +0.0148; n train 1846 val 166
+C_H9_spydd10_rsD10,C,H9,1,C_H9_spydd10_rsD10,-0.03611,0.02474,1.442,explored,alpha_dd60 train +0.0075 (t 0.63) val +0.0682 (t 5.23); xsdd60 train -0.0044 val +0.0018; n train 2276 val 507
+C_CIO5_spydd10_rsD1,C,CIO5_losers,1,C_CIO5_spydd10_rsD1,0.11970,0.09118,3.433,explored,alpha_dd60 train +0.0226 (t 0.76) val -0.0192 (t -0.45); xsdd60 train +0.0279 val +0.0046; n train 2154 val 476
+C_H9_spydd10_cap050,C,H9,1,C_H9_spydd10_cap050,-0.01663,0.03919,6.254,explored,alpha_dd60 train +0.0091 (t 0.82) val +0.0691 (t 6.20); xsdd60 train -0.0029 val +0.0027; n train 6694 val 1048
+C_H9_spydd10_downcap60_050,C,H9,1,C_H9_spydd10_downcap60_050,-0.01502,0.01039,2.733,explored,alpha_dd60 train +0.0027 (t 0.75) val +0.0329 (t 3.56); xsdd60 train -0.0014 val -0.0080; n train 3231 val 542
+C_H9_spydd10_rsQ5_below200,C,H9,1,C_H9_spydd10_rsQ5_below200,-0.01825,0.07022,6.097,explored,alpha_dd60 train -0.0096 (t 0.10) val +0.0531 (t 4.35); xsdd60 train -0.0122 val -0.0083; n train 1454 val 351
+C_H9_spydd10_rsQ5_spyup20,C,H9,1,C_H9_spydd10_rsQ5_spyup20,-0.04345,0.05119,2.849,explored,alpha_dd60 train -0.0058 (t -0.51) val +0.0944 (t 16.22); xsdd60 train +0.0005 val -0.0026; n train 2620 val 448
+C_CIO5_spydd10_rsQ1_spyup20,C,CIO5_losers,1,C_CIO5_spydd10_rsQ1_spyup20,0.04598,0.06866,2.220,explored,alpha_dd60 train -0.0347 (t -1.16) val -0.0422 (t -1.05); xsdd60 train +0.0057 val +0.0087; n train 2518 val 443
+C_CIO6_spydd10_momQ5,C,CIO6_momentum,1,C_CIO6_spydd10_momQ5,-0.01709,0.05391,4.771,explored,alpha_dd60 train +0.0127 (t 0.86) val +0.0925 (t 11.79); xsdd60 train +0.0004 val +0.0239; n train 4332 val 897
+C_CIO6_spydd10_momQ1,C,CIO6_momentum,1,C_CIO6_spydd10_momQ1,0.08679,0.07258,2.820,explored,alpha_dd60 train +0.0122 (t 0.93) val -0.0235 (t -0.85); xsdd60 train +0.0083 val -0.0076; n train 4058 val 854
+C_CIO6_secdd15_rsQ5,C,CIO6_sector,1,C_CIO6_secdd15_rsQ5,-0.02149,0.04885,0.155,explored,alpha_dd60 train +0.0037 (t 1.17) val +0.0504 (t 0.20); xsdd60 train -0.0022 val -0.0088; n train 4294 val 931
+C_CIO5_secdd15_rsQ1,C,CIO5_losers,1,C_CIO5_secdd15_rsQ1,0.08978,0.13629,2.627,explored,alpha_dd60 train +0.0137 (t 0.68) val +0.0193 (t -0.87); xsdd60 train +0.0159 val +0.0095; n train 3663 val 840
+C_CIO6_secdd10only_rsQ5,C,CIO6_sector,1,C_CIO6_secdd10only_rsQ5,-0.01164,-0.01314,-0.899,explored,alpha_dd60 train +0.0185 (t 1.16) val +0.0123 (t -0.54); xsdd60 train +0.0082 val -0.0152; n train 1329 val 586
+C_CIO5_secdd10only_rsQ1,C,CIO5_losers,1,C_CIO5_secdd10only_rsQ1,0.03995,0.05109,0.689,explored,alpha_dd60 train -0.0075 (t -0.17) val -0.0575 (t -1.94); xsdd60 train -0.0053 val -0.0186; n train 1155 val 531
+B_h17_NAIVE,B,H17,1,B_h17_NAIVE,0.05076,0.05167,1.827,variant,alpha_dd60 Tr=0.0157 (t -0.23) Va=0.0029 (t -1.23); nTr=4437; one entry per >=20% drawdown episode (120d window)
+B_h17_E_QUIET,B,H17,1,B_h17_E_QUIET,0.04828,0.08472,2.192,variant,alpha_dd60 Tr=0.0133 (t 0.88) Va=0.0192 (t 0.52); nTr=2363; one entry per >=20% drawdown episode (120d window)
+B_h17_E_CLUES2,B,H17,1,B_h17_E_CLUES2,0.04240,0.09066,2.376,variant,alpha_dd60 Tr=0.0117 (t 0.76) Va=0.0392 (t 0.16); nTr=3152; one entry per >=20% drawdown episode (120d window)
+B_h17_E_OVERSOLD,B,H17,1,B_h17_E_OVERSOLD,0.03962,0.05443,2.396,variant,alpha_dd60 Tr=0.0067 (t 0.34) Va=0.0047 (t -1.21); nTr=4233; one entry per >=20% drawdown episode (120d window)
+B_h17_E_RS,B,H17,1,B_h17_E_RS,0.05199,0.09025,0.465,variant,alpha_dd60 Tr=0.0199 (t 1.28) Va=0.0378 (t -2.09); nTr=1927; one entry per >=20% drawdown episode (120d window)
+B_h17_C_STRUCT,B,H17,1,B_h17_C_STRUCT,-0.00417,0.02204,-0.125,variant,alpha_dd60 Tr=-0.0155 (t -1.22) Va=0.0057 (t -1.04); nTr=3736; one entry per >=20% drawdown episode (120d window)
+B_h17_C_FAILBD,B,H17,1,B_h17_C_FAILBD,0.04625,0.07415,1.890,variant,alpha_dd60 Tr=0.0104 (t 1.26) Va=0.0285 (t -1.53); nTr=3773; one entry per >=20% drawdown episode (120d window)
+B_h17_D_SMA50,B,H17,1,B_h17_D_SMA50,0.02267,0.04464,0.418,variant,alpha_dd60 Tr=-0.0018 (t -1.01) Va=0.0077 (t -1.97); nTr=4394; one entry per >=20% drawdown episode (120d window)
+B_h17_D_BRK50,B,H17,1,B_h17_D_BRK50,-0.00792,0.00652,-0.822,variant,alpha_dd60 Tr=-0.0159 (t -1.40) Va=-0.0037 (t -1.37); nTr=3718; one entry per >=20% drawdown episode (120d window)
+C_H10_turn50_below200,C,H10,1,C_H10_turn50_below200,0.03903,0.03855,1.784,explored,alpha_dd60 train +0.0035 (t -0.91) val -0.0097 (t -1.67); xsdd60 train -0.0016 val -0.0082; n train 12724 val 4089
+C_H10_turn30_70_below200,C,H10,1,C_H10_turn30_70_below200,0.04511,0.04040,1.741,explored,alpha_dd60 train +0.0023 (t -1.63) val -0.0122 (t -1.74); xsdd60 train -0.0018 val -0.0029; n train 5838 val 1861
+C_H10_turn20_80_below200,C,H10,1,C_H10_turn20_80_below200,0.04960,0.03809,1.664,explored,alpha_dd60 train -0.0018 (t -1.44) val -0.0171 (t -1.55); xsdd60 train -0.0011 val -0.0001; n train 2788 val 893
+C_H10_turn50_below200_dd20,C,H10,1,C_H10_turn50_below200_dd20,0.05188,0.06055,1.550,explored,alpha_dd60 train +0.0021 (t -1.43) val -0.0132 (t -2.26); xsdd60 train -0.0028 val -0.0108; n train 6951 val 2242
+C_H10_turn50_below200_secweak,C,H10,1,C_H10_turn50_below200_secweak,0.04667,0.06543,1.413,explored,alpha_dd60 train +0.0090 (t 0.05) val +0.0070 (t -1.91); xsdd60 train -0.0031 val -0.0122; n train 7060 val 1937
+C_H10_turn50_below200_spyweak,C,H10,1,C_H10_turn50_below200_spyweak,0.04503,0.08075,4.145,explored,alpha_dd60 train +0.0106 (t 0.54) val +0.0261 (t 0.53); xsdd60 train -0.0019 val -0.0071; n train 5319 val 1069
+C_H10_turn50_above200_control,C,H10,1,C_H10_turn50_above200_control,-0.01553,-0.01665,-1.029,explored,alpha_dd60 train -0.0020 (t -0.66) val +0.0031 (t 0.65); xsdd60 train -0.0012 val +0.0005; n train 26953 val 9114
+C_H10_turnSPY50_below200,C,H10,1,C_H10_turnSPY50_below200,0.03862,0.03857,1.567,explored,alpha_dd60 train +0.0031 (t -1.20) val -0.0086 (t -1.40); xsdd60 train -0.0022 val -0.0085; n train 12028 val 3899
+C_H10_relsec_cross0_below200,C,H10,1,C_H10_relsec_cross0_below200,0.03802,0.03870,1.678,explored,alpha_dd60 train +0.0023 (t -0.92) val -0.0090 (t -1.46); xsdd60 train -0.0018 val -0.0083; n train 12469 val 4065
+C_H10_turn50_below200_absdown,C,H10,1,C_H10_turn50_below200_absdown,0.04825,0.05413,2.414,explored,alpha_dd60 train +0.0173 (t 1.26) val +0.0080 (t -1.53); xsdd60 train -0.0029 val -0.0128; n train 6980 val 1965
+C_H10_turnQ1_50_deepbelow,C,H10,1,C_H10_turnQ1_50_deepbelow,0.05953,0.05130,2.175,explored,alpha_dd60 train +0.0023 (t -1.62) val -0.0169 (t -1.23); xsdd60 train -0.0027 val -0.0080; n train 4770 val 1587
+C_H16_dd10_withsec_sec60le-10,C,H16,1,C_H16_dd10_withsec_sec60le-10,0.01553,0.08147,3.495,explored,alpha_dd60 train +0.0182 (t 1.26) val +0.0727 (t 3.59); xsdd60 train +0.0032 val +0.0032; n train 2349 val 453
+C_H16_dd10_alone_sec60ge-2,C,H16,1,C_H16_dd10_alone_sec60ge-2,0.00437,0.00489,0.834,explored,alpha_dd60 train -0.0022 (t 0.08) val -0.0130 (t -0.22); xsdd60 train +0.0025 val +0.0009; n train 11125 val 4060
+C_H16_dd15_withsec_sec60le-10,C,H16,1,C_H16_dd15_withsec_sec60le-10,0.03319,0.09620,3.141,explored,alpha_dd60 train +0.0213 (t 1.58) val +0.0727 (t 1.69); xsdd60 train -0.0025 val +0.0024; n train 2676 val 619
+C_H16_dd15_alone_sec60ge-2,C,H16,1,C_H16_dd15_alone_sec60ge-2,0.01565,0.01714,0.937,explored,alpha_dd60 train -0.0024 (t 0.55) val -0.0163 (t -0.89); xsdd60 train +0.0059 val +0.0071; n train 5247 val 1885
+C_H16_dd20_withsec_sec60le-10,C,H16,1,C_H16_dd20_withsec_sec60le-10,0.05726,0.11207,2.923,explored,alpha_dd60 train +0.0279 (t 1.84) val +0.0569 (t 0.78); xsdd60 train +0.0014 val -0.0116; n train 2484 val 705
+C_H16_dd20_alone_sec60ge-2,C,H16,1,C_H16_dd20_alone_sec60ge-2,0.02309,0.02502,1.040,explored,alpha_dd60 train -0.0121 (t -0.67) val -0.0298 (t -1.30); xsdd60 train +0.0065 val +0.0171; n train 2580 val 812
+C_H16_dd15_share_ge0.3,C,H16,1,C_H16_dd15_share_ge0.3,0.03323,0.05648,1.368,explored,alpha_dd60 train +0.0148 (t -0.27) val +0.0301 (t -0.39); xsdd60 train +0.0004 val -0.0030; n train 4899 val 1248
+C_H16_dd15_share_ge0.5,C,H16,1,C_H16_dd15_share_ge0.5,0.03345,0.06141,1.964,explored,alpha_dd60 train +0.0183 (t 0.22) val +0.0373 (t 0.03); xsdd60 train +0.0020 val -0.0050; n train 4027 val 1008
+C_H16_dd15_share_ge0.7,C,H16,1,C_H16_dd15_share_ge0.7,0.03296,0.06919,0.953,explored,alpha_dd60 train +0.0210 (t 1.74) val +0.0467 (t -0.48); xsdd60 train +0.0025 val -0.0049; n train 3175 val 775
+C_H16_dd15_share_le0.0,C,H16,1,C_H16_dd15_share_le0.0,0.02141,0.02382,0.982,explored,alpha_dd60 train -0.0113 (t -0.78) val -0.0225 (t -1.43); xsdd60 train -0.0013 val -0.0043; n train 2853 val 1113
+C_H16_dd15_share_le0.15,C,H16,1,C_H16_dd15_share_le0.15,0.02314,0.02709,1.222,explored,alpha_dd60 train -0.0110 (t -0.68) val -0.0185 (t -1.19); xsdd60 train -0.0013 val -0.0036; n train 3433 val 1301
+C_H16_ret20_withsec_sec20le-6,C,H16,1,C_H16_ret20_withsec_sec20le-6,0.04540,0.04119,1.774,explored,alpha_dd60 train +0.0237 (t 2.80) val +0.0088 (t -0.02); xsdd60 train -0.0005 val -0.0042; n train 5822 val 1580
+C_H16_ret20_alone_sec20ge0,C,H16,1,C_H16_ret20_alone_sec20ge0,0.01709,0.01101,0.910,explored,alpha_dd60 train -0.0103 (t -1.28) val -0.0269 (t -1.16); xsdd60 train +0.0068 val +0.0106; n train 3111 val 935
+C_RSB_type_all,C,RSB_model,1,C_RSB_type_all,0.02980,0.05779,1.417,explored,"RS-bottom type universe, no model | alpha_dd60 train +0.0221 (t 2.08) val +0.0243 (t -1.15); xsdd60 train -0.0003 val -0.0140; n train 5877 val 1673"
+C_RSB_lgb_top20,C,RSB_model,1,C_RSB_lgb_top20,0.03717,0.10083,4.835,explored,cut=0.07816; OOS-by-year Train preds from 2006 | alpha_dd60 train +0.0272 (t 1.33) val +0.0632 (t 1.23); xsdd60 train -0.0068 val -0.0106; n train 1537 val 622
+C_RSB_lgb_bottom20,C,RSB_model,1,C_RSB_lgb_bottom20,0.00620,0.06909,0.024,explored,bottom quintile of predictions (control) | alpha_dd60 train +0.0013 (t 0.22) val +0.0193 (t -1.97); xsdd60 train +0.0009 val -0.0247; n train 1573 val 523
+C_RSB_ridge_top20,C,RSB_model,1,C_RSB_ridge_top20,0.02505,0.11762,1.729,explored,cut=0.11231; OOS-by-year Train preds from 2006 | alpha_dd60 train +0.0123 (t 0.06) val +0.0679 (t -0.72); xsdd60 train -0.0132 val -0.0115; n train 1223 val 250
+C_RSB_ridge_bottom20,C,RSB_model,1,C_RSB_ridge_bottom20,0.01740,0.02924,0.466,explored,bottom quintile of predictions (control) | alpha_dd60 train +0.0163 (t 1.49) val -0.0054 (t -1.71); xsdd60 train +0.0078 val -0.0216; n train 1445 val 546
+F_S1_drop5_vol2_wait0,F,H16,1,F_S1_drop5_vol2_wait0,0.00120,0.00313,0.453,variant,alpha_dd60 in alpha cols; tTr=-0.65; nTr=5371; nVa=1790; add120 Tr=-0.0004 Va=0.0067
+F_S1_drop5_vol2_wait1,F,H16,1,F_S1_drop5_vol2_wait1,0.00395,0.01272,0.815,variant,alpha_dd60 in alpha cols; tTr=-0.30; nTr=5370; nVa=1789; add120 Tr=0.0020 Va=0.0180
+F_S1_drop5_vol2_wait5,F,H16,1,F_S1_drop5_vol2_wait5,0.00636,0.02088,0.041,variant,alpha_dd60 in alpha cols; tTr=0.11; nTr=5367; nVa=1788; add120 Tr=0.0020 Va=0.0168
+F_S1_drop5_vol2_wait10,F,H16,1,F_S1_drop5_vol2_wait10,0.00977,0.02690,0.452,variant,alpha_dd60 in alpha cols; tTr=0.16; nTr=5366; nVa=1790; add120 Tr=0.0098 Va=0.0227
+F_S2_z3_vol2_wait0,F,H16,1,F_S2_z3_vol2_wait0,0.00121,-0.01185,0.369,variant,alpha_dd60 in alpha cols; tTr=-1.00; nTr=5337; nVa=2056; add120 Tr=-0.0069 Va=-0.0084
+F_S2_z3_vol2_wait1,F,H16,1,F_S2_z3_vol2_wait1,0.00341,-0.00379,0.430,variant,alpha_dd60 in alpha cols; tTr=-0.87; nTr=5336; nVa=2055; add120 Tr=-0.0045 Va=0.0012
+F_S2_z3_vol2_wait5,F,H16,1,F_S2_z3_vol2_wait5,0.00483,0.00314,-0.517,variant,alpha_dd60 in alpha cols; tTr=-0.21; nTr=5332; nVa=2054; add120 Tr=-0.0043 Va=0.0006
+F_S2_z3_vol2_wait10,F,H16,1,F_S2_z3_vol2_wait10,0.00651,0.00989,-0.296,variant,alpha_dd60 in alpha cols; tTr=0.04; nTr=5329; nVa=2058; add120 Tr=0.0012 Va=0.0069
+F_S3_gap3_vol2_wait0,F,H16,1,F_S3_gap3_vol2_wait0,-0.00671,-0.00425,-0.574,variant,alpha_dd60 in alpha cols; tTr=-2.38; nTr=2622; nVa=1108; add120 Tr=-0.0138 Va=-0.0165
+F_S3_gap3_vol2_wait1,F,H16,1,F_S3_gap3_vol2_wait1,0.00069,0.01570,-0.369,variant,alpha_dd60 in alpha cols; tTr=-1.69; nTr=2621; nVa=1108; add120 Tr=-0.0075 Va=0.0130
+F_S3_gap3_vol2_wait5,F,H16,1,F_S3_gap3_vol2_wait5,0.00090,0.02806,-0.434,variant,alpha_dd60 in alpha cols; tTr=-1.05; nTr=2620; nVa=1106; add120 Tr=-0.0115 Va=0.0117
+F_S3_gap3_vol2_wait10,F,H16,1,F_S3_gap3_vol2_wait10,-0.00014,0.02568,-0.709,variant,alpha_dd60 in alpha cols; tTr=-0.95; nTr=2618; nVa=1107; add120 Tr=-0.0109 Va=0.0150
+F_S1_drop5_vol2_idio_wait0,F,H16,1,F_S1_drop5_vol2_idio_wait0,-0.00538,-0.00883,0.210,variant,alpha_dd60 in alpha cols; tTr=-0.92; nTr=2885; nVa=963; add120 Tr=-0.0080 Va=-0.0056
+F_S1_drop5_vol2_idio_wait1,F,H16,1,F_S1_drop5_vol2_idio_wait1,-0.00229,-0.00434,0.356,variant,alpha_dd60 in alpha cols; tTr=-0.59; nTr=2884; nVa=962; add120 Tr=-0.0053 Va=-0.0068
+F_S1_drop5_vol2_idio_wait5,F,H16,1,F_S1_drop5_vol2_idio_wait5,0.00365,-0.00813,-0.599,variant,alpha_dd60 in alpha cols; tTr=-0.18; nTr=2881; nVa=963; add120 Tr=-0.0030 Va=-0.0109
+F_S1_drop5_vol2_idio_wait10,F,H16,1,F_S1_drop5_vol2_idio_wait10,0.00443,-0.00674,-0.180,variant,alpha_dd60 in alpha cols; tTr=-0.23; nTr=2878; nVa=965; add120 Tr=0.0013 Va=-0.0091
+F_S1_drop5_vol2_mkt_wait0,F,H16,1,F_S1_drop5_vol2_mkt_wait0,0.01841,0.02287,1.178,variant,alpha_dd60 in alpha cols; tTr=0.76; nTr=1659; nVa=647; add120 Tr=0.0187 Va=0.0240
+F_S1_drop5_vol2_mkt_wait1,F,H16,1,F_S1_drop5_vol2_mkt_wait1,0.02308,0.04364,1.553,variant,alpha_dd60 in alpha cols; tTr=1.32; nTr=1659; nVa=647; add120 Tr=0.0253 Va=0.0574
+F_S1_drop5_vol2_mkt_wait5,F,H16,1,F_S1_drop5_vol2_mkt_wait5,0.01727,0.06490,1.724,variant,alpha_dd60 in alpha cols; tTr=1.28; nTr=1659; nVa=647; add120 Tr=0.0206 Va=0.0499
+F_S1_drop5_vol2_mkt_wait10,F,H16,1,F_S1_drop5_vol2_mkt_wait10,0.02043,0.08198,1.484,variant,alpha_dd60 in alpha cols; tTr=0.94; nTr=1659; nVa=647; add120 Tr=0.0357 Va=0.0664
+F_S2_z3_vol2_idio_wait0,F,H16,1,F_S2_z3_vol2_idio_wait0,-0.00986,-0.02334,-0.787,variant,alpha_dd60 in alpha cols; tTr=-1.49; nTr=2469; nVa=970; add120 Tr=-0.0142 Va=-0.0244
+F_S2_z3_vol2_idio_wait1,F,H16,1,F_S2_z3_vol2_idio_wait1,-0.00769,-0.02184,-1.211,variant,alpha_dd60 in alpha cols; tTr=-1.18; nTr=2468; nVa=969; add120 Tr=-0.0128 Va=-0.0245
+F_S2_z3_vol2_idio_wait5,F,H16,1,F_S2_z3_vol2_idio_wait5,-0.00280,-0.02229,-1.317,variant,alpha_dd60 in alpha cols; tTr=-0.86; nTr=2464; nVa=969; add120 Tr=-0.0099 Va=-0.0237
+F_S2_z3_vol2_idio_wait10,F,H16,1,F_S2_z3_vol2_idio_wait10,-0.00045,-0.01858,-1.051,variant,alpha_dd60 in alpha cols; tTr=-0.04; nTr=2460; nVa=971; add120 Tr=-0.0052 Va=-0.0183
+F_S2_z3_vol2_mkt_wait0,F,H16,1,F_S2_z3_vol2_mkt_wait0,0.02711,0.00093,1.261,variant,alpha_dd60 in alpha cols; tTr=0.13; nTr=1603; nVa=673; add120 Tr=0.0160 Va=0.0084
+F_S2_z3_vol2_mkt_wait1,F,H16,1,F_S2_z3_vol2_mkt_wait1,0.03263,0.02333,1.345,variant,alpha_dd60 in alpha cols; tTr=0.55; nTr=1603; nVa=673; add120 Tr=0.0231 Va=0.0377
+F_S2_z3_vol2_mkt_wait5,F,H16,1,F_S2_z3_vol2_mkt_wait5,0.02607,0.04444,1.771,variant,alpha_dd60 in alpha cols; tTr=0.09; nTr=1603; nVa=673; add120 Tr=0.0187 Va=0.0324
+F_S2_z3_vol2_mkt_wait10,F,H16,1,F_S2_z3_vol2_mkt_wait10,0.02550,0.06460,1.827,variant,alpha_dd60 in alpha cols; tTr=-0.32; nTr=1603; nVa=673; add120 Tr=0.0332 Va=0.0474
+F_S3_gap3_vol2_idio_wait0,F,H16,1,F_S3_gap3_vol2_idio_wait0,-0.02009,-0.02581,-1.637,variant,alpha_dd60 in alpha cols; tTr=-2.51; nTr=1461; nVa=575; add120 Tr=-0.0231 Va=-0.0243
+F_S3_gap3_vol2_idio_wait1,F,H16,1,F_S3_gap3_vol2_idio_wait1,-0.01552,-0.02395,-1.649,variant,alpha_dd60 in alpha cols; tTr=-1.70; nTr=1460; nVa=575; add120 Tr=-0.0191 Va=-0.0224
+F_S3_gap3_vol2_idio_wait5,F,H16,1,F_S3_gap3_vol2_idio_wait5,-0.01193,-0.02258,-1.326,variant,alpha_dd60 in alpha cols; tTr=-1.54; nTr=1460; nVa=575; add120 Tr=-0.0217 Va=-0.0186
+F_S3_gap3_vol2_idio_wait10,F,H16,1,F_S3_gap3_vol2_idio_wait10,-0.00806,-0.01918,-1.429,variant,alpha_dd60 in alpha cols; tTr=-1.14; nTr=1458; nVa=576; add120 Tr=-0.0170 Va=-0.0135
+F_S3_gap3_vol2_mkt_wait0,F,H16,1,F_S3_gap3_vol2_mkt_wait0,0.02653,0.03441,0.844,variant,alpha_dd60 in alpha cols; tTr=-0.71; nTr=578; nVa=345; add120 Tr=0.0100 Va=-0.0159
+F_S3_gap3_vol2_mkt_wait1,F,H16,1,F_S3_gap3_vol2_mkt_wait1,0.04622,0.09582,2.078,variant,alpha_dd60 in alpha cols; tTr=0.24; nTr=578; nVa=345; add120 Tr=0.0285 Va=0.0761
+F_S3_gap3_vol2_mkt_wait5,F,H16,1,F_S3_gap3_vol2_mkt_wait5,0.03734,0.12932,3.361,variant,alpha_dd60 in alpha cols; tTr=0.59; nTr=578; nVa=345; add120 Tr=0.0178 Va=0.0611
+F_S3_gap3_vol2_mkt_wait10,F,H16,1,F_S3_gap3_vol2_mkt_wait10,0.01892,0.11676,2.549,variant,alpha_dd60 in alpha cols; tTr=-0.35; nTr=578; nVa=345; add120 Tr=0.0090 Va=0.0650
+F2_S1_k3_all,F,H15,1,F2_S1_k3_all,0.00443,0.01610,0.486,variant,alpha_dd60 in alpha cols; tTr=-0.24; nTr=5369; nVa=1790; add120 Tr=-0.0006 Va=0.0162
+F2_S1_k3_heldlow,F,H15,1,F2_S1_k3_heldlow,0.00482,0.02598,1.000,variant,alpha_dd60 in alpha cols; tTr=-0.30; nTr=2146; nVa=598; add120 Tr=0.0034 Va=0.0280
+F2_S1_k3_brokelow,F,H15,1,F2_S1_k3_brokelow,0.00753,0.01881,0.171,variant,alpha_dd60 in alpha cols; tTr=0.24; nTr=3647; nVa=1317; add120 Tr=0.0011 Va=0.0122
+F2_S1_k3_heldclose,F,H15,1,F2_S1_k3_heldclose,0.00817,0.01505,0.633,variant,alpha_dd60 in alpha cols; tTr=-0.18; nTr=2164; nVa=674; add120 Tr=0.0081 Va=0.0284
+F2_S1_k3_recov50,F,H15,1,F2_S1_k3_recov50,0.01565,0.04727,1.399,variant,alpha_dd60 in alpha cols; tTr=1.08; nTr=1346; nVa=364; add120 Tr=0.0230 Va=0.0548
+F2_S1_k3_recovneg,F,H15,1,F2_S1_k3_recovneg,0.00867,0.02849,-0.182,variant,alpha_dd60 in alpha cols; tTr=0.08; nTr=2624; nVa=992; add120 Tr=-0.0029 Va=0.0111
+F2_S1_k3_volfade40,F,H15,1,F2_S1_k3_volfade40,-0.00036,0.00531,0.543,variant,alpha_dd60 in alpha cols; tTr=0.11; nTr=2215; nVa=536; add120 Tr=-0.0021 Va=0.0110
+F2_S1_k3_volhigh60,F,H15,1,F2_S1_k3_volhigh60,0.02140,0.03580,-0.237,variant,alpha_dd60 in alpha cols; tTr=0.58; nTr=1736; nVa=687; add120 Tr=0.0060 Va=0.0182
+F2_S1_k3_rspos,F,H15,1,F2_S1_k3_rspos,0.00735,0.01902,0.623,variant,alpha_dd60 in alpha cols; tTr=-0.36; nTr=3021; nVa=998; add120 Tr=0.0073 Va=0.0226
+F2_S1_k3_rsneg,F,H15,1,F2_S1_k3_rsneg,0.00612,0.02238,-0.150,variant,alpha_dd60 in alpha cols; tTr=0.09; nTr=2814; nVa=979; add120 Tr=-0.0045 Va=0.0080
+F2_S1_k3_rvnorm,F,H15,1,F2_S1_k3_rvnorm,0.00338,0.01321,0.745,variant,alpha_dd60 in alpha cols; tTr=-0.35; nTr=4251; nVa=1312; add120 Tr=-0.0020 Va=0.0158
+F2_S1_k3_rvhigh,F,H15,1,F2_S1_k3_rvhigh,0.02765,0.06815,-1.418,variant,alpha_dd60 in alpha cols; tTr=1.16; nTr=645; nVa=373; add120 Tr=0.0292 Va=0.0287
+F2_S1_k3_held_fade,F,H15,1,F2_S1_k3_held_fade,0.00264,0.01719,0.804,variant,alpha_dd60 in alpha cols; tTr=0.15; nTr=1567; nVa=389; add120 Tr=0.0037 Va=0.0219
+F2_S1_k5_all,F,H15,1,F2_S1_k5_all,0.00636,0.02088,0.041,variant,alpha_dd60 in alpha cols; tTr=0.11; nTr=5367; nVa=1788; add120 Tr=0.0020 Va=0.0168
+F2_S1_k5_heldlow,F,H15,1,F2_S1_k5_heldlow,0.00740,0.01377,0.767,variant,alpha_dd60 in alpha cols; tTr=0.09; nTr=1841; nVa=523; add120 Tr=0.0099 Va=0.0216
+F2_S1_k5_brokelow,F,H15,1,F2_S1_k5_brokelow,0.00790,0.02290,-0.743,variant,alpha_dd60 in alpha cols; tTr=0.11; nTr=3902; nVa=1376; add120 Tr=0.0029 Va=0.0122
+F2_S1_k5_heldclose,F,H15,1,F2_S1_k5_heldclose,0.01023,0.01645,1.208,variant,alpha_dd60 in alpha cols; tTr=-0.10; nTr=1835; nVa=561; add120 Tr=0.0148 Va=0.0306
+F2_S1_k5_recov50,F,H15,1,F2_S1_k5_recov50,0.01634,0.02999,1.004,variant,alpha_dd60 in alpha cols; tTr=0.64; nTr=1628; nVa=496; add120 Tr=0.0254 Va=0.0397
+F2_S1_k5_recovneg,F,H15,1,F2_S1_k5_recovneg,0.00830,0.03191,-0.523,variant,alpha_dd60 in alpha cols; tTr=-0.06; nTr=2611; nVa=962; add120 Tr=-0.0039 Va=0.0089
+F2_S1_k5_volfade40,F,H15,1,F2_S1_k5_volfade40,0.00640,0.00751,0.710,variant,alpha_dd60 in alpha cols; tTr=0.43; nTr=2629; nVa=672; add120 Tr=0.0031 Va=0.0177
+F2_S1_k5_volhigh60,F,H15,1,F2_S1_k5_volhigh60,0.02366,0.05490,-0.165,variant,alpha_dd60 in alpha cols; tTr=0.66; nTr=1405; nVa=592; add120 Tr=0.0133 Va=0.0211
+F2_S1_k5_rspos,F,H15,1,F2_S1_k5_rspos,0.00988,0.02778,0.805,variant,alpha_dd60 in alpha cols; tTr=0.84; nTr=3018; nVa=1004; add120 Tr=0.0063 Va=0.0253
+F2_S1_k5_rsneg,F,H15,1,F2_S1_k5_rsneg,0.00684,0.02627,-1.025,variant,alpha_dd60 in alpha cols; tTr=-0.24; nTr=2787; nVa=969; add120 Tr=0.0000 Va=0.0087
+F2_S1_k5_rvnorm,F,H15,1,F2_S1_k5_rvnorm,0.00382,0.01006,0.372,variant,alpha_dd60 in alpha cols; tTr=-0.09; nTr=4265; nVa=1244; add120 Tr=0.0031 Va=0.0122
+F2_S1_k5_rvhigh,F,H15,1,F2_S1_k5_rvhigh,0.04337,0.09388,-2.658,variant,alpha_dd60 in alpha cols; tTr=2.30; nTr=489; nVa=343; add120 Tr=0.0348 Va=0.0094
+F2_S1_k5_held_fade,F,H15,1,F2_S1_k5_held_fade,0.00138,0.02011,1.232,variant,alpha_dd60 in alpha cols; tTr=0.10; nTr=1415; nVa=382; add120 Tr=0.0035 Va=0.0327
+F2_S1_k10_all,F,H15,1,F2_S1_k10_all,0.00977,0.02690,0.452,variant,alpha_dd60 in alpha cols; tTr=0.16; nTr=5366; nVa=1790; add120 Tr=0.0098 Va=0.0227
+F2_S1_k10_heldlow,F,H15,1,F2_S1_k10_heldlow,0.01087,0.02340,1.010,variant,alpha_dd60 in alpha cols; tTr=0.46; nTr=1452; nVa=424; add120 Tr=0.0113 Va=0.0390
+F2_S1_k10_brokelow,F,H15,1,F2_S1_k10_brokelow,0.00999,0.02891,-0.297,variant,alpha_dd60 in alpha cols; tTr=-0.12; nTr=4204; nVa=1465; add120 Tr=0.0124 Va=0.0189
+F2_S1_k10_heldclose,F,H15,1,F2_S1_k10_heldclose,0.01325,0.02544,0.590,variant,alpha_dd60 in alpha cols; tTr=0.47; nTr=1413; nVa=437; add120 Tr=0.0169 Va=0.0413
+F2_S1_k10_recov50,F,H15,1,F2_S1_k10_recov50,0.00915,0.03681,0.204,variant,alpha_dd60 in alpha cols; tTr=-0.15; nTr=1866; nVa=643; add120 Tr=0.0170 Va=0.0428
+F2_S1_k10_recovneg,F,H15,1,F2_S1_k10_recovneg,0.01730,0.03158,-0.337,variant,alpha_dd60 in alpha cols; tTr=0.17; nTr=2547; nVa=899; add120 Tr=0.0200 Va=0.0181
+F2_S1_k10_volfade40,F,H15,1,F2_S1_k10_volfade40,0.00669,0.00585,1.005,variant,alpha_dd60 in alpha cols; tTr=0.07; nTr=3132; nVa=850; add120 Tr=0.0039 Va=0.0137
+F2_S1_k10_volhigh60,F,H15,1,F2_S1_k10_volhigh60,0.02888,0.06858,-0.429,variant,alpha_dd60 in alpha cols; tTr=0.36; nTr=1031; nVa=507; add120 Tr=0.0357 Va=0.0281
+F2_S1_k10_rspos,F,H15,1,F2_S1_k10_rspos,0.01107,0.03719,0.808,variant,alpha_dd60 in alpha cols; tTr=0.43; nTr=3085; nVa=1007; add120 Tr=0.0123 Va=0.0358
+F2_S1_k10_rsneg,F,H15,1,F2_S1_k10_rsneg,0.01007,0.02001,-0.501,variant,alpha_dd60 in alpha cols; tTr=-0.86; nTr=2687; nVa=958; add120 Tr=0.0093 Va=0.0057
+F2_S1_k10_rvnorm,F,H15,1,F2_S1_k10_rvnorm,0.00527,0.00610,0.685,variant,alpha_dd60 in alpha cols; tTr=0.02; nTr=4326; nVa=1274; add120 Tr=0.0045 Va=0.0119
+F2_S1_k10_rvhigh,F,H15,1,F2_S1_k10_rvhigh,0.03363,0.11953,0.673,variant,alpha_dd60 in alpha cols; tTr=2.08; nTr=330; nVa=323; add120 Tr=0.0607 Va=0.0433
+F2_S1_k10_held_fade,F,H15,1,F2_S1_k10_held_fade,0.00580,0.01505,1.050,variant,alpha_dd60 in alpha cols; tTr=0.61; nTr=1204; nVa=342; add120 Tr=0.0022 Va=0.0345
+F2_S1idio_k3_all,F,H15,1,F2_S1idio_k3_all,0.00041,-0.00565,-0.192,variant,alpha_dd60 in alpha cols; tTr=-0.59; nTr=2883; nVa=963; add120 Tr=-0.0048 Va=-0.0092
+F2_S1idio_k3_heldlow,F,H15,1,F2_S1idio_k3_heldlow,-0.00365,0.00790,0.280,variant,alpha_dd60 in alpha cols; tTr=-0.55; nTr=1258; nVa=361; add120 Tr=-0.0109 Va=0.0119
+F2_S1idio_k3_brokelow,F,H15,1,F2_S1idio_k3_brokelow,0.00379,-0.01521,-1.385,variant,alpha_dd60 in alpha cols; tTr=0.21; nTr=1734; nVa=634; add120 Tr=-0.0006 Va=-0.0223
+F2_S1idio_k3_heldclose,F,H15,1,F2_S1idio_k3_heldclose,0.00205,-0.00607,0.220,variant,alpha_dd60 in alpha cols; tTr=-1.39; nTr=1040; nVa=346; add120 Tr=-0.0055 Va=0.0048
+F2_S1idio_k3_recov50,F,H15,1,F2_S1idio_k3_recov50,0.01616,0.02394,0.559,variant,alpha_dd60 in alpha cols; tTr=0.43; nTr=497; nVa=140; add120 Tr=0.0143 Va=0.0169
+F2_S1idio_k3_recovneg,F,H15,1,F2_S1idio_k3_recovneg,-0.00017,-0.00988,-1.677,variant,alpha_dd60 in alpha cols; tTr=-0.02; nTr=1448; nVa=511; add120 Tr=-0.0053 Va=-0.0239
+F2_S1idio_k3_volfade40,F,H15,1,F2_S1idio_k3_volfade40,-0.00360,0.00241,0.449,variant,alpha_dd60 in alpha cols; tTr=-0.20; nTr=1578; nVa=411; add120 Tr=-0.0053 Va=0.0016
+F2_S1idio_k3_volhigh60,F,H15,1,F2_S1idio_k3_volhigh60,0.02176,-0.01658,-0.727,variant,alpha_dd60 in alpha cols; tTr=-0.17; nTr=503; nVa=194; add120 Tr=-0.0097 Va=-0.0442
+F2_S1idio_k3_rspos,F,H15,1,F2_S1idio_k3_rspos,-0.00250,-0.00014,0.096,variant,alpha_dd60 in alpha cols; tTr=-1.91; nTr=1514; nVa=505; add120 Tr=-0.0082 Va=0.0067
+F2_S1idio_k3_rsneg,F,H15,1,F2_S1idio_k3_rsneg,0.00124,-0.01402,-1.200,variant,alpha_dd60 in alpha cols; tTr=-0.09; nTr=1481; nVa=499; add120 Tr=-0.0056 Va=-0.0291
+F2_S1idio_k3_rvnorm,F,H15,1,F2_S1idio_k3_rvnorm,-0.00296,-0.00781,-0.284,variant,alpha_dd60 in alpha cols; tTr=-0.94; nTr=2405; nVa=782; add120 Tr=-0.0065 Va=-0.0154
+F2_S1idio_k3_rvhigh,F,H15,1,F2_S1idio_k3_rvhigh,0.06050,-0.00727,-2.079,variant,alpha_dd60 in alpha cols; tTr=1.35; nTr=145; nVa=64; add120 Tr=0.0550 Va=0.0047
+F2_S1idio_k3_held_fade,F,H15,1,F2_S1idio_k3_held_fade,-0.00423,0.01170,0.460,variant,alpha_dd60 in alpha cols; tTr=-0.27; nTr=1081; nVa=296; add120 Tr=-0.0088 Va=0.0116
+F2_S1idio_k5_all,F,H15,1,F2_S1idio_k5_all,0.00365,-0.00813,-0.599,variant,alpha_dd60 in alpha cols; tTr=-0.18; nTr=2881; nVa=963; add120 Tr=-0.0030 Va=-0.0109
+F2_S1idio_k5_heldlow,F,H15,1,F2_S1idio_k5_heldlow,-0.00201,0.00451,0.540,variant,alpha_dd60 in alpha cols; tTr=-1.07; nTr=1067; nVa=312; add120 Tr=-0.0098 Va=0.0099
+F2_S1idio_k5_brokelow,F,H15,1,F2_S1idio_k5_brokelow,0.00652,-0.01662,-1.829,variant,alpha_dd60 in alpha cols; tTr=0.23; nTr=1909; nVa=683; add120 Tr=-0.0006 Va=-0.0212
+F2_S1idio_k5_heldclose,F,H15,1,F2_S1idio_k5_heldclose,0.00554,-0.00094,0.488,variant,alpha_dd60 in alpha cols; tTr=-1.05; nTr=867; nVa=291; add120 Tr=-0.0017 Va=0.0075
+F2_S1idio_k5_recov50,F,H15,1,F2_S1idio_k5_recov50,0.01538,0.01310,0.673,variant,alpha_dd60 in alpha cols; tTr=0.13; nTr=632; nVa=202; add120 Tr=0.0129 Va=0.0134
+F2_S1idio_k5_recovneg,F,H15,1,F2_S1idio_k5_recovneg,0.00480,-0.01895,-2.503,variant,alpha_dd60 in alpha cols; tTr=-0.20; nTr=1445; nVa=481; add120 Tr=-0.0073 Va=-0.0222
+F2_S1idio_k5_volfade40,F,H15,1,F2_S1idio_k5_volfade40,0.00335,-0.00075,0.161,variant,alpha_dd60 in alpha cols; tTr=0.14; nTr=1822; nVa=505; add120 Tr=-0.0022 Va=0.0036
+F2_S1idio_k5_volhigh60,F,H15,1,F2_S1idio_k5_volhigh60,0.02628,-0.04148,-1.502,variant,alpha_dd60 in alpha cols; tTr=0.11; nTr=389; nVa=136; add120 Tr=-0.0028 Va=-0.0643
+F2_S1idio_k5_rspos,F,H15,1,F2_S1idio_k5_rspos,0.00043,0.00339,0.585,variant,alpha_dd60 in alpha cols; tTr=-0.85; nTr=1513; nVa=504; add120 Tr=-0.0088 Va=0.0010
+F2_S1idio_k5_rsneg,F,H15,1,F2_S1idio_k5_rsneg,0.00659,-0.01996,-2.919,variant,alpha_dd60 in alpha cols; tTr=0.21; nTr=1481; nVa=499; add120 Tr=-0.0006 Va=-0.0250
+F2_S1idio_k5_rvnorm,F,H15,1,F2_S1idio_k5_rvnorm,-0.00227,-0.00242,-0.520,variant,alpha_dd60 in alpha cols; tTr=-0.74; nTr=2439; nVa=795; add120 Tr=-0.0064 Va=-0.0077
+F2_S1idio_k5_rvhigh,F,H15,1,F2_S1idio_k5_rvhigh,0.09201,-0.04733,-2.031,variant,alpha_dd60 in alpha cols; tTr=2.52; nTr=97; nVa=37; add120 Tr=0.0960 Va=-0.0784
+F2_S1idio_k5_held_fade,F,H15,1,F2_S1idio_k5_held_fade,-0.00717,0.01190,0.817,variant,alpha_dd60 in alpha cols; tTr=-1.37; nTr=943; nVa=276; add120 Tr=-0.0142 Va=0.0195
+F2_S1idio_k10_all,F,H15,1,F2_S1idio_k10_all,0.00443,-0.00674,-0.180,variant,alpha_dd60 in alpha cols; tTr=-0.23; nTr=2878; nVa=965; add120 Tr=0.0013 Va=-0.0091
+F2_S1idio_k10_heldlow,F,H15,1,F2_S1idio_k10_heldlow,-0.00146,-0.00064,0.594,variant,alpha_dd60 in alpha cols; tTr=-0.26; nTr=842; nVa=257; add120 Tr=-0.0088 Va=0.0132
+F2_S1idio_k10_brokelow,F,H15,1,F2_S1idio_k10_brokelow,0.00616,-0.01162,-1.005,variant,alpha_dd60 in alpha cols; tTr=-0.21; nTr=2120; nVa=739; add120 Tr=0.0048 Va=-0.0171
+F2_S1idio_k10_heldclose,F,H15,1,F2_S1idio_k10_heldclose,0.00613,-0.00666,0.225,variant,alpha_dd60 in alpha cols; tTr=0.04; nTr=678; nVa=230; add120 Tr=0.0023 Va=0.0062
+F2_S1idio_k10_recov50,F,H15,1,F2_S1idio_k10_recov50,-0.00498,0.00991,0.347,variant,alpha_dd60 in alpha cols; tTr=-1.48; nTr=804; nVa=267; add120 Tr=-0.0001 Va=0.0178
+F2_S1idio_k10_recovneg,F,H15,1,F2_S1idio_k10_recovneg,0.01235,-0.01471,-0.834,variant,alpha_dd60 in alpha cols; tTr=0.40; nTr=1398; nVa=469; add120 Tr=0.0090 Va=-0.0207
+F2_S1idio_k10_volfade40,F,H15,1,F2_S1idio_k10_volfade40,0.00203,-0.01469,-0.946,variant,alpha_dd60 in alpha cols; tTr=-0.25; nTr=2104; nVa=611; add120 Tr=-0.0022 Va=-0.0111
+F2_S1idio_k10_volhigh60,F,H15,1,F2_S1idio_k10_volhigh60,0.02179,-0.00206,-1.082,variant,alpha_dd60 in alpha cols; tTr=0.00; nTr=242; nVa=94; add120 Tr=0.0004 Va=-0.0439
+F2_S1idio_k10_rspos,F,H15,1,F2_S1idio_k10_rspos,0.00538,0.00383,0.368,variant,alpha_dd60 in alpha cols; tTr=-0.14; nTr=1544; nVa=504; add120 Tr=0.0050 Va=0.0100
+F2_S1idio_k10_rsneg,F,H15,1,F2_S1idio_k10_rsneg,0.00518,-0.01944,-1.455,variant,alpha_dd60 in alpha cols; tTr=-0.69; nTr=1447; nVa=496; add120 Tr=-0.0021 Va=-0.0327
+F2_S1idio_k10_rvnorm,F,H15,1,F2_S1idio_k10_rvnorm,0.00058,-0.01285,-0.751,variant,alpha_dd60 in alpha cols; tTr=-0.51; nTr=2538; nVa=821; add120 Tr=-0.0042 Va=-0.0116
+F2_S1idio_k10_rvhigh,F,H15,1,F2_S1idio_k10_rvhigh,0.00962,0.07215,0.739,variant,alpha_dd60 in alpha cols; tTr=0.45; nTr=52; nVa=33; add120 Tr=0.0335 Va=0.0266
+F2_S1idio_k10_held_fade,F,H15,1,F2_S1idio_k10_held_fade,-0.00395,0.00588,0.905,variant,alpha_dd60 in alpha cols; tTr=-0.05; nTr=788; nVa=240; add120 Tr=-0.0139 Va=0.0193
+F2_S3idio_k3_all,F,H15,1,F2_S3idio_k3_all,-0.01500,-0.02489,-1.261,variant,alpha_dd60 in alpha cols; tTr=-1.56; nTr=1460; nVa=575; add120 Tr=-0.0202 Va=-0.0242
+F2_S3idio_k3_heldlow,F,H15,1,F2_S3idio_k3_heldlow,-0.01442,-0.02134,-1.369,variant,alpha_dd60 in alpha cols; tTr=-0.78; nTr=735; nVa=268; add120 Tr=-0.0187 Va=-0.0132
+F2_S3idio_k3_brokelow,F,H15,1,F2_S3idio_k3_brokelow,-0.01329,-0.02792,-1.308,variant,alpha_dd60 in alpha cols; tTr=-1.58; nTr=740; nVa=309; add120 Tr=-0.0176 Va=-0.0342
+F2_S3idio_k3_heldclose,F,H15,1,F2_S3idio_k3_heldclose,-0.00919,-0.02411,-2.199,variant,alpha_dd60 in alpha cols; tTr=-1.11; nTr=468; nVa=191; add120 Tr=-0.0084 Va=-0.0129
+F2_S3idio_k3_recov50,F,H15,1,F2_S3idio_k3_recov50,0.02541,-0.01674,-1.754,variant,alpha_dd60 in alpha cols; tTr=1.38; nTr=126; nVa=61; add120 Tr=0.0237 Va=-0.0173
+F2_S3idio_k3_recovneg,F,H15,1,F2_S3idio_k3_recovneg,-0.01473,-0.02612,-1.047,variant,alpha_dd60 in alpha cols; tTr=-0.78; nTr=720; nVa=303; add120 Tr=-0.0186 Va=-0.0355
+F2_S3idio_k3_volfade40,F,H15,1,F2_S3idio_k3_volfade40,-0.01777,-0.02657,-1.593,variant,alpha_dd60 in alpha cols; tTr=-1.13; nTr=984; nVa=304; add120 Tr=-0.0200 Va=-0.0211
+F2_S3idio_k3_volhigh60,F,H15,1,F2_S3idio_k3_volhigh60,0.00398,-0.04670,-2.326,variant,alpha_dd60 in alpha cols; tTr=-0.22; nTr=100; nVa=62; add120 Tr=0.0002 Va=-0.0606
+F2_S3idio_k3_rspos,F,H15,1,F2_S3idio_k3_rspos,-0.01625,-0.02205,-1.395,variant,alpha_dd60 in alpha cols; tTr=-1.82; nTr=701; nVa=282; add120 Tr=-0.0197 Va=-0.0036
+F2_S3idio_k3_rsneg,F,H15,1,F2_S3idio_k3_rsneg,-0.01214,-0.02780,-1.004,variant,alpha_dd60 in alpha cols; tTr=-0.61; nTr=767; nVa=295; add120 Tr=-0.0181 Va=-0.0443
+F2_S3idio_k3_rvnorm,F,H15,1,F2_S3idio_k3_rvnorm,-0.01853,-0.02226,-1.219,variant,alpha_dd60 in alpha cols; tTr=-1.62; nTr=1188; nVa=459; add120 Tr=-0.0228 Va=-0.0252
+F2_S3idio_k3_rvhigh,F,H15,1,F2_S3idio_k3_rvhigh,0.04796,-0.04729,-1.937,variant,alpha_dd60 in alpha cols; tTr=0.98; nTr=55; nVa=37; add120 Tr=0.0320 Va=-0.0241
+F2_S3idio_k3_held_fade,F,H15,1,F2_S3idio_k3_held_fade,-0.01626,-0.02224,-1.230,variant,alpha_dd60 in alpha cols; tTr=-0.79; nTr=685; nVa=228; add120 Tr=-0.0226 Va=-0.0166
+F2_S3idio_k5_all,F,H15,1,F2_S3idio_k5_all,-0.01193,-0.02258,-1.326,variant,alpha_dd60 in alpha cols; tTr=-1.54; nTr=1460; nVa=575; add120 Tr=-0.0217 Va=-0.0186
+F2_S3idio_k5_heldlow,F,H15,1,F2_S3idio_k5_heldlow,-0.01279,-0.01763,-1.041,variant,alpha_dd60 in alpha cols; tTr=-1.29; nTr=636; nVa=232; add120 Tr=-0.0184 Va=0.0049
+F2_S3idio_k5_brokelow,F,H15,1,F2_S3idio_k5_brokelow,-0.00934,-0.02574,-1.454,variant,alpha_dd60 in alpha cols; tTr=-1.25; nTr=838; nVa=345; add120 Tr=-0.0205 Va=-0.0345
+F2_S3idio_k5_heldclose,F,H15,1,F2_S3idio_k5_heldclose,-0.00757,-0.02390,-1.225,variant,alpha_dd60 in alpha cols; tTr=-1.63; nTr=386; nVa=159; add120 Tr=-0.0081 Va=-0.0033
+F2_S3idio_k5_recov50,F,H15,1,F2_S3idio_k5_recov50,0.00447,-0.01222,-0.138,variant,alpha_dd60 in alpha cols; tTr=-0.98; nTr=195; nVa=94; add120 Tr=0.0093 Va=0.0066
+F2_S3idio_k5_recovneg,F,H15,1,F2_S3idio_k5_recovneg,-0.00805,-0.02763,-1.464,variant,alpha_dd60 in alpha cols; tTr=-0.69; nTr=738; nVa=285; add120 Tr=-0.0207 Va=-0.0284
+F2_S3idio_k5_volfade40,F,H15,1,F2_S3idio_k5_volfade40,-0.01248,-0.02148,-1.356,variant,alpha_dd60 in alpha cols; tTr=-1.25; nTr=1101; nVa=375; add120 Tr=-0.0208 Va=-0.0070
+F2_S3idio_k5_volhigh60,F,H15,1,F2_S3idio_k5_volhigh60,-0.00212,-0.05172,-1.152,variant,alpha_dd60 in alpha cols; tTr=0.03; nTr=63; nVa=41; add120 Tr=0.0025 Va=-0.0313
+F2_S3idio_k5_rspos,F,H15,1,F2_S3idio_k5_rspos,-0.01412,-0.01996,-0.741,variant,alpha_dd60 in alpha cols; tTr=-1.14; nTr=702; nVa=290; add120 Tr=-0.0223 Va=-0.0069
+F2_S3idio_k5_rsneg,F,H15,1,F2_S3idio_k5_rsneg,-0.00852,-0.02550,-1.434,variant,alpha_dd60 in alpha cols; tTr=-1.35; nTr=765; nVa=286; add120 Tr=-0.0184 Va=-0.0304
+F2_S3idio_k5_rvnorm,F,H15,1,F2_S3idio_k5_rvnorm,-0.01846,-0.01662,-1.461,variant,alpha_dd60 in alpha cols; tTr=-1.53; nTr=1230; nVa=456; add120 Tr=-0.0273 Va=-0.0171
+F2_S3idio_k5_rvhigh,F,H15,1,F2_S3idio_k5_rvhigh,0.06359,-0.05669,-1.896,variant,alpha_dd60 in alpha cols; tTr=1.85; nTr=41; nVa=23; add120 Tr=0.0602 Va=-0.0219
+F2_S3idio_k5_held_fade,F,H15,1,F2_S3idio_k5_held_fade,-0.01513,-0.01436,-0.720,variant,alpha_dd60 in alpha cols; tTr=-1.29; nTr=612; nVa=212; add120 Tr=-0.0214 Va=0.0078
+F2_S3idio_k10_all,F,H15,1,F2_S3idio_k10_all,-0.00806,-0.01918,-1.429,variant,alpha_dd60 in alpha cols; tTr=-1.14; nTr=1458; nVa=576; add120 Tr=-0.0170 Va=-0.0135
+F2_S3idio_k10_heldlow,F,H15,1,F2_S3idio_k10_heldlow,-0.01059,-0.00809,-0.519,variant,alpha_dd60 in alpha cols; tTr=-1.03; nTr=513; nVa=188; add120 Tr=-0.0223 Va=0.0143
+F2_S3idio_k10_brokelow,F,H15,1,F2_S3idio_k10_brokelow,-0.00585,-0.02435,-2.371,variant,alpha_dd60 in alpha cols; tTr=-0.37; nTr=961; nVa=391; add120 Tr=-0.0127 Va=-0.0264
+F2_S3idio_k10_heldclose,F,H15,1,F2_S3idio_k10_heldclose,0.00339,-0.02296,-1.052,variant,alpha_dd60 in alpha cols; tTr=-1.32; nTr=300; nVa=122; add120 Tr=-0.0006 Va=-0.0069
+F2_S3idio_k10_recov50,F,H15,1,F2_S3idio_k10_recov50,-0.01103,-0.01906,-0.913,variant,alpha_dd60 in alpha cols; tTr=-0.98; nTr=298; nVa=123; add120 Tr=0.0009 Va=-0.0027
+F2_S3idio_k10_recovneg,F,H15,1,F2_S3idio_k10_recovneg,-0.00354,-0.01614,-1.325,variant,alpha_dd60 in alpha cols; tTr=0.68; nTr=706; nVa=279; add120 Tr=-0.0109 Va=-0.0127
+F2_S3idio_k10_volfade40,F,H15,1,F2_S3idio_k10_volfade40,-0.00867,-0.01856,-1.314,variant,alpha_dd60 in alpha cols; tTr=-0.66; nTr=1246; nVa=438; add120 Tr=-0.0172 Va=-0.0065
+F2_S3idio_k10_volhigh60,F,H15,1,F2_S3idio_k10_volhigh60,0.00499,-0.06179,-0.605,variant,alpha_dd60 in alpha cols; tTr=-0.27; nTr=31; nVa=26; add120 Tr=0.0126 Va=-0.0618
+F2_S3idio_k10_rspos,F,H15,1,F2_S3idio_k10_rspos,-0.00418,-0.01829,-0.807,variant,alpha_dd60 in alpha cols; tTr=-0.76; nTr=729; nVa=276; add120 Tr=-0.0111 Va=0.0003
+F2_S3idio_k10_rsneg,F,H15,1,F2_S3idio_k10_rsneg,-0.01019,-0.01872,-1.960,variant,alpha_dd60 in alpha cols; tTr=-0.25; nTr=740; nVa=302; add120 Tr=-0.0204 Va=-0.0246
+F2_S3idio_k10_rvnorm,F,H15,1,F2_S3idio_k10_rvnorm,-0.01154,-0.01858,-1.046,variant,alpha_dd60 in alpha cols; tTr=-1.32; nTr=1290; nVa=473; add120 Tr=-0.0229 Va=-0.0125
+F2_S3idio_k10_rvhigh,F,H15,1,F2_S3idio_k10_rvhigh,0.01569,0.03929,0.012,variant,alpha_dd60 in alpha cols; tTr=0.29; nTr=20; nVa=21; add120 Tr=0.0672 Va=0.0765
+F2_S3idio_k10_held_fade,F,H15,1,F2_S3idio_k10_held_fade,-0.01094,-0.00617,-0.385,variant,alpha_dd60 in alpha cols; tTr=-0.83; nTr=501; nVa=178; add120 Tr=-0.0231 Va=0.0147
+F2_S1mkt_k3_all,F,H15,1,F2_S1mkt_k3_all,0.01824,0.05214,0.825,variant,alpha_dd60 in alpha cols; tTr=1.51; nTr=1659; nVa=647; add120 Tr=0.0172 Va=0.0509
+F2_S1mkt_k3_heldlow,F,H15,1,F2_S1mkt_k3_heldlow,0.01152,0.05489,0.602,variant,alpha_dd60 in alpha cols; tTr=0.04; nTr=494; nVa=162; add120 Tr=0.0215 Va=0.0498
+F2_S1mkt_k3_brokelow,F,H15,1,F2_S1mkt_k3_brokelow,0.02158,0.06171,1.396,variant,alpha_dd60 in alpha cols; tTr=1.57; nTr=1302; nVa=549; add120 Tr=0.0179 Va=0.0483
+F2_S1mkt_k3_heldclose,F,H15,1,F2_S1mkt_k3_heldclose,0.00819,0.04355,1.039,variant,alpha_dd60 in alpha cols; tTr=0.35; nTr=702; nVa=236; add120 Tr=0.0216 Va=0.0706
+F2_S1mkt_k3_recov50,F,H15,1,F2_S1mkt_k3_recov50,0.00576,0.06431,2.278,variant,alpha_dd60 in alpha cols; tTr=0.25; nTr=622; nVa=168; add120 Tr=0.0178 Va=0.0938
+F2_S1mkt_k3_recovneg,F,H15,1,F2_S1mkt_k3_recovneg,0.03725,0.08295,1.122,variant,alpha_dd60 in alpha cols; tTr=1.01; nTr=722; nVa=375; add120 Tr=0.0187 Va=0.0387
+F2_S1mkt_k3_volfade40,F,H15,1,F2_S1mkt_k3_volfade40,0.00302,0.04285,1.496,variant,alpha_dd60 in alpha cols; tTr=0.78; nTr=233; nVa=54; add120 Tr=0.0065 Va=0.0938
+F2_S1mkt_k3_volhigh60,F,H15,1,F2_S1mkt_k3_volhigh60,0.02027,0.06257,0.923,variant,alpha_dd60 in alpha cols; tTr=0.77; nTr=994; nVa=453; add120 Tr=0.0105 Va=0.0395
+F2_S1mkt_k3_rspos,F,H15,1,F2_S1mkt_k3_rspos,0.01354,0.05022,1.251,variant,alpha_dd60 in alpha cols; tTr=0.49; nTr=947; nVa=384; add120 Tr=0.0215 Va=0.0485
+F2_S1mkt_k3_rsneg,F,H15,1,F2_S1mkt_k3_rsneg,0.02459,0.07404,0.742,variant,alpha_dd60 in alpha cols; tTr=1.12; nTr=860; nVa=369; add120 Tr=0.0143 Va=0.0457
+F2_S1mkt_k3_rvnorm,F,H15,1,F2_S1mkt_k3_rvnorm,0.01823,0.04889,1.077,variant,alpha_dd60 in alpha cols; tTr=0.87; nTr=1056; nVa=371; add120 Tr=0.0169 Va=0.0725
+F2_S1mkt_k3_rvhigh,F,H15,1,F2_S1mkt_k3_rvhigh,0.01983,0.09566,-0.057,variant,alpha_dd60 in alpha cols; tTr=0.69; nTr=439; nVa=286; add120 Tr=0.0242 Va=0.0345
+F2_S1mkt_k3_held_fade,F,H15,1,F2_S1mkt_k3_held_fade,0.00960,0.05242,1.088,variant,alpha_dd60 in alpha cols; tTr=0.37; nTr=190; nVa=46; add120 Tr=0.0281 Va=0.0781
+F2_S1mkt_k5_all,F,H15,1,F2_S1mkt_k5_all,0.01727,0.06490,1.724,variant,alpha_dd60 in alpha cols; tTr=1.28; nTr=1659; nVa=647; add120 Tr=0.0206 Va=0.0499
+F2_S1mkt_k5_heldlow,F,H15,1,F2_S1mkt_k5_heldlow,0.01434,0.01661,0.555,variant,alpha_dd60 in alpha cols; tTr=-0.23; nTr=439; nVa=140; add120 Tr=0.0375 Va=0.0161
+F2_S1mkt_k5_brokelow,F,H15,1,F2_S1mkt_k5_brokelow,0.01834,0.07498,1.509,variant,alpha_dd60 in alpha cols; tTr=1.11; nTr=1345; nVa=562; add120 Tr=0.0201 Va=0.0496
+F2_S1mkt_k5_heldclose,F,H15,1,F2_S1mkt_k5_heldclose,0.01125,0.03491,1.633,variant,alpha_dd60 in alpha cols; tTr=-0.29; nTr=621; nVa=189; add120 Tr=0.0336 Va=0.0621
+F2_S1mkt_k5_recov50,F,H15,1,F2_S1mkt_k5_recov50,0.01475,0.04011,1.891,variant,alpha_dd60 in alpha cols; tTr=1.11; nTr=714; nVa=231; add120 Tr=0.0348 Va=0.0617
+F2_S1mkt_k5_recovneg,F,H15,1,F2_S1mkt_k5_recovneg,0.03010,0.10345,1.348,variant,alpha_dd60 in alpha cols; tTr=1.44; nTr=689; nVa=384; add120 Tr=0.0142 Va=0.0383
+F2_S1mkt_k5_volfade40,F,H15,1,F2_S1mkt_k5_volfade40,0.02827,0.06804,1.997,variant,alpha_dd60 in alpha cols; tTr=0.91; nTr=305; nVa=71; add120 Tr=0.0369 Va=0.0911
+F2_S1mkt_k5_volhigh60,F,H15,1,F2_S1mkt_k5_volhigh60,0.02141,0.07988,0.724,variant,alpha_dd60 in alpha cols; tTr=1.39; nTr=835; nVa=424; add120 Tr=0.0201 Va=0.0334
+F2_S1mkt_k5_rspos,F,H15,1,F2_S1mkt_k5_rspos,0.01364,0.05844,1.589,variant,alpha_dd60 in alpha cols; tTr=1.26; nTr=955; nVa=391; add120 Tr=0.0248 Va=0.0514
+F2_S1mkt_k5_rsneg,F,H15,1,F2_S1mkt_k5_rsneg,0.02175,0.09264,0.723,variant,alpha_dd60 in alpha cols; tTr=0.79; nTr=827; nVa=365; add120 Tr=0.0161 Va=0.0425
+F2_S1mkt_k5_rvnorm,F,H15,1,F2_S1mkt_k5_rvnorm,0.01904,0.03722,2.694,variant,alpha_dd60 in alpha cols; tTr=1.08; nTr=1018; nVa=288; add120 Tr=0.0335 Va=0.0584
+F2_S1mkt_k5_rvhigh,F,H15,1,F2_S1mkt_k5_rvhigh,0.02322,0.12144,-0.915,variant,alpha_dd60 in alpha cols; tTr=1.74; nTr=357; nVa=296; add120 Tr=0.0239 Va=0.0225
+F2_S1mkt_k5_held_fade,F,H15,1,F2_S1mkt_k5_held_fade,0.01226,0.03946,0.870,variant,alpha_dd60 in alpha cols; tTr=0.79; nTr=200; nVa=54; add120 Tr=0.0524 Va=0.0627
+F2_S1mkt_k10_all,F,H15,1,F2_S1mkt_k10_all,0.02043,0.08198,1.484,variant,alpha_dd60 in alpha cols; tTr=0.94; nTr=1659; nVa=647; add120 Tr=0.0357 Va=0.0664
+F2_S1mkt_k10_heldlow,F,H15,1,F2_S1mkt_k10_heldlow,0.02792,0.06249,0.070,variant,alpha_dd60 in alpha cols; tTr=-0.22; nTr=332; nVa=109; add120 Tr=0.0474 Va=0.0708
+F2_S1mkt_k10_brokelow,F,H15,1,F2_S1mkt_k10_brokelow,0.01882,0.08807,1.464,variant,alpha_dd60 in alpha cols; tTr=0.93; nTr=1411; nVa=584; add120 Tr=0.0354 Va=0.0651
+F2_S1mkt_k10_heldclose,F,H15,1,F2_S1mkt_k10_heldclose,0.01635,0.06971,1.258,variant,alpha_dd60 in alpha cols; tTr=-0.39; nTr=451; nVa=137; add120 Tr=0.0402 Va=0.0936
+F2_S1mkt_k10_recov50,F,H15,1,F2_S1mkt_k10_recov50,0.01650,0.06504,0.894,variant,alpha_dd60 in alpha cols; tTr=0.79; nTr=726; nVa=294; add120 Tr=0.0364 Va=0.0695
+F2_S1mkt_k10_recovneg,F,H15,1,F2_S1mkt_k10_recovneg,0.02205,0.09898,1.171,variant,alpha_dd60 in alpha cols; tTr=0.55; nTr=713; nVa=351; add120 Tr=0.0390 Va=0.0561
+F2_S1mkt_k10_volfade40,F,H15,1,F2_S1mkt_k10_volfade40,0.02050,0.08922,2.340,variant,alpha_dd60 in alpha cols; tTr=0.90; nTr=417; nVa=109; add120 Tr=0.0399 Va=0.1061
+F2_S1mkt_k10_volhigh60,F,H15,1,F2_S1mkt_k10_volhigh60,0.02543,0.08984,-0.031,variant,alpha_dd60 in alpha cols; tTr=0.79; nTr=630; nVa=393; add120 Tr=0.0431 Va=0.0396
+F2_S1mkt_k10_rspos,F,H15,1,F2_S1mkt_k10_rspos,0.01958,0.08561,1.096,variant,alpha_dd60 in alpha cols; tTr=0.55; nTr=974; nVa=381; add120 Tr=0.0399 Va=0.0706
+F2_S1mkt_k10_rsneg,F,H15,1,F2_S1mkt_k10_rsneg,0.01723,0.07951,0.943,variant,alpha_dd60 in alpha cols; tTr=-0.16; nTr=791; nVa=361; add120 Tr=0.0281 Va=0.0413
+F2_S1mkt_k10_rvnorm,F,H15,1,F2_S1mkt_k10_rvnorm,0.01243,0.05149,2.054,variant,alpha_dd60 in alpha cols; tTr=1.09; nTr=952; nVa=276; add120 Tr=0.0336 Va=0.0611
+F2_S1mkt_k10_rvhigh,F,H15,1,F2_S1mkt_k10_rvhigh,0.03095,0.12757,0.741,variant,alpha_dd60 in alpha cols; tTr=0.36; nTr=251; nVa=285; add120 Tr=0.0652 Va=0.0435
+F2_S1mkt_k10_held_fade,F,H15,1,F2_S1mkt_k10_held_fade,0.00927,0.02560,0.650,variant,alpha_dd60 in alpha cols; tTr=0.02; nTr=181; nVa=53; add120 Tr=0.0350 Va=0.0598
+F3_S1_panic5,F,F-panic,1,F3_S1_panic5,0.01967,0.01949,1.822,variant,alpha_dd60 in alpha cols; tTr=1.34; nTr=2232; nVa=709; add120 Tr=0.0248 Va=0.0173
+F3_S1_calm2_thr5,F,F-panic,1,F3_S1_calm2_thr5,-0.00909,-0.01420,-0.266,variant,alpha_dd60 in alpha cols; tTr=-0.84; nTr=2134; nVa=788; add120 Tr=-0.0193 Va=-0.0115
+F3_anydown_panic5,F,F-panic,1,F3_anydown_panic5,0.00887,0.01213,0.742,variant,alpha_dd60 in alpha cols; tTr=1.30; nTr=38073; nVa=11009; add120 Tr=0.0095 Va=0.0144
+F3_S1_panic5_wait5,F,F-panic,1,F3_S1_panic5_wait5,0.02093,0.06183,2.166,variant,alpha_dd60 in alpha cols; tTr=1.60; nTr=2232; nVa=707; add120 Tr=0.0263 Va=0.0432
+F3_S1_panic10,F,F-panic,1,F3_S1_panic10,0.02069,0.02269,3.082,variant,alpha_dd60 in alpha cols; tTr=1.03; nTr=1611; nVa=564; add120 Tr=0.0251 Va=0.0134
+F3_anydown_panic10,F,F-panic,1,F3_anydown_panic10,0.00772,0.02029,1.471,variant,alpha_dd60 in alpha cols; tTr=0.77; nTr=25864; nVa=6874; add120 Tr=0.0089 Va=0.0420
+F3_S1_panic10_wait5,F,F-panic,1,F3_S1_panic10_wait5,0.01943,0.06994,2.960,variant,alpha_dd60 in alpha cols; tTr=1.19; nTr=1611; nVa=564; add120 Tr=0.0273 Va=0.0483
+F3_S1_panic20,F,F-panic,1,F3_S1_panic20,0.02819,0.02653,1.526,variant,alpha_dd60 in alpha cols; tTr=2.74; nTr=1133; nVa=456; add120 Tr=0.0413 Va=0.0039
+F3_anydown_panic20,F,F-panic,1,F3_anydown_panic20,0.00203,0.01965,1.332,variant,alpha_dd60 in alpha cols; tTr=0.56; nTr=14839; nVa=5190; add120 Tr=0.0173 Va=0.0369
+F3_S1_panic20_wait5,F,F-panic,1,F3_S1_panic20_wait5,0.01997,0.07792,1.944,variant,alpha_dd60 in alpha cols; tTr=1.44; nTr=1133; nVa=456; add120 Tr=0.0387 Va=0.0465
+F3_S1_repeat2in10,F,F-recency,1,F3_S1_repeat2in10,0.03871,0.09243,1.447,variant,alpha_dd60 in alpha cols; tTr=1.68; nTr=659; nVa=275; add120 Tr=0.0428 Va=0.0076
+F3_S1_repeat3in10,F,F-recency,1,F3_S1_repeat3in10,0.10521,0.13199,1.357,variant,alpha_dd60 in alpha cols; tTr=1.40; nTr=95; nVa=65; add120 Tr=0.0618 Va=-0.0476
+F3_S1_first,F,F-recency,1,F3_S1_first,0.00096,0.00336,0.460,variant,alpha_dd60 in alpha cols; tTr=-0.66; nTr=5363; nVa=1786; add120 Tr=-0.0005 Va=0.0074
+F3_S1idio_repeat2in10,F,F-recency,1,F3_S1idio_repeat2in10,0.02627,0.00900,0.075,variant,alpha_dd60 in alpha cols; tTr=0.55; nTr=152; nVa=49; add120 Tr=-0.0013 Va=-0.0238
+F3_z5le2.5_lowvol,F,F-recency,1,F3_z5le2.5_lowvol,0.01545,-0.01982,-1.414,variant,alpha_dd60 in alpha cols; tTr=1.19; nTr=2832; nVa=1237; add120 Tr=0.0089 Va=-0.0114
+F3_z5le2.5_highvol,F,F-recency,1,F3_z5le2.5_highvol,0.01400,-0.01369,1.228,variant,alpha_dd60 in alpha cols; tTr=-0.07; nTr=2107; nVa=888; add120 Tr=-0.0085 Va=0.0016
+F3_z5le3.0_lowvol,F,F-recency,1,F3_z5le3.0_lowvol,0.02425,-0.02387,-1.319,variant,alpha_dd60 in alpha cols; tTr=-1.12; nTr=1658; nVa=810; add120 Tr=0.0201 Va=-0.0126
+F3_z5le3.0_highvol,F,F-recency,1,F3_z5le3.0_highvol,0.01620,-0.01603,1.182,variant,alpha_dd60 in alpha cols; tTr=0.67; nTr=1210; nVa=600; add120 Tr=-0.0044 Va=0.0006
+F3_z5le4.0_lowvol,F,F-recency,1,F3_z5le4.0_lowvol,0.04367,-0.03507,-1.947,variant,alpha_dd60 in alpha cols; tTr=0.35; nTr=620; nVa=385; add120 Tr=0.0364 Va=-0.0317
+F3_z5le4.0_highvol,F,F-recency,1,F3_z5le4.0_highvol,-0.00078,-0.01992,0.095,variant,alpha_dd60 in alpha cols; tTr=-0.91; nTr=467; nVa=317; add120 Tr=-0.0043 Va=-0.0326
+F3_z5le3_lowvol_dup,F,F-recency,1,F3_z5le3_lowvol_dup,0.02425,-0.02387,-1.319,variant,alpha_dd60 in alpha cols; tTr=-1.12; nTr=1658; nVa=810; add120 Tr=0.0201 Va=-0.0126
+F3_S1_rsTop30,F,F-priorRS,1,F3_S1_rsTop30,0.01180,0.03458,1.571,variant,alpha_dd60 in alpha cols; tTr=1.79; nTr=1308; nVa=432; add120 Tr=0.0169 Va=0.0642
+F3_S1_rsBot30,F,F-priorRS,1,F3_S1_rsBot30,-0.00324,-0.00750,0.334,variant,alpha_dd60 in alpha cols; tTr=-1.77; nTr=2157; nVa=788; add120 Tr=-0.0082 Va=-0.0149
+F3_S1_above200,F,F-priorRS,1,F3_S1_above200,0.00706,0.00159,0.820,variant,alpha_dd60 in alpha cols; tTr=0.95; nTr=1813; nVa=653; add120 Tr=0.0070 Va=0.0316
+F3_S1_below200,F,F-priorRS,1,F3_S1_below200,-0.00171,0.00405,0.420,variant,alpha_dd60 in alpha cols; tTr=-2.22; nTr=3304; nVa=1168; add120 Tr=-0.0049 Va=-0.0070
+F3_S1idio_rsTop30,F,F-priorRS,1,F3_S1idio_rsTop30,0.00170,0.00455,0.478,variant,alpha_dd60 in alpha cols; tTr=0.87; nTr=708; nVa=212; add120 Tr=-0.0005 Va=0.0241
+F3_S1idio_rsBot30,F,F-priorRS,1,F3_S1idio_rsBot30,-0.00688,-0.01492,0.103,variant,alpha_dd60 in alpha cols; tTr=-1.54; nTr=1245; nVa=454; add120 Tr=-0.0090 Va=-0.0116
+F3_S1idio_above200,F,F-priorRS,1,F3_S1idio_above200,0.00320,-0.00594,-1.025,variant,alpha_dd60 in alpha cols; tTr=0.06; nTr=1134; nVa=398; add120 Tr=-0.0024 Va=0.0060
+F3_S1idio_below200,F,F-priorRS,1,F3_S1idio_below200,-0.01103,-0.01229,0.350,variant,alpha_dd60 in alpha cols; tTr=-2.27; nTr=1611; nVa=572; add120 Tr=-0.0122 Va=-0.0130
+F3_S3idio_rsTop30,F,F-priorRS,1,F3_S3idio_rsTop30,-0.01948,-0.01311,-0.871,variant,alpha_dd60 in alpha cols; tTr=-0.51; nTr=271; nVa=93; add120 Tr=-0.0134 Va=-0.0042
+F3_S3idio_rsBot30,F,F-priorRS,1,F3_S3idio_rsBot30,-0.01655,-0.03254,-1.878,variant,alpha_dd60 in alpha cols; tTr=-1.34; nTr=719; nVa=286; add120 Tr=-0.0232 Va=-0.0239
+F3_S3idio_above200,F,F-priorRS,1,F3_S3idio_above200,-0.01750,-0.03151,-1.065,variant,alpha_dd60 in alpha cols; tTr=-1.10; nTr=565; nVa=237; add120 Tr=-0.0222 Va=-0.0294
+F3_S3idio_below200,F,F-priorRS,1,F3_S3idio_below200,-0.02135,-0.02160,-1.859,variant,alpha_dd60 in alpha cols; tTr=-2.96; nTr=844; nVa=337; add120 Tr=-0.0227 Va=-0.0200
+F3_S3idio_closeAboveOpen,F,F-other,1,F3_S3idio_closeAboveOpen,-0.01513,-0.02869,-2.189,variant,alpha_dd60 in alpha cols; tTr=-1.42; nTr=528; nVa=192; add120 Tr=-0.0266 Va=-0.0070
+F3_S3idio_closeBelowOpen,F,F-other,1,F3_S3idio_closeBelowOpen,-0.02141,-0.02457,-1.138,variant,alpha_dd60 in alpha cols; tTr=-1.94; nTr=950; nVa=386; add120 Tr=-0.0188 Va=-0.0332
+F3_S1_clvTopHalf,F,F-other,1,F3_S1_clvTopHalf,-0.00015,0.02196,-1.052,variant,alpha_dd60 in alpha cols; tTr=-0.84; nTr=866; nVa=290; add120 Tr=-0.0069 Va=0.0065
+F3_S1_clvBottom,F,F-other,1,F3_S1_clvBottom,0.01011,0.01149,0.886,variant,alpha_dd60 in alpha cols; tTr=0.36; nTr=3055; nVa=1103; add120 Tr=0.0075 Va=0.0127
+F5A_panic3_w0,F,F-panic,1,F5A_panic3_w0,0.01578,0.01916,1.562,variant,alpha_dd60 in alpha cols; tTr=1.79; nTr=2914; nVa=860; add120 Tr=0.0192 Va=0.0185
+F5A_panic3_w5,F,F-panic,1,F5A_panic3_w5,0.01828,0.05209,1.538,variant,alpha_dd60 in alpha cols; tTr=2.10; nTr=2914; nVa=858; add120 Tr=0.0205 Va=0.0370
+F5A_panic5_w0,F,F-panic,1,F5A_panic5_w0,0.01967,0.01949,1.822,variant,alpha_dd60 in alpha cols; tTr=1.34; nTr=2232; nVa=709; add120 Tr=0.0248 Va=0.0173
+F5A_panic5_w5,F,F-panic,1,F5A_panic5_w5,0.02093,0.06183,2.166,variant,alpha_dd60 in alpha cols; tTr=1.60; nTr=2232; nVa=707; add120 Tr=0.0263 Va=0.0432
+F5A_panic10_w0,F,F-panic,1,F5A_panic10_w0,0.02069,0.02269,3.082,variant,alpha_dd60 in alpha cols; tTr=1.03; nTr=1611; nVa=564; add120 Tr=0.0251 Va=0.0134
+F5A_panic10_w5,F,F-panic,1,F5A_panic10_w5,0.01943,0.06994,2.960,variant,alpha_dd60 in alpha cols; tTr=1.19; nTr=1611; nVa=564; add120 Tr=0.0273 Va=0.0483
+F5A_panic15_w0,F,F-panic,1,F5A_panic15_w0,0.02691,0.02114,2.116,variant,alpha_dd60 in alpha cols; tTr=1.79; nTr=1288; nVa=475; add120 Tr=0.0393 Va=0.0035
+F5A_panic15_w5,F,F-panic,1,F5A_panic15_w5,0.02107,0.07569,2.222,variant,alpha_dd60 in alpha cols; tTr=1.25; nTr=1288; nVa=475; add120 Tr=0.0402 Va=0.0474
+F5A_panic20_w0,F,F-panic,1,F5A_panic20_w0,0.02819,0.02653,1.526,variant,alpha_dd60 in alpha cols; tTr=2.74; nTr=1133; nVa=456; add120 Tr=0.0413 Va=0.0039
+F5A_panic20_w5,F,F-panic,1,F5A_panic20_w5,0.01997,0.07792,1.944,variant,alpha_dd60 in alpha cols; tTr=1.44; nTr=1133; nVa=456; add120 Tr=0.0387 Va=0.0465
+F5A_panic30_w0,F,F-panic,1,F5A_panic30_w0,0.00752,0.03118,1.421,variant,alpha_dd60 in alpha cols; tTr=0.75; nTr=706; nVa=373; add120 Tr=0.0258 Va=-0.0118
+F5A_panic30_w5,F,F-panic,1,F5A_panic30_w5,0.01067,0.09737,2.124,variant,alpha_dd60 in alpha cols; tTr=0.20; nTr=706; nVa=373; add120 Tr=0.0360 Va=0.0420
+F5A_panic10_w1,F,F-panic,1,F5A_panic10_w1,0.02714,0.04243,2.560,variant,alpha_dd60 in alpha cols; tTr=1.29; nTr=1611; nVa=564; add120 Tr=0.0354 Va=0.0474
+F5A_panic10_w3,F,F-panic,1,F5A_panic10_w3,0.01998,0.04985,1.655,variant,alpha_dd60 in alpha cols; tTr=1.26; nTr=1611; nVa=564; add120 Tr=0.0220 Va=0.0441
+F5A_panic10_w10,F,F-panic,1,F5A_panic10_w10,0.02776,0.08563,2.794,variant,alpha_dd60 in alpha cols; tTr=0.43; nTr=1611; nVa=564; add120 Tr=0.0495 Va=0.0661
+F5A_panic10_w20,F,F-panic,1,F5A_panic10_w20,0.01344,0.03715,3.329,variant,alpha_dd60 in alpha cols; tTr=0.30; nTr=1519; nVa=564; add120 Tr=0.0453 Va=0.0132
+F5A_panic10_w5_volz0,F,F-panic,1,F5A_panic10_w5_volz0,0.01332,0.03028,2.672,variant,alpha_dd60 in alpha cols; tTr=1.28; nTr=5685; nVa=1840; add120 Tr=0.0380 Va=0.0372
+F5A_panic10_w5_volz1,F,F-panic,1,F5A_panic10_w5_volz1,0.01862,0.03598,3.407,variant,alpha_dd60 in alpha cols; tTr=1.22; nTr=3703; nVa=1232; add120 Tr=0.0392 Va=0.0375
+F5A_panic10_w5_volz3,F,F-panic,1,F5A_panic10_w5_volz3,0.00350,0.05295,1.048,variant,alpha_dd60 in alpha cols; tTr=-0.66; nTr=451; nVa=97; add120 Tr=0.0062 Va=0.0126
+F5A_ctrl_noshock_panic10_w5,F,F-panic,1,F5A_ctrl_noshock_panic10_w5,0.00829,0.01530,1.360,variant,alpha_dd60 in alpha cols; tTr=0.90; nTr=26754; nVa=7182; add120 Tr=0.0150 Va=0.0388
+F5A_ctrl_resilient_panic10_w5,F,F-panic,1,F5A_ctrl_resilient_panic10_w5,0.00932,0.03836,4.213,variant,alpha_dd60 in alpha cols; tTr=1.32; nTr=17009; nVa=4854; add120 Tr=0.0220 Va=0.0384
+F5B_rs50_w0,F,F-priorRS,1,F5B_rs50_w0,0.00981,0.02432,1.143,variant,alpha_dd60 in alpha cols; tTr=1.28; nTr=2001; nVa=727; add120 Tr=0.0119 Va=0.0360
+F5B_rs50_w5,F,F-priorRS,1,F5B_rs50_w5,0.00949,0.03606,0.459,variant,alpha_dd60 in alpha cols; tTr=0.94; nTr=1999; nVa=728; add120 Tr=0.0097 Va=0.0416
+F5B_rs60_w0,F,F-priorRS,1,F5B_rs60_w0,0.01096,0.02969,1.805,variant,alpha_dd60 in alpha cols; tTr=1.59; nTr=1633; nVa=580; add120 Tr=0.0124 Va=0.0478
+F5B_rs60_w5,F,F-priorRS,1,F5B_rs60_w5,0.00915,0.04044,0.810,variant,alpha_dd60 in alpha cols; tTr=0.82; nTr=1631; nVa=581; add120 Tr=0.0088 Va=0.0516
+F5B_rs70_w0,F,F-priorRS,1,F5B_rs70_w0,0.01180,0.03458,1.571,variant,alpha_dd60 in alpha cols; tTr=1.79; nTr=1308; nVa=432; add120 Tr=0.0169 Va=0.0642
+F5B_rs70_w5,F,F-priorRS,1,F5B_rs70_w5,0.00889,0.04554,1.083,variant,alpha_dd60 in alpha cols; tTr=1.04; nTr=1306; nVa=433; add120 Tr=0.0131 Va=0.0691
+F5B_rs80_w0,F,F-priorRS,1,F5B_rs80_w0,0.01829,0.03191,1.319,variant,alpha_dd60 in alpha cols; tTr=1.94; nTr=946; nVa=321; add120 Tr=0.0290 Va=0.0627
+F5B_rs80_w5,F,F-priorRS,1,F5B_rs80_w5,0.01409,0.04704,0.940,variant,alpha_dd60 in alpha cols; tTr=1.26; nTr=945; nVa=322; add120 Tr=0.0225 Va=0.0684
+F5B_rs90_w0,F,F-priorRS,1,F5B_rs90_w0,0.02598,0.02602,0.547,variant,alpha_dd60 in alpha cols; tTr=2.23; nTr=588; nVa=201; add120 Tr=0.0454 Va=0.0708
+F5B_rs90_w5,F,F-priorRS,1,F5B_rs90_w5,0.02090,0.04018,0.985,variant,alpha_dd60 in alpha cols; tTr=1.52; nTr=588; nVa=202; add120 Tr=0.0358 Va=0.0796
+F5B_rs70_drop4,F,F-priorRS,1,F5B_rs70_drop4,0.00701,0.02309,1.129,variant,alpha_dd60 in alpha cols; tTr=1.05; nTr=1794; nVa=607; add120 Tr=0.0133 Va=0.0406
+F5B_rs70_drop7,F,F-priorRS,1,F5B_rs70_drop7,0.01664,0.06251,2.112,variant,alpha_dd60 in alpha cols; tTr=0.95; nTr=674; nVa=241; add120 Tr=0.0274 Va=0.0939
+F5B_rs70_drop10,F,F-priorRS,1,F5B_rs70_drop10,0.01660,0.08140,0.713,variant,alpha_dd60 in alpha cols; tTr=-0.09; nTr=245; nVa=98; add120 Tr=0.0460 Va=0.1039
+F5B_rs70_volz0,F,F-priorRS,1,F5B_rs70_volz0,0.01474,0.05739,2.919,variant,alpha_dd60 in alpha cols; tTr=2.52; nTr=2941; nVa=1034; add120 Tr=0.0303 Va=0.0932
+F5B_rs70_volz1,F,F-priorRS,1,F5B_rs70_volz1,0.01805,0.05345,3.291,variant,alpha_dd60 in alpha cols; tTr=2.37; nTr=2275; nVa=819; add120 Tr=0.0288 Va=0.0810
+F5B_rs70_volz3,F,F-priorRS,1,F5B_rs70_volz3,-0.00893,0.00571,0.862,variant,alpha_dd60 in alpha cols; tTr=-0.03; nTr=558; nVa=168; add120 Tr=-0.0135 Va=0.0270
+F5B_rs70_idio,F,F-priorRS,1,F5B_rs70_idio,0.00170,0.00455,0.478,variant,alpha_dd60 in alpha cols; tTr=0.87; nTr=708; nVa=212; add120 Tr=-0.0005 Va=0.0241
+F5B_rs70_notidio,F,F-priorRS,1,F5B_rs70_notidio,0.02202,0.06208,2.720,variant,alpha_dd60 in alpha cols; tTr=2.00; nTr=657; nVa=234; add120 Tr=0.0392 Va=0.1031
+F5B_rs70_nopanic,F,F-priorRS,1,F5B_rs70_nopanic,0.00595,-0.00007,0.306,variant,alpha_dd60 in alpha cols; tTr=1.58; nTr=864; nVa=243; add120 Tr=0.0016 Va=0.0289
+F5C_gap2,F,H16,1,F5C_gap2,-0.02010,-0.02640,-1.618,variant,alpha_dd60 in alpha cols; tTr=-2.55; nTr=1493; nVa=602; add120 Tr=-0.0233 Va=-0.0233
+F5C_gap3,F,H16,1,F5C_gap3,-0.02009,-0.02581,-1.637,variant,alpha_dd60 in alpha cols; tTr=-2.51; nTr=1461; nVa=575; add120 Tr=-0.0231 Va=-0.0243
+F5C_gap5,F,H16,1,F5C_gap5,-0.02058,-0.02508,-1.389,variant,alpha_dd60 in alpha cols; tTr=-2.55; nTr=1141; nVa=422; add120 Tr=-0.0228 Va=-0.0186
+F5C_gap8,F,H16,1,F5C_gap8,-0.02254,-0.02319,-0.782,variant,alpha_dd60 in alpha cols; tTr=-2.36; nTr=607; nVa=157; add120 Tr=-0.0160 Va=-0.0090
+F5C_gap3_volz1,F,H16,1,F5C_gap3_volz1,-0.01956,-0.02523,-1.719,variant,alpha_dd60 in alpha cols; tTr=-2.27; nTr=1530; nVa=600; add120 Tr=-0.0223 Va=-0.0216
+F5C_gap3_volz3,F,H16,1,F5C_gap3_volz3,-0.02159,-0.02225,-1.638,variant,alpha_dd60 in alpha cols; tTr=-2.01; nTr=1164; nVa=445; add120 Tr=-0.0251 Va=-0.0210
+F5C_gap3_below200,F,F-priorRS,1,F5C_gap3_below200,-0.02135,-0.02160,-1.859,variant,alpha_dd60 in alpha cols; tTr=-2.96; nTr=844; nVa=337; add120 Tr=-0.0227 Va=-0.0200
+F5C_gap3_w20,F,H16,1,F5C_gap3_w20,-0.00119,-0.00891,-0.720,variant,alpha_dd60 in alpha cols; tTr=-0.44; nTr=1456; nVa=579; add120 Tr=-0.0142 Va=-0.0051
+F5C_gap3_w40,F,H16,1,F5C_gap3_w40,0.00445,-0.00583,-0.280,variant,alpha_dd60 in alpha cols; tTr=1.09; nTr=1451; nVa=597; add120 Tr=-0.0086 Va=-0.0014
+F6_ctrl_rs70_everyday,F,F-priorRS,1,F6_ctrl_rs70_everyday,0.00636,0.01795,1.502,variant,alpha_dd60 in alpha cols; tTr=1.02; nTr=26436; nVa=8767; add120 Tr=0.0140 Va=0.0246
+F6_ctrl_rs70_downday,F,F-priorRS,1,F6_ctrl_rs70_downday,0.00748,0.01934,1.497,variant,alpha_dd60 in alpha cols; tTr=1.19; nTr=23862; nVa=7843; add120 Tr=0.0143 Va=0.0259
+F6_ctrl_rs70_drop3,F,F-priorRS,1,F6_ctrl_rs70_drop3,0.00989,0.03926,2.792,variant,alpha_dd60 in alpha cols; tTr=2.23; nTr=8552; nVa=2814; add120 Tr=0.0250 Va=0.0572
+F6_ctrl_rs70_dd60x10,F,F-priorRS,1,F6_ctrl_rs70_dd60x10,0.01616,0.02798,1.670,variant,alpha_dd60 in alpha cols; tTr=2.45; nTr=4705; nVa=1436; add120 Tr=0.0195 Va=0.0395
+F6_ctrl_rs70_dd60x15,F,F-priorRS,1,F6_ctrl_rs70_dd60x15,0.01927,0.06502,1.730,variant,alpha_dd60 in alpha cols; tTr=2.48; nTr=2547; nVa=743; add120 Tr=0.0397 Va=0.0881
+F6_win_broad_drop4,F,F-priorRS,1,F6_win_broad_drop4,0.01405,0.05546,1.929,variant,alpha_dd60 in alpha cols; tTr=2.08; nTr=4017; nVa=1413; add120 Tr=0.0321 Va=0.0838
+F6_win_broad_drop5,F,F-priorRS,1,F6_win_broad_drop5,0.01528,0.07358,2.330,variant,alpha_dd60 in alpha cols; tTr=2.61; nTr=2319; nVa=838; add120 Tr=0.0433 Va=0.1131
+F6_win_broad_drop6,F,F-priorRS,1,F6_win_broad_drop6,0.02001,0.07643,1.867,variant,alpha_dd60 in alpha cols; tTr=2.81; nTr=1364; nVa=501; add120 Tr=0.0527 Va=0.1275
+F6_win_broad_drop8,F,F-priorRS,1,F6_win_broad_drop8,0.02472,0.11739,3.067,variant,alpha_dd60 in alpha cols; tTr=1.13; nTr=573; nVa=254; add120 Tr=0.0872 Va=0.1663
+F6_win_broad_drop5_volzlt3,F,F-priorRS,1,F6_win_broad_drop5_volzlt3,0.01684,0.07858,2.451,variant,alpha_dd60 in alpha cols; tTr=2.96; nTr=2178; nVa=798; add120 Tr=0.0468 Va=0.1195
+F6_win_broad_drop5_rs80,F,F-priorRS,1,F6_win_broad_drop5_rs80,0.02043,0.08336,2.461,variant,alpha_dd60 in alpha cols; tTr=2.88; nTr=1716; nVa=620; add120 Tr=0.0489 Va=0.1332
+F6_win_broad_drop5_rs60,F,F-priorRS,1,F6_win_broad_drop5_rs60,0.01572,0.06709,2.091,variant,alpha_dd60 in alpha cols; tTr=2.67; nTr=2838; nVa=1042; add120 Tr=0.0428 Va=0.0989
+F6_loser_broad_drop5,F,F-priorRS,1,F6_loser_broad_drop5,0.01006,-0.01722,-0.091,variant,alpha_dd60 in alpha cols; tTr=-0.62; nTr=3472; nVa=1168; add120 Tr=0.0117 Va=-0.0221
+F6_all_broad_drop5,F,F-priorRS,1,F6_all_broad_drop5,0.00927,0.01728,0.875,variant,alpha_dd60 in alpha cols; tTr=1.06; nTr=9100; nVa=2789; add120 Tr=0.0226 Va=0.0294
+F6_win_idio_drop5,F,F-priorRS,1,F6_win_idio_drop5,0.00443,0.04748,2.117,variant,alpha_dd60 in alpha cols; tTr=1.35; nTr=1223; nVa=412; add120 Tr=0.0220 Va=0.0777
+F6_dip10,F,H16,1,F6_dip10,0.00277,-0.00509,-0.111,variant,alpha_dd60 in alpha cols; tTr=0.59; nTr=17213; nVa=5396; add120 Tr=-0.0033 Va=0.0033
+F6_dip10_veto_gap60,F,H16,1,F6_dip10_veto_gap60,0.00398,-0.00264,-0.098,variant,alpha_dd60 in alpha cols; tTr=0.73; nTr=15921; nVa=4817; add120 Tr=-0.0019 Va=0.0070
+F6_dip10_after_gap60,F,H16,1,F6_dip10_after_gap60,-0.01180,-0.02738,-1.052,variant,alpha_dd60 in alpha cols; tTr=-0.94; nTr=1455; nVa=645; add120 Tr=-0.0180 Va=-0.0304
+F_WINNER_BROAD_SHOCK,F,F-priorRS,47,F_WINNER_BROAD_SHOCK,0.01528,0.07358,2.330,finalist,alpha_dd60; tTr=2.61; add120 Tr=0.0433 Va=0.1131; see F_shocks.md
+F_PANIC_SHOCK_W5,F,F-panic,31,F_PANIC_SHOCK_W5,0.01943,0.06994,2.960,finalist,alpha_dd60; tTr=1.19; add120 Tr=0.0273 Va=0.0483; see F_shocks.md
+F_GAP_WAIT,F,H16/H15,47,F_GAP_WAIT,-0.02009,-0.02581,-1.637,finalist (WAIT rule: expect alpha_dd<0),alpha_dd60; tTr=-2.51; add120 Tr=-0.0231 Va=-0.0243; see F_shocks.md
+C_CIO6_spydd5_momQ5,C,CIO6_momentum,1,C_CIO6_spydd5_momQ5,-0.01570,0.01545,1.022,explored,alpha_dd60 train +0.0165 (t 1.72) val +0.0645 (t 7.23); xsdd60 train +0.0030 val +0.0155; n train 7628 val 2394
+C_CIO6_spydd15_momQ5,C,CIO6_momentum,1,C_CIO6_spydd15_momQ5,-0.03366,0.08521,12.753,explored,alpha_dd60 train -0.0051 (t 0.19) val +0.1128 (t 10.41); xsdd60 train -0.0007 val +0.0272; n train 2939 val 496
+C_CIO6_spydd10_mom121Q5,C,CIO6_momentum,1,C_CIO6_spydd10_mom121Q5,-0.00867,0.06017,4.671,explored,alpha_dd60 train +0.0134 (t 0.66) val +0.0857 (t 13.40); xsdd60 train +0.0001 val +0.0208; n train 4371 val 908
+C_CIO6_spydd10_momQ5_rsQ5,C,CIO6_momentum,1,C_CIO6_spydd10_momQ5_rsQ5,-0.03462,0.03629,3.492,explored,alpha_dd60 train +0.0044 (t 0.87) val +0.0872 (t 7.70); xsdd60 train -0.0002 val +0.0011; n train 3109 val 493
+C_CIO6_spydd10_momQ5_rsQ1,C,CIO6_momentum,1,C_CIO6_spydd10_momQ5_rsQ1,0.04845,0.07857,6.447,explored,alpha_dd60 train +0.0244 (t 1.91) val +0.1281 (t 13.83); xsdd60 train +0.0042 val +0.1201; n train 151 val 74
+C_CIO6_secdd15_secmomQ5,C,CIO6_sector,1,C_CIO6_secdd15_secmomQ5,-0.01500,0.04714,0.210,explored,alpha_dd60 train +0.0061 (t 1.10) val +0.0566 (t 0.32); xsdd60 train +0.0004 val +0.0031; n train 3910 val 889
+C_H16_dd15_alone_spyweak,C,H16,1,C_H16_dd15_alone_spyweak,0.02981,0.04305,2.589,explored,alpha_dd60 train -0.0016 (t 1.30) val +0.0061 (t 0.77); xsdd60 train +0.0015 val +0.0118; n train 2178 val 843
+C_H16_dd15_alone_above200spy,C,H16,1,C_H16_dd15_alone_above200spy,0.00593,0.00722,0.411,explored,alpha_dd60 train -0.0031 (t -0.14) val -0.0218 (t -1.02); xsdd60 train +0.0089 val +0.0084; n train 3117 val 1194
+A_H1_base_d2.5_v2.5_c0.5,A,H1,1,H1_base_d2.5_v2.5_c0.5,0.02517,0.00528,1.425,variant,alpha_dd60 Tr=-0.0006 (t -1.40) Va=-0.0266 (t -1.25); alpha_dd120 Tr=-0.0100 Va=-0.0312; nTr=3032 nVa=1184
+A_H1_d2.0_v2.5_c0.5,A,H1,1,H1_d2.0_v2.5_c0.5,0.02495,0.00659,0.873,variant,alpha_dd60 Tr=0.0029 (t -0.50) Va=-0.0193 (t -1.08); alpha_dd120 Tr=-0.0070 Va=-0.0202; nTr=4778 nVa=1594
+A_H1_d3.5_v2.5_c0.5,A,H1,1,H1_d3.5_v2.5_c0.5,0.02108,-0.01984,1.615,variant,alpha_dd60 Tr=-0.0118 (t -3.09) Va=-0.0579 (t -1.64); alpha_dd120 Tr=-0.0215 Va=-0.0652; nTr=852 nVa=508
+A_H1_d5.0_v2.5_c0.5,A,H1,1,H1_d5.0_v2.5_c0.5,0.03989,-0.06243,1.452,variant,alpha_dd60 Tr=-0.0044 (t -0.32) Va=-0.1140 (t -1.68); alpha_dd120 Tr=-0.0326 Va=-0.1719; nTr=43 nVa=55
+A_H1_d2.5_v1.5_c0.5,A,H1,1,H1_d2.5_v1.5_c0.5,0.02617,-0.00704,1.264,variant,alpha_dd60 Tr=0.0080 (t -0.47) Va=-0.0293 (t -0.87); alpha_dd120 Tr=-0.0033 Va=-0.0226; nTr=5798 nVa=2381
+A_H1_d2.5_v2.0_c0.5,A,H1,1,H1_d2.5_v2.0_c0.5,0.02844,-0.00536,1.613,variant,alpha_dd60 Tr=0.0067 (t -0.90) Va=-0.0313 (t -1.03); alpha_dd120 Tr=-0.0044 Va=-0.0304; nTr=4282 nVa=1737
+A_H1_d2.5_v3.5_c0.5,A,H1,1,H1_d2.5_v3.5_c0.5,0.02197,0.02331,1.280,variant,alpha_dd60 Tr=-0.0110 (t -1.86) Va=-0.0173 (t -1.85); alpha_dd120 Tr=-0.0182 Va=-0.0280; nTr=1753 nVa=561
+A_H1_d2.5_v2.5_cany,A,H1,1,H1_d2.5_v2.5_cany,0.02405,0.00868,2.145,variant,alpha_dd60 Tr=0.0017 (t -0.30) Va=-0.0167 (t -0.26); alpha_dd120 Tr=-0.0080 Va=-0.0144; nTr=5370 nVa=1808
+A_H1_d2.5_v2.5_c0.67,A,H1,1,H1_d2.5_v2.5_c0.67,0.02294,0.00477,1.833,variant,alpha_dd60 Tr=-0.0066 (t -2.38) Va=-0.0292 (t -1.10); alpha_dd120 Tr=-0.0172 Va=-0.0381; nTr=2108 nVa=898
+A_H1_ctrl_d2.5_novol_c0.5,A,H1,1,H1_ctrl_d2.5_novol_c0.5,0.02419,-0.00822,1.003,variant,alpha_dd60 Tr=0.0068 (t 0.05) Va=-0.0291 (t -0.92); alpha_dd120 Tr=-0.0029 Va=-0.0218; nTr=7138 nVa=2945
+A_H1_ctrl_d2.5_LOWvol<1.5_c0.5,A,H1,1,H1_ctrl_d2.5_LOWvol<1.5_c0.5,0.01501,-0.00475,0.773,variant,alpha_dd60 Tr=0.0021 (t 0.69) Va=-0.0251 (t -0.28); alpha_dd120 Tr=-0.0021 Va=-0.0154; nTr=1462 nVa=677
+A_H1_ctrl_d2.5_LOWvol<1.5_cany,A,H1,1,H1_ctrl_d2.5_LOWvol<1.5_cany,0.01524,-0.00452,0.847,variant,alpha_dd60 Tr=0.0028 (t 0.52) Va=-0.0181 (t -1.11); alpha_dd120 Tr=-0.0057 Va=-0.0093; nTr=6294 nVa=2341
+A_H1_base+wash,A,H1,1,H1_base+wash,0.07868,-0.00707,4.428,variant,alpha_dd60 Tr=0.0549 (t 2.29) Va=-0.0562 (t 1.81); alpha_dd120 Tr=0.0379 Va=-0.0703; nTr=648 nVa=325
+A_H1_base+nowash,A,H1,1,H1_base+nowash,0.01299,0.01062,0.458,variant,alpha_dd60 Tr=-0.0132 (t -2.05) Va=-0.0156 (t -1.47); alpha_dd120 Tr=-0.0205 Va=-0.0156; nTr=2466 nVa=892
+A_H1_base+dip15,A,H1,1,H1_base+dip15,0.04756,0.03543,1.663,variant,alpha_dd60 Tr=0.0026 (t -1.36) Va=-0.0223 (t -1.85); alpha_dd120 Tr=-0.0135 Va=-0.0325; nTr=1354 nVa=519
+A_H1_lowvol+wash,A,H1,1,H1_lowvol+wash,0.05167,0.02395,2.388,variant,alpha_dd60 Tr=0.0358 (t 2.22) Va=0.0107 (t 2.12); alpha_dd120 Tr=0.0267 Va=0.0588; nTr=1484 nVa=508
+A_H2_spike_buy_at_spike_s1.8,A,H2,1,H2_spike_buy_at_spike_s1.8,0.02963,0.02543,1.965,variant,alpha_dd60 Tr=0.0052 (t -0.55) Va=-0.0118 (t -0.67); alpha_dd120 Tr=0.0091 Va=-0.0146; nTr=2406 nVa=1098
+A_H2_spike_buy_at_spike_s1.8_lowtoday,A,H2,1,H2_spike_buy_at_spike_s1.8_lowtoday,0.04462,0.05215,1.165,variant,alpha_dd60 Tr=0.0103 (t -0.32) Va=0.0041 (t -0.52); alpha_dd120 Tr=0.0207 Va=-0.0138; nTr=1377 nVa=816
+A_H2_norm_s1.8_r0.75_k5,A,H2,1,H2_norm_s1.8_r0.75_k5,0.02668,0.07911,1.247,variant,alpha_dd60 Tr=0.0020 (t 0.15) Va=0.0274 (t -0.93); alpha_dd120 Tr=0.0225 Va=0.0161; nTr=2244 nVa=1008
+A_H2_norm_s1.8_r0.6_k5,A,H2,1,H2_norm_s1.8_r0.6_k5,0.02429,0.07538,1.538,variant,alpha_dd60 Tr=-0.0018 (t -0.42) Va=0.0211 (t -0.82); alpha_dd120 Tr=0.0190 Va=0.0019; nTr=1988 nVa=937
+A_H2_norm_s1.8_r0.9_k5,A,H2,1,H2_norm_s1.8_r0.9_k5,0.02660,0.07045,1.178,variant,alpha_dd60 Tr=0.0031 (t 0.00) Va=0.0215 (t -0.94); alpha_dd120 Tr=0.0184 Va=0.0182; nTr=2435 nVa=1114
+A_H2_norm_s1.8_r0.75_k3,A,H2,1,H2_norm_s1.8_r0.75_k3,0.03012,0.08080,1.504,variant,alpha_dd60 Tr=0.0046 (t 0.21) Va=0.0294 (t -0.62); alpha_dd120 Tr=0.0227 Va=0.0165; nTr=2326 nVa=1026
+A_H2_norm_s1.8_r0.75_k10,A,H2,1,H2_norm_s1.8_r0.75_k10,0.03401,0.08342,1.408,variant,alpha_dd60 Tr=0.0106 (t 0.17) Va=0.0283 (t -0.29); alpha_dd120 Tr=0.0282 Va=0.0055; nTr=1955 nVa=919
+A_H2_norm_s1.5_r0.75_k5,A,H2,1,H2_norm_s1.5_r0.75_k5,0.02369,0.06347,0.452,variant,alpha_dd60 Tr=0.0027 (t -0.24) Va=0.0242 (t -1.03); alpha_dd120 Tr=0.0194 Va=0.0169; nTr=5350 nVa=1855
+A_H2_norm_s2.2_r0.75_k5,A,H2,1,H2_norm_s2.2_r0.75_k5,0.04143,0.13020,2.672,variant,alpha_dd60 Tr=0.0077 (t 0.08) Va=0.0427 (t -0.63); alpha_dd120 Tr=0.0147 Va=-0.0092; nTr=243 nVa=401
+A_H2_spike_buy_at_spike_s1.5,A,H2,1,H2_spike_buy_at_spike_s1.5,0.03065,0.02469,1.523,variant,alpha_dd60 Tr=0.0106 (t -0.16) Va=-0.0056 (t 0.38); alpha_dd120 Tr=0.0079 Va=0.0030; nTr=6314 nVa=2332
+A_H2_spike_buy_at_spike_s2.2,A,H2,1,H2_spike_buy_at_spike_s2.2,0.05199,0.18515,-0.257,variant,alpha_dd60 Tr=0.0146 (t 0.46) Va=0.1087 (t -3.85); alpha_dd120 Tr=0.0108 Va=0.0438; nTr=242 nVa=400
+A_H2_norm_s1.8_r0.75_k5+wash,A,H2,1,H2_norm_s1.8_r0.75_k5+wash,0.04292,0.13714,3.484,variant,alpha_dd60 Tr=0.0270 (t 1.50) Va=0.0619 (t 3.92); alpha_dd120 Tr=0.0747 Va=0.0258; nTr=1131 nVa=523
+A_H2_spike_s1.8+wash,A,H2,1,H2_spike_s1.8+wash,0.04325,0.03979,2.872,variant,alpha_dd60 Tr=0.0228 (t 1.97) Va=-0.0023 (t 1.44); alpha_dd120 Tr=0.0277 Va=-0.0190; nTr=1346 nVa=688
+A_H3_fbd60,A,H3,1,H3_fbd60,0.03737,0.03015,2.065,variant,alpha_dd60 Tr=0.0127 (t 1.38) Va=-0.0023 (t -1.11); alpha_dd120 Tr=0.0117 Va=0.0024; nTr=14493 nVa=4176
+A_H3_fbd20,A,H3,1,H3_fbd20,0.01698,0.01032,1.095,variant,alpha_dd60 Tr=0.0056 (t 1.35) Va=-0.0043 (t -0.25); alpha_dd120 Tr=0.0009 Va=-0.0030; nTr=31823 nVa=9594
+A_H3_fbd60_dip,A,H3,1,H3_fbd60_dip,0.04295,0.04096,2.356,variant,alpha_dd60 Tr=0.0148 (t 1.21) Va=0.0021 (t -1.12); alpha_dd120 Tr=0.0147 Va=0.0095; nTr=11774 nVa=3390
+A_H3_fbd60_dip15,A,H3,1,H3_fbd60_dip15,0.05517,0.07077,2.931,variant,alpha_dd60 Tr=0.0190 (t 0.76) Va=0.0219 (t -1.32); alpha_dd120 Tr=0.0235 Va=0.0325; nTr=7965 nVa=2153
+A_H3_fbd60_vol1.5,A,H3,1,H3_fbd60_vol1.5,0.04311,0.01722,1.811,variant,alpha_dd60 Tr=0.0186 (t 1.51) Va=-0.0155 (t -1.72); alpha_dd120 Tr=0.0118 Va=-0.0088; nTr=7803 nVa=2179
+A_H3_fbd60_LOWvol<1,A,H3,1,H3_fbd60_LOWvol<1,0.03851,0.05814,2.328,variant,alpha_dd60 Tr=0.0104 (t 1.81) Va=0.0175 (t 0.11); alpha_dd120 Tr=0.0148 Va=0.0212; nTr=6217 nVa=1765
+A_H3_fbd60_wash,A,H3,1,H3_fbd60_wash,0.06572,0.03533,2.370,variant,alpha_dd60 Tr=0.0410 (t 2.93) Va=0.0131 (t 1.25); alpha_dd120 Tr=0.0448 Va=0.0444; nTr=6183 nVa=1397
+A_H3_fbd60_nowash,A,H3,1,H3_fbd60_nowash,0.02674,0.02394,1.294,variant,alpha_dd60 Tr=0.0001 (t 0.68) Va=-0.0117 (t -1.47); alpha_dd120 Tr=-0.0055 Va=-0.0132; nTr=10698 nVa=3185
+A_H3_fbd20_dip_wash,A,H3,1,H3_fbd20_dip_wash,0.06352,0.03330,1.361,variant,alpha_dd60 Tr=0.0380 (t 2.92) Va=0.0118 (t 0.27); alpha_dd120 Tr=0.0414 Va=0.0405; nTr=6654 nVa=1443
+A_H4_L5,A,H4,1,H4_L5,0.01485,0.01425,0.943,variant,alpha_dd60 Tr=0.0028 (t 0.42) Va=-0.0043 (t -0.34); alpha_dd120 Tr=0.0026 Va=-0.0034; nTr=20589 nVa=6634
+A_H4_L5_hivol,A,H4,1,H4_L5_hivol,0.03101,0.02247,2.038,variant,alpha_dd60 Tr=0.0063 (t 0.61) Va=-0.0074 (t -0.14); alpha_dd120 Tr=-0.0009 Va=-0.0104; nTr=5599 nVa=1644
+A_H4_L5_lovol,A,H4,1,H4_L5_lovol,0.01283,0.01396,0.699,variant,alpha_dd60 Tr=0.0027 (t 0.27) Va=-0.0031 (t -0.36); alpha_dd120 Tr=0.0080 Va=0.0007; nTr=13902 nVa=4690
+A_H4_L5_wash,A,H4,1,H4_L5_wash,0.08243,0.10754,3.775,variant,alpha_dd60 Tr=0.0455 (t 3.54) Va=0.0486 (t 1.97); alpha_dd120 Tr=0.0581 Va=0.0477; nTr=2453 nVa=583
+A_H4_L5_nowash,A,H4,1,H4_L5_nowash,0.00982,0.00554,0.126,variant,alpha_dd60 Tr=-0.0008 (t -0.10) Va=-0.0103 (t -0.83); alpha_dd120 Tr=-0.0023 Va=-0.0072; nTr=19287 nVa=6335
+A_H4_L5_hivol_wash,A,H4,1,H4_L5_hivol_wash,0.12009,0.09437,2.860,variant,alpha_dd60 Tr=0.0732 (t 2.37) Va=0.0092 (t 0.87); alpha_dd120 Tr=0.0657 Va=0.0134; nTr=951 nVa=231
+A_H4_L5_lovol_wash,A,H4,1,H4_L5_lovol_wash,0.09080,0.15110,2.281,variant,alpha_dd60 Tr=0.0521 (t 3.34) Va=0.0985 (t 1.29); alpha_dd120 Tr=0.1139 Va=0.0911; nTr=1195 nVa=261
+A_H4_L5_hivol_nowash,A,H4,1,H4_L5_hivol_nowash,0.01905,0.00858,0.839,variant,alpha_dd60 Tr=-0.0036 (t -0.50) Va=-0.0132 (t -0.63); alpha_dd120 Tr=-0.0103 Va=-0.0125; nTr=5016 nVa=1496
+A_H4_L5_lovol_nowash,A,H4,1,H4_L5_lovol_nowash,0.00887,0.00778,0.128,variant,alpha_dd60 Tr=-0.0003 (t -0.20) Va=-0.0080 (t -0.73); alpha_dd120 Tr=0.0016 Va=-0.0029; nTr=13305 nVa=4546
+A_H4_L20,A,H4,1,H4_L20,0.03104,0.02645,1.806,variant,alpha_dd60 Tr=0.0023 (t 0.49) Va=-0.0117 (t -0.63); alpha_dd120 Tr=-0.0034 Va=-0.0146; nTr=9830 nVa=3167
+A_H4_L20_hivol_wash,A,H4,1,H4_L20_hivol_wash,0.16772,0.07351,4.115,variant,alpha_dd60 Tr=0.1008 (t 1.93) Va=-0.0286 (t 1.28); alpha_dd120 Tr=0.0996 Va=-0.0473; nTr=526 nVa=137
+A_H4_L20_lovol_wash,A,H4,1,H4_L20_lovol_wash,0.11651,0.13950,3.858,variant,alpha_dd60 Tr=0.0564 (t 2.52) Va=0.0540 (t 0.77); alpha_dd120 Tr=0.0775 Va=0.0374; nTr=1038 nVa=214
+A_MR_dip_rsi2<5,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5,0.03300,0.03153,2.525,variant,alpha_dd60 Tr=0.0119 (t 1.36) Va=-0.0022 (t -0.17); alpha_dd120 Tr=0.0100 Va=0.0039; nTr=16562 nVa=4853
+A_MR_dip_rsi2<5_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_wash,0.06998,0.03092,3.890,variant,alpha_dd60 Tr=0.0464 (t 3.63) Va=0.0045 (t 4.63); alpha_dd120 Tr=0.0464 Va=0.0360; nTr=6615 nVa=1472
+A_MR_dip_rsi2<5_nowash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_nowash,0.02201,0.02473,1.143,variant,alpha_dd60 Tr=-0.0006 (t 0.27) Va=-0.0105 (t -0.88); alpha_dd120 Tr=-0.0056 Va=-0.0080; nTr=12585 nVa=3971
+A_MR_dip_rsi2<5_closelow<0.25,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_closelow<0.25,0.03974,0.03672,2.915,variant,alpha_dd60 Tr=0.0169 (t 1.73) Va=0.0022 (t -0.02); alpha_dd120 Tr=0.0155 Va=0.0083; nTr=13629 nVa=4022
+A_MR_dip_rsi2<5_closehigh>=0.5,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_closehigh>=0.5,0.04012,0.02235,2.168,variant,alpha_dd60 Tr=0.0177 (t 1.23) Va=-0.0163 (t 0.01); alpha_dd120 Tr=0.0101 Va=-0.0132; nTr=5685 nVa=1565
+A_MR_dip_rsi2<5_nogap>-1%,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_nogap>-1%,0.02495,0.04434,2.784,variant,alpha_dd60 Tr=0.0061 (t 1.37) Va=0.0122 (t -0.46); alpha_dd120 Tr=0.0027 Va=0.0076; nTr=8162 nVa=2411
+A_MR_dip_rsi2<5_gap<=-3%,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_gap<=-3%,0.05204,0.01781,2.557,variant,alpha_dd60 Tr=0.0169 (t -0.46) Va=-0.0209 (t -0.45); alpha_dd120 Tr=0.0216 Va=-0.0097; nTr=4222 nVa=1350
+A_MR_dip_rsi2<5_lowvol<1.5,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_lowvol<1.5,0.03653,0.04825,2.673,variant,alpha_dd60 Tr=0.0135 (t 1.45) Va=0.0101 (t 0.00); alpha_dd120 Tr=0.0164 Va=0.0146; nTr=9884 nVa=2654
+A_MR_dip_rsi2<5_hivol>=2.5,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_hivol>=2.5,0.03884,0.01948,2.313,variant,alpha_dd60 Tr=0.0086 (t -0.36) Va=-0.0203 (t -1.21); alpha_dd120 Tr=0.0001 Va=-0.0256; nTr=4174 nVa=1278
+A_MR_dip_rsi2<5_idiosmall,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_idiosmall,0.04807,0.03376,2.336,variant,alpha_dd60 Tr=0.0265 (t 1.91) Va=0.0062 (t -0.83); alpha_dd120 Tr=0.0266 Va=0.0303; nTr=8752 nVa=2216
+A_MR_dip_rsi2<5_idiobig<-2,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_idiobig<-2,0.02221,0.02203,1.758,variant,alpha_dd60 Tr=-0.0045 (t -0.15) Va=-0.0183 (t -1.05); alpha_dd120 Tr=-0.0150 Va=-0.0220; nTr=5767 nVa=2089
+A_MR_dip_rsi2<5_idiosmall_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_idiosmall_wash,0.07495,0.03770,4.272,variant,alpha_dd60 Tr=0.0516 (t 3.83) Va=0.0172 (t 4.19); alpha_dd120 Tr=0.0524 Va=0.0482; nTr=4578 nVa=1080
+A_MR_dip_bbz<-2_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_bbz<-2_wash,0.06662,0.01210,2.109,variant,alpha_dd60 Tr=0.0456 (t 3.97) Va=-0.0054 (t 1.04); alpha_dd120 Tr=0.0485 Va=0.0323; nTr=6429 nVa=1522
+A_MR_dip_d5<-2.5_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_d5<-2.5_wash,0.06197,-0.00853,4.106,variant,alpha_dd60 Tr=0.0419 (t 2.96) Va=-0.0281 (t 2.39); alpha_dd120 Tr=0.0329 Va=0.0141; nTr=4002 nVa=1294
+A_MR_dip_sma20<-3atr_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_sma20<-3atr_wash,0.07637,0.01412,2.287,variant,alpha_dd60 Tr=0.0462 (t 3.52) Va=-0.0109 (t 1.47); alpha_dd120 Tr=0.0323 Va=0.0279; nTr=3799 nVa=1250
+A_MR_dip_rsi2<5_idiosmall_lowvol_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_idiosmall_lowvol_wash,0.08630,0.09683,2.564,variant,alpha_dd60 Tr=0.0568 (t 3.04) Va=0.0726 (t 2.86); alpha_dd120 Tr=0.0704 Va=0.1012; nTr=2654 nVa=454
+A_MR_dip_rsi2<5_stab_k3,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_stab_k3,0.04020,0.03826,1.573,variant,alpha_dd60 Tr=0.0149 (t 0.42) Va=-0.0062 (t -0.97); alpha_dd120 Tr=0.0146 Va=-0.0123; nTr=8346 nVa=2205
+A_MR_dip_rsi2<5_stab_k3_wash,A,A_MR(mean-reversion x exhaustion),1,MR_dip_rsi2<5_stab_k3_wash,0.07620,0.13612,5.458,variant,alpha_dd60 Tr=0.0582 (t 5.42) Va=0.0804 (t 4.94); alpha_dd120 Tr=0.0620 Va=0.0691; nTr=2139 nVa=399
+A_CL_k0_climaxday,A,H17/A_CL(climax vs stabilisation),1,CL_k0_climaxday,0.02585,0.00204,1.363,variant,alpha_dd60 Tr=0.0040 (t -0.68) Va=-0.0224 (t -1.03); alpha_dd120 Tr=-0.0099 Va=-0.0147; nTr=5147 nVa=1974
+A_CL_k1_held,A,H17/A_CL(climax vs stabilisation),1,CL_k1_held,0.02236,0.00413,0.897,variant,alpha_dd60 Tr=0.0035 (t -1.15) Va=-0.0199 (t -1.08); alpha_dd120 Tr=-0.0093 Va=-0.0251; nTr=3089 nVa=1196
+A_CL_k1_broke,A,H17/A_CL(climax vs stabilisation),1,CL_k1_broke,0.03031,0.03594,0.737,variant,alpha_dd60 Tr=0.0057 (t -0.37) Va=0.0046 (t -1.07); alpha_dd120 Tr=-0.0056 Va=0.0139; nTr=2416 nVa=979
+A_CL_k2_held,A,H17/A_CL(climax vs stabilisation),1,CL_k2_held,0.02243,-0.00560,0.782,variant,alpha_dd60 Tr=0.0058 (t -1.11) Va=-0.0278 (t -0.83); alpha_dd120 Tr=-0.0036 Va=-0.0341; nTr=2643 nVa=961
+A_CL_k2_broke,A,H17/A_CL(climax vs stabilisation),1,CL_k2_broke,0.02914,0.05398,0.386,variant,alpha_dd60 Tr=0.0019 (t -0.20) Va=0.0181 (t -1.43); alpha_dd120 Tr=-0.0130 Va=0.0125; nTr=2695 nVa=1179
+A_CL_k3_held,A,H17/A_CL(climax vs stabilisation),1,CL_k3_held,0.02375,-0.01394,0.546,variant,alpha_dd60 Tr=0.0087 (t -0.56) Va=-0.0306 (t -0.90); alpha_dd120 Tr=-0.0026 Va=-0.0267; nTr=2411 nVa=867
+A_CL_k3_broke,A,H17/A_CL(climax vs stabilisation),1,CL_k3_broke,0.02466,0.04675,0.490,variant,alpha_dd60 Tr=-0.0019 (t -0.75) Va=0.0114 (t -1.46); alpha_dd120 Tr=-0.0155 Va=0.0101; nTr=2875 nVa=1240
+A_CL_k5_held,A,H17/A_CL(climax vs stabilisation),1,CL_k5_held,0.02575,0.00338,0.216,variant,alpha_dd60 Tr=0.0120 (t 0.03) Va=-0.0142 (t -1.01); alpha_dd120 Tr=0.0015 Va=-0.0034; nTr=2078 nVa=727
+A_CL_k5_broke,A,H17/A_CL(climax vs stabilisation),1,CL_k5_broke,0.02705,0.04401,0.642,variant,alpha_dd60 Tr=0.0019 (t -0.11) Va=0.0101 (t -1.86); alpha_dd120 Tr=-0.0104 Va=0.0044; nTr=3172 nVa=1337
+A_CL_k10_held,A,H17/A_CL(climax vs stabilisation),1,CL_k10_held,0.02325,0.00460,0.577,variant,alpha_dd60 Tr=0.0138 (t -0.61) Va=-0.0128 (t -0.61); alpha_dd120 Tr=-0.0006 Va=0.0006; nTr=1634 nVa=492
+A_CL_k10_broke,A,H17/A_CL(climax vs stabilisation),1,CL_k10_broke,0.02790,0.06291,1.637,variant,alpha_dd60 Tr=0.0031 (t -0.26) Va=0.0281 (t -0.89); alpha_dd120 Tr=-0.0028 Va=0.0227; nTr=3543 nVa=1493
+A_CL_k0_climaxday_wash,A,H17/A_CL(climax vs stabilisation),1,CL_k0_climaxday_wash,0.06548,-0.00756,4.646,variant,alpha_dd60 Tr=0.0477 (t 2.20) Va=-0.0399 (t 1.99); alpha_dd120 Tr=0.0351 Va=-0.0227; nTr=1526 nVa=628
+A_CL_k5_held_wash,A,H17/A_CL(climax vs stabilisation),1,CL_k5_held_wash,0.05622,0.01583,0.063,variant,alpha_dd60 Tr=0.0565 (t 0.87) Va=-0.0022 (t 0.48); alpha_dd120 Tr=0.0486 Va=0.0051; nTr=474 nVa=217
+A_MW_all_stocks_wash<0.25,A,H11-context(market washout),1,MW_all_stocks_wash<0.25,0.03956,0.03365,1.635,variant,alpha_dd60 Tr=0.0323 (t 2.46) Va=0.0169 (t 1.36); alpha_dd120 Tr=0.0438 Va=0.0472; nTr=17393 nVa=2874
+A_MW_dip_wash,A,H11-context(market washout),1,MW_dip_wash,0.05181,0.04301,2.804,variant,alpha_dd60 Tr=0.0329 (t 2.62) Va=0.0163 (t 1.90); alpha_dd120 Tr=0.0453 Va=0.0392; nTr=11873 nVa=2338
+A_MW_all_breadth<0.15,A,H11-context(market washout),1,MW_all_breadth<0.15,0.06248,0.03472,1.556,variant,alpha_dd60 Tr=0.0440 (t 3.10) Va=0.0151 (t 0.98); alpha_dd120 Tr=0.0580 Va=0.0421; nTr=8293 nVa=2398
+A_MW_dip_wash_vixterm>1,A,H11-context(market washout),1,MW_dip_wash_vixterm>1,0.05212,0.04310,3.996,variant,alpha_dd60 Tr=0.0322 (t 1.21) Va=0.0164 (t 3.26); alpha_dd120 Tr=0.0595 Va=0.0391; nTr=6810 nVa=2335
+A_FQ_base_b.25_r5_v1.5_i-1,A,A_FQ(sweep F1/F3),1,FQ_base_b.25_r5_v1.5_i-1,0.08630,0.09683,2.564,variant,alpha_dd60 Tr=0.0568 (t 3.04) Va=0.0726 (t 2.86); alpha_dd120 Tr=0.0704 Va=0.1012; nTr=2654 nVa=454
+A_FQ_b0.15,A,A_FQ(sweep F1/F3),1,FQ_b0.15,0.08724,0.11487,3.155,variant,alpha_dd60 Tr=0.0606 (t 4.95) Va=0.0844 (t 3.67); alpha_dd120 Tr=0.0985 Va=0.1099; nTr=1472 nVa=319
+A_FQ_b0.2,A,A_FQ(sweep F1/F3),1,FQ_b0.2,0.08111,0.11445,2.533,variant,alpha_dd60 Tr=0.0517 (t 2.98) Va=0.0860 (t 2.77); alpha_dd120 Tr=0.0860 Va=0.1107; nTr=1975 nVa=348
+A_FQ_b0.3,A,A_FQ(sweep F1/F3),1,FQ_b0.3,0.07901,0.07586,4.100,variant,alpha_dd60 Tr=0.0485 (t 2.28) Va=0.0518 (t 4.28); alpha_dd120 Tr=0.0612 Va=0.0808; nTr=3174 nVa=664
+A_FQ_b0.35,A,A_FQ(sweep F1/F3),1,FQ_b0.35,0.07364,0.07743,3.256,variant,alpha_dd60 Tr=0.0458 (t 2.10) Va=0.0503 (t 3.03); alpha_dd120 Tr=0.0619 Va=0.0633; nTr=3736 nVa=781
+A_FQ_r2,A,A_FQ(sweep F1/F3),1,FQ_r2,0.08492,0.09067,4.119,variant,alpha_dd60 Tr=0.0552 (t 2.53) Va=0.0639 (t 0.83); alpha_dd120 Tr=0.0527 Va=0.1046; nTr=1151 nVa=258
+A_FQ_r10,A,A_FQ(sweep F1/F3),1,FQ_r10,0.07844,0.09232,2.283,variant,alpha_dd60 Tr=0.0512 (t 3.58) Va=0.0658 (t 1.69); alpha_dd120 Tr=0.0656 Va=0.0919; nTr=4362 nVa=729
+A_FQ_r15,A,A_FQ(sweep F1/F3),1,FQ_r15,0.07134,0.09055,3.399,variant,alpha_dd60 Tr=0.0462 (t 3.90) Va=0.0605 (t 2.89); alpha_dd120 Tr=0.0605 Va=0.0827; nTr=5352 nVa=937
+A_FQ_v1.25,A,A_FQ(sweep F1/F3),1,FQ_v1.25,0.08987,0.11607,3.376,variant,alpha_dd60 Tr=0.0595 (t 4.79) Va=0.0919 (t 4.95); alpha_dd120 Tr=0.0717 Va=0.1232; nTr=1664 nVa=257
+A_FQ_v2.0,A,A_FQ(sweep F1/F3),1,FQ_v2.0,0.07880,0.05596,4.782,variant,alpha_dd60 Tr=0.0534 (t 3.64) Va=0.0352 (t 3.28); alpha_dd120 Tr=0.0614 Va=0.0676; nTr=3856 nVa=805
+A_FQ_v99,A,A_FQ(sweep F1/F3),1,FQ_v99,0.07495,0.03770,4.272,variant,alpha_dd60 Tr=0.0516 (t 3.83) Va=0.0172 (t 4.19); alpha_dd120 Tr=0.0524 Va=0.0482; nTr=4578 nVa=1080
+A_FQ_i-0.5,A,A_FQ(sweep F1/F3),1,FQ_i-0.5,0.08429,0.10323,3.274,variant,alpha_dd60 Tr=0.0544 (t 3.86) Va=0.0820 (t 2.98); alpha_dd120 Tr=0.0644 Va=0.1167; nTr=1693 nVa=317
+A_FQ_i-1.5,A,A_FQ(sweep F1/F3),1,FQ_i-1.5,0.08454,0.09987,3.057,variant,alpha_dd60 Tr=0.0558 (t 3.02) Va=0.0682 (t 3.90); alpha_dd120 Tr=0.0687 Va=0.0925; nTr=3228 nVa=542
+A_FQ_i-99,A,A_FQ(sweep F1/F3),1,FQ_i-99,0.08075,0.09383,3.092,finalist A_F1,alpha_dd60 Tr=0.0530 (t 3.47) Va=0.0624 (t 4.37); alpha_dd120 Tr=0.0643 Va=0.0884; nTr=3515 nVa=586
+A_FQ_vixpct>=0.9,A,A_FQ(sweep F1/F3),1,FQ_vixpct>=0.9,0.06418,0.05416,2.342,variant,alpha_dd60 Tr=0.0465 (t 2.84) Va=0.0327 (t 2.82); alpha_dd120 Tr=0.0808 Va=0.0653; nTr=2111 nVa=671
+A_FQ_vixterm>1,A,A_FQ(sweep F1/F3),1,FQ_vixterm>1,0.07606,0.05720,1.188,variant,alpha_dd60 Tr=0.0474 (t 0.86) Va=0.0348 (t 0.73); alpha_dd120 Tr=0.0757 Va=0.0662; nTr=1913 nVa=798
+A_FQ_nowash,A,A_FQ(sweep F1/F3),1,FQ_nowash,0.03604,0.04135,1.928,variant,alpha_dd60 Tr=0.0087 (t 0.32) Va=0.0054 (t -1.03); alpha_dd120 Tr=0.0023 Va=0.0119; nTr=3889 nVa=905
+A_FQ_dip15,A,A_FQ(sweep F1/F3),1,FQ_dip15,0.10524,0.14051,3.009,variant,alpha_dd60 Tr=0.0652 (t 3.20) Va=0.1016 (t 2.72); alpha_dd120 Tr=0.0874 Va=0.1177; nTr=1905 nVa=281
+A_FS_base_k3_b.25_r5,A,A_FS(sweep F2),1,FS_base_k3_b.25_r5,0.07620,0.13612,5.458,finalist A_F2,alpha_dd60 Tr=0.0582 (t 5.42) Va=0.0804 (t 4.94); alpha_dd120 Tr=0.0620 Va=0.0691; nTr=2139 nVa=399
+A_FS_k1,A,A_FS(sweep F2),1,FS_k1,0.06917,0.03773,2.488,variant,alpha_dd60 Tr=0.0430 (t 3.31) Va=0.0031 (t 0.85); alpha_dd120 Tr=0.0535 Va=0.0127; nTr=3910 nVa=833
+A_FS_k2,A,A_FS(sweep F2),1,FS_k2,0.07555,0.03942,5.223,variant,alpha_dd60 Tr=0.0544 (t 3.92) Va=0.0042 (t 3.03); alpha_dd120 Tr=0.0609 Va=-0.0043; nTr=2655 nVa=665
+A_FS_k5,A,A_FS(sweep F2),1,FS_k5,0.06694,0.07092,1.664,variant,alpha_dd60 Tr=0.0516 (t 3.46) Va=0.0318 (t 1.42); alpha_dd120 Tr=0.0744 Va=0.0575; nTr=1648 nVa=473
+A_FS_k7,A,A_FS(sweep F2),1,FS_k7,0.05090,0.14093,2.376,variant,alpha_dd60 Tr=0.0334 (t 1.62) Va=0.0946 (t 1.49); alpha_dd120 Tr=0.0818 Va=0.1289; nTr=1135 nVa=295
+A_FS_b0.15,A,A_FS(sweep F2),1,FS_b0.15,0.08331,0.17412,2.415,variant,alpha_dd60 Tr=0.0659 (t 5.44) Va=0.1217 (t 2.39); alpha_dd120 Tr=0.0892 Va=0.1146; nTr=1154 nVa=275
+A_FS_b0.2,A,A_FS(sweep F2),1,FS_b0.2,0.07737,0.14583,3.838,variant,alpha_dd60 Tr=0.0551 (t 3.46) Va=0.0916 (t 5.18); alpha_dd120 Tr=0.0788 Va=0.0831; nTr=1512 nVa=355
+A_FS_b0.3,A,A_FS(sweep F2),1,FS_b0.3,0.07424,0.09461,5.281,variant,alpha_dd60 Tr=0.0522 (t 5.73) Va=0.0489 (t 5.78); alpha_dd120 Tr=0.0551 Va=0.0593; nTr=2848 nVa=598
+A_FS_b0.35,A,A_FS(sweep F2),1,FS_b0.35,0.07128,0.05453,7.133,variant,alpha_dd60 Tr=0.0486 (t 4.40) Va=0.0174 (t 4.10); alpha_dd120 Tr=0.0536 Va=0.0171; nTr=3393 nVa=765
+A_FS_r2,A,A_FS(sweep F2),1,FS_r2,0.08155,0.11016,7.386,variant,alpha_dd60 Tr=0.0636 (t 5.29) Va=0.0698 (t 1.73); alpha_dd120 Tr=0.0444 Va=0.0976; nTr=1141 nVa=183
+A_FS_r10,A,A_FS(sweep F2),1,FS_r10,0.06773,0.13821,6.894,variant,alpha_dd60 Tr=0.0486 (t 4.55) Va=0.0800 (t 5.86); alpha_dd120 Tr=0.0575 Va=0.0662; nTr=3304 nVa=647
+A_FS_r15,A,A_FS(sweep F2),1,FS_r15,0.06282,0.14131,5.309,variant,alpha_dd60 Tr=0.0449 (t 3.56) Va=0.0820 (t 5.87); alpha_dd120 Tr=0.0569 Va=0.0659; nTr=4132 nVa=828
+A_FS_vixpct>=0.9,A,A_FS(sweep F2),1,FS_vixpct>=0.9,0.06115,0.05862,0.446,variant,alpha_dd60 Tr=0.0433 (t 2.48) Va=0.0189 (t -0.57); alpha_dd120 Tr=0.0651 Va=0.0148; nTr=2015 nVa=661
+A_FS_vixterm>1,A,A_FS(sweep F2),1,FS_vixterm>1,0.08094,0.06241,1.305,variant,alpha_dd60 Tr=0.0520 (t 1.33) Va=0.0240 (t 0.61); alpha_dd120 Tr=0.0715 Va=0.0210; nTr=1739 nVa=650
+A_FS_nowash,A,A_FS(sweep F2),1,FS_nowash,0.02944,0.02147,1.053,variant,alpha_dd60 Tr=0.0016 (t -0.90) Va=-0.0210 (t -1.12); alpha_dd120 Tr=0.0007 Va=-0.0251; nTr=6602 nVa=1906
+A_FS_lowvol<1.5,A,A_FS(sweep F2),1,FS_lowvol<1.5,0.07890,0.11102,2.356,variant,alpha_dd60 Tr=0.0620 (t 4.45) Va=0.0505 (t 1.33); alpha_dd120 Tr=0.1010 Va=0.0466; nTr=779 nVa=113
+A_FS_idiosmall,A,A_FS(sweep F2),1,FS_idiosmall,0.07630,0.13788,5.346,variant,alpha_dd60 Tr=0.0566 (t 5.16) Va=0.0813 (t 4.00); alpha_dd120 Tr=0.0621 Va=0.0697; nTr=1899 nVa=370
+A_FS_k3_now_not_low_rsi2_any,A,A_FS(sweep F2),1,FS_k3_now_not_low_rsi2_any,0.07762,0.13967,6.185,variant,alpha_dd60 Tr=0.0573 (t 4.57) Va=0.0820 (t 4.74); alpha_dd120 Tr=0.0719 Va=0.0741; nTr=1725 nVa=343
+A_MODEL_ridge_top20pct,A,A_MODEL(capitulation model),1,MODEL_ridge_top20pct,0.07620,0.07484,2.428,variant,alpha_dd60 Tr=0.0496 (t 2.33) Va=0.0315 (t 1.88); alpha_dd120 Tr=0.0661 Va=0.0403; nTr=6003 nVa=1499
+A_MODEL_ridge_top10pct,A,A_MODEL(capitulation model),1,MODEL_ridge_top10pct,0.10673,0.16222,2.419,variant,alpha_dd60 Tr=0.0693 (t 2.83) Va=0.0897 (t 0.67); alpha_dd120 Tr=0.1128 Va=0.0590; nTr=3237 nVa=854
+A_MODEL_ridge_top20pct_nowash,A,A_MODEL(capitulation model),1,MODEL_ridge_top20pct_nowash,0.10792,0.21765,2.608,variant,alpha_dd60 Tr=0.0650 (t 2.20) Va=0.0694 (t 1.96); alpha_dd120 Tr=0.2160 Va=-0.0120; nTr=700 nVa=126
+A_MODEL_logit_top20pct,A,A_MODEL(capitulation model),1,MODEL_logit_top20pct,0.02304,-0.01345,0.308,variant,alpha_dd60 Tr=0.0202 (t 1.73) Va=-0.0225 (t -0.69); alpha_dd120 Tr=0.0143 Va=-0.0027; nTr=7575 nVa=2414
+A_MODEL_logit_top10pct,A,A_MODEL(capitulation model),1,MODEL_logit_top10pct,0.03021,-0.02164,0.069,variant,alpha_dd60 Tr=0.0283 (t 2.69) Va=-0.0279 (t -1.44); alpha_dd120 Tr=0.0238 Va=0.0042; nTr=4369 nVa=1485
+A_MODEL_logit_top20pct_nowash,A,A_MODEL(capitulation model),1,MODEL_logit_top20pct_nowash,0.00821,-0.02389,-0.311,variant,alpha_dd60 Tr=0.0015 (t 0.53) Va=-0.0325 (t -1.19); alpha_dd120 Tr=-0.0081 Va=-0.0272; nTr=3919 nVa=1548
+A_MODEL_candidate_universe,A,A_MODEL(capitulation model),1,MODEL_candidate_universe,0.03010,0.03311,2.254,variant,alpha_dd60 Tr=0.0109 (t 1.35) Va=0.0000 (t -0.34); alpha_dd120 Tr=0.0104 Va=0.0056; nTr=21667 nVa=6453
+A_F3_quiet_oversold_vixpanic,A,A_FQ(sweep F1/F3),1,A_F3_quiet_oversold_vixpanic,0.05893,0.05258,2.819,finalist A_F3,alpha_dd60 Tr=0.0406 (t 2.80) Va=0.0241 (t 1.08); alpha_dd120 Tr=0.0700 Va=0.0507; nTr=2934 nVa=911
+C_EPISODE_quintiles,C,H9/CIO5/CIO6 (episode study),32,none (descriptive),nan,nan,nan,rejected,"8 rankers x 4 causal episode sets (SPY -10/-15/-20% triggers, sector ETF -15%); Q5-Q1 same-date spreads; results/C/episodes_summary.csv"
+C_ETF_sector_rotation,C,H9/CIO6 ETF (no survivorship),12,none,nan,nan,nan,rejected,"9 SPDRs, 3 rankers (decline RS, 12m momentum, 1m return) x 4 date sets; top3-bottom3; results/C/etf_rotation_summary.csv"
+D_H11_regime_breakdown,D,H11,85,breadth_ad_10<-0.2 / spy 1-60d below 200d,0.03100,0.03000,2.800,descriptive,"16 market-state variables x ~5 fixed buckets (+sector_a50), vehicles V1 decline15, V2 rsi2<10&dd60<-10%, V3 confirmed reversal, V0 every day, champion. Numbers = V1 alpha_dd in ad10<-0.2 bucket. Regime effects on alpha_dd are ~all market timing (alpha_dd_xspy ~0) and partly a same-calendar-year benchmark artefact (bias sim +1.5..+4.0% at 60d for SPY-down states). results/D/stock_breakdown.csv"
+D_H12_credit_term_breakdown,D,H12,30,none,-0.02000,0.00200,0.600,rejected,"baa10y level/chg20/off-63d-high, credit_state, vix_term buckets, term_state, t10y2y. 'Stress resolving' states (credit peaked, contango after inversion) did NOT beat 'stress ongoing' states; signs flip Train vs Val. Numbers = V1 alpha_dd in credit_peaked state. results/D/stock_breakdown.csv"
+D_H12_filters,D,H12,5,G15_washout_and_term_contango,0.05200,0.09200,2.300,rejected,"G12 credit peaked, G13 contango after inversion, G14 washout&credit not widening, G15 washout&vix_term<1, G16 vixpct>80&credit peaked. G14 flips negative in Val; G15 has 4 Val days; none adds robustly to the plain washout. Numbers V1 alpha_dd for G15."
+D_H11_light_GREEN,D,H11,21,GREEN: breadth_ad_10<-0.20 and not RED,0.04400,0.03300,2.284,finalist,"Candidates G01-G10 (+5-point ad_thr sweep -0.10..-0.30, monotone). Numbers = V2 alpha_dd 60d. V1: +3.9/+3.0 (t 2.1/2.8). alpha_fair (unbiased market part) V2 +4.6/+3.6. Survivorship-free SPY 60d vs all-days mean +3.2% (t3.4, 35 episodes)/+8.2% (t2.9, 7 episodes); all 9 sector SPDRs positive both splits. Edge is market timing: stock-vs-market part ~0."
+D_H11_light_RED,D,H11,15,RED: spy_days_below_200>60,-0.02600,nan,nan,unvalidated,"Candidates R01-R09 (+6-point red_days sweep 20..120, NOT monotone: flips positive beyond 80 days). Train only (~4 episodes: 2002-03, 2008, 2008-09); zero RED days in Validation. Numbers = V2 alpha_dd 60d. V1 alpha_dd -6.4% (t-1.8); SPY 60d -3.3% (t-0.7). Treat as caution flag, not a rule, until Test (2022) checks it."
+D_mkt_deploy_GREEN,D,H11,1,buy SPY/sector ETFs on GREEN days,0.03200,0.08200,2.927,finalist,"Survivorship-free: SPY fwd 60d minus all-days mean of split, NW t lags=60. QQQ +4.1/+11.2, IWM +3.0/+9.5, sector avg +3.4/+8.1."
+B_etf_quiet_decline_check,B,H5,5,ETF_quiet_halfscale,0.03270,0.06190,nan,robustness,ETF (no survivorship) check of quiet decline on SPY/QQQ/IWM/9 SPDRs; alpha_dd60 Tr +0.0140 (n114) Va +0.0236 (n31) vs loud-selling -0.0079 Va; see results/B/etf_check.csv
+E_H13_gbm,E,H13,27,"E_top5d_lgb_nosize (LightGBM 300 trees/15 leaves, no size feature; daily top 5% of candidates)",0.02950,0.02570,0.551,finalist F1,"21 model configs in purged walk-forward 2009-16 (19 lgb/ridge incl. 5 no-size reruns) + 6 signal constructions on lgb_nosize (top10d,top5d,thr90/95/97.5/99). Same-date same-depth alpha_60 Val +2.35% t2.37. dvol_rank (size) excluded: survivorship. Train numbers are walk-forward OOS 2009-16 only."
+E_H19_knn,E,H19,3,knn200 (15 a-priori features),0.02250,nan,nan,rejected,k=50/200/1000 nearest past analogs; walk-forward IC 0.018/0.031/0.044 vs 0.076 for boosting; train value = top-decile y60 mean in WF; not taken to Validation (dominated)
+E_H14_cluster,E,H14,10,full_k4 cluster 0 = market-wide selloff type,0.02100,0.01660,0.605,rejected,"k-means k=3,4,5,6,8 x 2 descriptor sets; stock-only clusters reverse sign 2001-08 vs 2009-16; market-context clusters stable but beta-adjusted alpha ~0; idiosyncratic high-volume shock type negative in Train (-1.4%) and Val (-0.9%). 12 cluster masks scored."
+E_H18_weekly,E,H18,24,weekly RSI14<30 + daily rsi_2<10,0.08070,0.06600,0.756,rejected,4 setups x 6 triggers; weekly setups lift mean alpha_dd but monthly t <1 (crash-month clustered); breakout trigger (brk_hi10) worst in every setup.
+E_H13_rules,E,H13,10,R2 winner pullback: candidate & rally_252low>1.0,0.01890,0.03960,1.017,"finalist F2 (caveat: alpha vs same-stock random entry is NEGATIVE, -4.3% Train)","rules distilled from surrogate trees: washout breadth (R1 x3), washout laggard/resilient (R3 x2), crash ret120<=-50 (R4), winner pullback rally 0.8/1.0/1.2/1.5 (R2). Only R2 sweep monotonic and positive in both; washout timing rules zero same-date alpha."
+G_check1_GREEN_and_E_F1,G,overlooked: light + selection,1,GREEN_and_E_F1,0.04254,0.07773,5.809,check,alpha_sd60 Tr=0.0130 Va=0.0246; vs GREEN_V2 alpha_dd Tr=0.0422 Va=0.0118
+G_check1_GREEN_and_B_F1,G,overlooked: light + selection,1,GREEN_and_B_F1,0.07054,0.07737,2.493,check,alpha_sd60 Tr=0.0103 Va=0.0078; vs GREEN_V2 alpha_dd Tr=0.0422 Va=0.0118
+G_check1_GREEN_and_A_F2,G,overlooked: light + selection,1,GREEN_and_A_F2,0.03610,0.12014,3.298,check,alpha_sd60 Tr=0.0077 Va=0.0244; vs GREEN_V2 alpha_dd Tr=0.0422 Va=0.0118
+G_check2_types_by_regime,G,overlooked: bottom types by regime,7,descriptive,nan,nan,nan,descriptive,results/G/over_2_types_by_regime.csv
+G_check3_dca_vs_lump_GREEN,G,overlooked: DCA vs lump sum on GREEN (SPY),4,lump,nan,nan,nan,descriptive,"dca5/10/20, wait10 vs lump; results/G/over_3_*.csv"
+G_check4_graded_light,G,overlooked: graded breadth_ad_10 buckets (SPY),6,descriptive,nan,nan,nan,descriptive,results/G/over_4_graded_light.csv
+G_mt_sweep_recreations,G,multiple testing: 1-D sweeps of finalists re-created for the bootstrap universe,30,n/a,nan,nan,nan,mt-universe,re-creations of A/B/C/D/E/F sweeps for Romano-Wolf StepM; results/G/mt_stepm.csv
+G_test_prereg_set,G,Alpha Detective single Test run of 16 preregistered finalist tests,16,see verdicts,nan,nan,nan,test-run,G_preregistration.md; results/G/test_verdicts.csv; Holm K=16

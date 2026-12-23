@@ -173,3 +173,125 @@ def test_forward_estimate_smoke():
         assert key in est
     txt = FW.render_text(est)
     assert tkr in txt
+
+
+# ------------------------------------------- candidate days / calendar split -
+
+def test_candidate_days_use_no_future_data():
+    # truncating the series must never change an earlier day's candidate flag
+    rng = np.random.default_rng(7)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.012, 900)))
+    df = _ohlc_from_close(close)
+    ct, cb = FL.candidate_days(df, 10)
+    bt, bb = FL.prior_extreme_ratio(df, 10)
+    for cut in (11, 50, 333, 899):
+        ct2, cb2 = FL.candidate_days(df.iloc[:cut], 10)
+        bt2, bb2 = FL.prior_extreme_ratio(df.iloc[:cut], 10)
+        assert (ct2 == ct[:cut]).all() and (cb2 == cb[:cut]).all()
+        assert np.allclose(bt2[10:], bt[10:cut]) and np.allclose(bb2[10:], bb[10:cut])
+    # the definition: strictly above (below) every one of the previous 10 closes
+    t = int(np.where(ct)[0][5])
+    assert close[t] > close[t - 10:t].max()
+    assert not ct[:10].any() and not cb[:10].any()
+
+
+def test_every_top_and_bottom_is_a_candidate():
+    rng = np.random.default_rng(8)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.012, 2500)))
+    df = _ohlc_from_close(close)
+    it, ib, _ = FL.label_tops_bottoms(df, window=10)
+    ct, cb = FL.candidate_days(df, 10)
+    assert (it == 1).sum() > 0 and (ib == 1).sum() > 0
+    assert ct[it == 1].all() and cb[ib == 1].all()
+
+
+def _fake_sample(start, n, rng):
+    from atrade import forward_backtest as B  # noqa: F401
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.012, n)))
+    df = _ohlc_from_close(close)
+    df.index = pd.bdate_range(start, periods=n)
+    state = np.sign(df["Close"].diff(50).fillna(0).to_numpy())
+    it, ib, last = FL.label_tops_bottoms(df)
+    cont, lastc = FL.label_continuation(df, state)
+    ct, cb = FL.candidate_days(df, 10)
+    bt, bb = FL.prior_extreme_ratio(df, 10)
+    # feature 0 = the day number, so each stacked row can be traced back to its date
+    feats = pd.DataFrame({"day": np.arange(n, dtype=float)}, index=df.index)
+    cfeats = pd.DataFrame({"day": np.arange(n, dtype=float),
+                           "counter_x": np.zeros(n)}, index=df.index)
+    return {"ticker": "X", "index": df.index, "feats": feats, "cont_feats": cfeats,
+            "is_top": it, "is_bottom": ib, "cont": cont, "cand_top": ct, "cand_bottom": cb,
+            "base_top": bt, "base_bottom": bb, "last_tb": last, "last_c": lastc, "n": n}
+
+
+def test_calendar_split_purges_rows_whose_label_crosses_the_cut():
+    from atrade import forward_backtest as B
+    rng = np.random.default_rng(9)
+    # one long-history stock and one listed late: same calendar cut for both
+    samples = [_fake_sample("2000-01-03", 5000, rng), _fake_sample("2012-06-01", 2500, rng)]
+    cut = pd.Timestamp("2016-01-04")
+    tr, te, fc, cc = B._stack(samples, cut)
+    _, purge_tb, purge_c = B._purges({})
+    assert purge_tb == 40 and purge_c == 20
+    for key, purge in (("top", purge_tb), ("bot", purge_tb), ("cont", purge_c)):
+        assert len(tr[f"y{key}"]) and len(te[f"y{key}"])
+    # rebuild, per stock, the date of each training / test row via the 'day' feature
+    for sm in samples:
+        idx = sm["index"]
+        k = int(np.searchsorted(idx.values, np.datetime64(cut)))
+        one_tr, one_te, _, _ = B._stack([sm], cut)
+        for key, purge in (("top", purge_tb), ("bot", purge_tb), ("cont", purge_c)):
+            days_tr = one_tr[f"X{key}"][:, 0].astype(int) if len(one_tr[f"y{key}"]) else np.array([], int)
+            days_te = one_te[f"X{key}"][:, 0].astype(int) if len(one_te[f"y{key}"]) else np.array([], int)
+            # every training label window (t+1 .. t+purge) ends strictly before the cut
+            if days_tr.size:
+                assert (days_tr + purge < k).all()
+                assert (idx[days_tr + purge] < cut).all()
+            # every test row is on or after the cut
+            if days_te.size:
+                assert (idx[days_te] >= cut).all()
+            # tops / bottoms only on candidate days
+            if key in ("top", "bot") and days_tr.size:
+                cand = sm["cand_top"] if key == "top" else sm["cand_bottom"]
+                assert cand[days_tr].all() and cand[days_te].all()
+
+
+def test_final_fit_stack_uses_all_known_rows():
+    from atrade import forward_backtest as B
+    rng = np.random.default_rng(10)
+    sm = _fake_sample("2000-01-03", 3000, rng)
+    sm["feats_full"], sm["cont_feats_full"] = sm["feats"], sm["cont_feats"]
+    tr, te, _, _ = B._stack([sm], None, use_full=True)
+    known = np.isfinite(sm["is_top"]) & sm["cand_top"]
+    known[sm["last_tb"] + 1:] = False
+    assert len(tr["ytop"]) == int(known.sum())
+    assert len(te["ytop"]) == 0
+
+
+def test_auc_and_baseline_eval():
+    from atrade import forward_backtest as B
+    y = np.array([0, 0, 1, 1, 0, 1, 0, 0, 0, 0], float)
+    assert B._auc(np.arange(10, dtype=float), (np.arange(10) >= 5).astype(float)) == 1.0
+    assert B._auc(np.ones(10), y) == 0.5             # ties -> no skill
+    mdl = {"intercept": 0.0, "coef": [1.0]}
+    ev = B._eval_binary(mdl, y[:, None] * 2 - 1, y, baseline=-y)
+    assert ev["auc"] == 1.0 and ev["baseline_auc"] == 0.0
+    assert ev["rows"][0]["lift"] > 1 and "baseline_lift" in ev["rows"][0]
+
+
+@pytest.mark.skipif(S._close("SPY") is None, reason="price files not present")
+def test_forward_estimate_zero_off_candidate_day():
+    from atrade import forward as FW
+    from atrade import data as Dm
+    raw = Dm.repo_prices("JPM")
+    if raw is None:
+        pytest.skip("no offline prices for test ticker")
+    # end the history on a day that is NOT a fresh 10-day high
+    ct, cb = FL.candidate_days(raw, 10)
+    end = int(np.where(~ct[:-5])[0][-1])
+    est = FW.forward_estimate("JPM", prices=raw.iloc[:end + 1])
+    if est["models_available"]["top"]:
+        ct2, _ = FL.candidate_days(est["df"], 10)
+        if not ct2[-1]:
+            assert est["top"]["prob"] == 0.0 and not est["top"]["candidate"]
+            assert "cannot be a top" in est["top"]["note"]

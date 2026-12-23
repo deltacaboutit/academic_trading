@@ -1,0 +1,18 @@
+stocks with usable history: 506
+  stocks with data on 2002-01-02..: 365
+  stocks with data on 2005-01-02..: 383
+  stocks with data on 2008-01-02..: 409
+  stocks with data on 2010-01-02..: 418
+  stocks with data on 2015-01-02..: 457
+  stocks with data on 2020-01-02..: 486
+  stocks with data on 2025-01-02..: 505
+stocks starting after 2005-01-01: 123
+max drawdown (close, from running peak) <= -50%: 442 stocks
+max drawdown (close, from running peak) <= -70%: 226 stocks
+max drawdown (close, from running peak) <= -80%: 134 stocks
+max drawdown (close, from running peak) <= -90%: 57 stocks
+of the 442 stocks that fell >=50%: regained the pre-fall peak later: 406 (92%); none went to zero/delisted (by construction)
+stocks that fell >=50% during 2008-09: 320
+panel rows with dd_252 <= -50%: 2.45% (68,654 rows); mean fwd_ret_120 there 0.363 vs all rows 0.084
+panel rows with dd_252 <= -30%: 10.21%; mean fwd_ret_120 0.189
+VIX file vs FRED VIXCLS: 6296 common days, max abs diff 2.61, days with |diff|>0.05: 9

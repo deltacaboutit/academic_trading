@@ -1,0 +1,20 @@
+test,mask,kind,primary,value,t,p_one_sided,primary_pass_t2,enough_evidence,n,n_months,n_episodes,secondary,secondary_all,verdict,holm_pass,holm_K
+D1_GREEN_ETF,GREEN days,timing (ETF),SPY_60_vs_all_days,0.02194,1.63649,0.05087,False,True,72.00000,,14.00000,QQQ_diff60>0=Y; IWM_diff60>0=Y; SECT_diff60>0=Y; same_sign_120d=Y,True,Weak,False,16
+D2_V1_GREEN,D_V1_GREEN,timing,alpha_dd_60,0.05459,2.02867,0.02125,True,True,1104.00000,19.00000,13.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y; alpha_dd>D_V1_YELLOW=Y,True,Survives,False,16
+D2_V2_GREEN,D_V2_GREEN,timing,alpha_dd_60,0.03790,2.42894,0.00757,True,True,3848.00000,19.00000,13.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y; alpha_dd>D_V2_YELLOW=Y,True,Survives,False,16
+D3_RED,D_V1_RED,caution,alpha_dd_60,-0.02121,-0.57243,0.28351,False,False,197.00000,3.00000,2.00000,same_sign_120d=N; V2_RED_alpha_dd<0=N; SPY_RED_diff60<0=Y,False,Weak,False,16
+A_F1,A_F1,timing,alpha_dd_60,0.04407,1.97998,0.02385,False,True,1884.00000,14.00000,8.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y; alpha_dd>A_CMP_dip_washout_all=N,False,Weak,False,16
+A_F2,A_F2,timing,alpha_dd_60,0.09045,4.32457,0.00001,True,True,740.00000,13.00000,8.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y; alpha_sd>0=Y,True,Survives,True,16
+A_F3,A_F3,timing,alpha_dd_60,0.03605,0.07521,0.47002,False,True,2125.00000,25.00000,11.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y,True,Weak,False,16
+B_F1,B_F1,selection,alpha_sd_60,0.00893,0.82358,0.20509,False,True,1765.00000,60.00000,2.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y; alpha_sd>B_REF_loudselling=Y,True,Weak,False,16
+C_F1,C_F1,selection,alpha_sd_60,0.01590,1.85473,0.03182,False,False,1900.00000,16.00000,3.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y; alpha_dd>C_REF_spydd10_any=Y,True,Weak,False,16
+C_F2,C_F2,selection,alpha_sd_60,0.00534,1.78265,0.03732,False,True,2415.00000,49.00000,4.00000,same_sign_120d=Y; alpha_dd>0=N; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y,False,Weak,False,16
+C_F3,C_F3,timing,alpha_dd_60,0.02585,-0.57627,0.71778,False,True,609.00000,19.00000,8.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y; alpha_dd>C_REF_spydd10_any=Y,True,Rejected,False,16
+E_F1,E_F1,selection,alpha_sd_60,0.03512,2.60138,0.00464,True,True,2194.00000,61.00000,1.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y,True,Survives,False,16
+E_F2,E_F2,selection,alpha_sd_60,0.09736,3.09263,0.00099,True,True,943.00000,61.00000,1.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y,True,Survives,True,16
+F_WINNER_BROAD,F_WINNER_BROAD,selection,alpha_sd_60,0.04910,3.01322,0.00129,True,True,1353.00000,61.00000,3.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y; alpha_dd>F_CTRL_rs70_drop3=Y; alpha_sd>F_CTRL_rs70_drop3=Y,True,Survives,True,16
+F_PANIC_W5,F_PANIC_W5,timing,alpha_dd_60,0.03484,0.25304,0.40012,False,True,673.00000,29.00000,16.00000,same_sign_120d=Y; spy_fair_60>0=Y; alpha_dd_ex_dd50>0=Y,True,Weak,False,16
+F_GAP_WAIT,F_GAP_WAIT,wait,alpha_dd_60,-0.02235,-1.49739,0.06715,False,True,910.00000,61.00000,4.00000,same_sign_120d=Y; alpha_sd<0=Y; alpha_dd_ex_dd50<0=Y,True,Weak,False,16
+B_CONFIRMATION_PENALTY,B_H17 models,claim,"mean of monthly-mean alpha_dd_60 of C_STRUCT,D_SMA50,D_BRK50 < 0",-0.00926,,,True,True,,,,early_mean=-0.0024; each_confirmed<early_mean=Y,True,Survives,False,16
+B_F2 (B family member),B_F2,selection,alpha_sd_60,0.00766,1.06244,0.14402,False,True,1598.00000,60.00000,2.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=Y; alpha_sd_liquid>0=Y; alpha_sd>B_REF_loudselling=Y,True,Weak,False,16
+B_F3 (B family member),B_F3,selection,alpha_sd_60,0.00335,0.81233,0.20830,False,True,3262.00000,61.00000,1.00000,same_sign_120d=Y; alpha_dd>0=Y; alpha_sd_listed2002>0=N; alpha_sd_liquid>0=Y; alpha_sd>B_REF_loudselling=Y,False,Weak,False,16

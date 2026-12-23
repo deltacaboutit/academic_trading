@@ -33,13 +33,28 @@ books plus PatternFinder. The engine lives in `atrade/`, one file per "Framework
 
 ## Research findings
 
+- **Accuracy review + raw-return timing study (Dec 2026) → `research/`.**
+  `research/ACCURACY_REVIEW.md` lists the engine's accuracy issues and what was fixed.
+  `research/raw_return_timing/FINDINGS.md`: no long-only cash or bond-rotation timing
+  rule beat buy-and-hold on raw return out of sample (Reality Check p ≈ 0.8–0.9);
+  leverage beat it only through the leverage itself. Nothing there is wired in.
+- **Research team first assignment (Dec 2026) → `research/team/COMMITTEE_REPORT.md`.**
+  Ten agent audits + independent validation. Shipped champion (all rules vote, book weights;
+  `only_passed_rules`/`use_tuned_weights` are False) long/flat made +0.5%/yr vs +13.8% equal-weight
+  buy-and-hold in Test 2021-07→2026-11; its back-test scores Sells as shorts (`validation.py:556`).
+  Shared evaluator: `research/team/scripts/baseline.py`. Champion unchanged; roadmap in the report.
+- **Forward indicators have little real skill.** Scored honestly (only on fresh
+  10-day highs/lows, one calendar cut with a purge), top AUC ≈ 0.53 and bottom
+  ≈ 0.51 vs a trivial baseline of ≈ 0.51; the old 0.87–0.90 was mostly the label's
+  own definition. See README §2a.
+
 - **Framework 6 (sentiment) tuning study → `results/sentiment_tuning/FINDINGS.md`.**
   Tuned the Squeeze Play II-A entry threshold, exit threshold and long/short
   price-trigger days (`sp2a_entry`, `sp2a_exit`, `sp2a_trig_long`, `sp2a_trig_short`
   in config.py) on long-history market-wide sentiment (VIX and the Cboe equity
   put/call ratio). **No setting beat buy-and-hold in or out of sample.** The
-  extended system this produced is off by default (`sp2a_extended_enable`) and,
-  when on, is back-tested only (does not vote). Full tables are in that folder.
+  extended system this produced is back-tested only and **never votes**
+  (`sp2a_extended_enable` no longer changes that). Full tables are in that folder.
 - **Other volatility indices** (`results/sentiment_tuning/alt_indices_scan.csv`,
   summarised in FINDINGS.md): the same sweep on VXN, VXO, VXV, VXD, RVX, VVIX, OVX,
   GVZ, the VXN−VIX spread and the VXV/VIX term structure — none beats buy-and-hold.
@@ -71,3 +86,10 @@ books plus PatternFinder. The engine lives in `atrade/`, one file per "Framework
   Surfaced in the app on the Rating tab as an
   **information-only "Market stress / capitulation" card (no vote in the rating**,
   same status as GEX), computed by `atrade/regime.py` from price_data + the VIX.
+- **Buy-timing program (Dec 2026) → `research/buy_timing/ALPHA_DISCOVERY_REPORT.md`.** Long-only "when to buy"
+  study: six teams (A–F) + an independent Alpha Detective (G) with ONE preregistered sealed Test run
+  (`G_preregistration.md`, `test_log.csv`). Only a MARKET-timing effect survived: after a broad selling washout
+  (`breadth_ad_10 < -0.20`, "GREEN") SPY/sector ETFs beat an average day over 60 days in all 3 periods (modest;
+  Test SPY t 1.6). No stock-picking finalist survived survivorship checks (universe = today's S&P 500); waiting
+  for price confirmation cost ~1–3%. Shipped as an information-only Rating-tab card (`regime.market_washout()`,
+  no vote). Research yardstick lesson: split results into same-date stock picking (`alpha_sd`) and fund-level timing.

@@ -1,0 +1,141 @@
+
+=== 1. Re-entry lag after major lows (SPY) ===
+ major low  SMA200: days to re-enter  SMA200: SPY gain missed  Faber 10m: days to re-enter  Faber 10m: SPY gain missed  SMA200 + capit. re-entry: days to re-enter  SMA200 + capit. re-entry: SPY gain missed
+2003-03-11                         8                      8.1                           35                        14.6                                           8                                        8.1
+2009-03-09                        57                     40.1                           79                        37.3                                           0                                        0.0
+2011-10-03                        18                     17.0                           82                        21.3                                           0                                        0.0
+2016-02-11                        20                     10.7                           33                        13.7                                           0                                        0.0
+2018-12-24                        27                     16.5                            0                         0.0                                           0                                        0.0
+2020-03-23                        44                     36.1                           47                        37.0                                           0                                        0.0
+2022-10-12                        34                     14.3                           34                        14.3                                           0                                        0.0
+2025-04-08                        23                     18.2                           36                        19.4                                           0                                        0.0
+
+=== 2. Exposure on SPY's best / worst days, OOS (Validation + Final test) ===
+                                                 rule  exposure on best 10  exposure on worst 10  exposure on best 20  exposure on worst 20  exposure on best 50  exposure on worst 50
+                                   SMA200 (benchmark)                 0.00                  0.20                 0.00                  0.25                 0.12                  0.42
+                              Faber 8m (chosen, cash)                 0.00                  0.20                 0.00                  0.30                 0.18                  0.44
+             Faber10 + capit. re-entry (chosen, cash)                 1.00                  0.90                 0.90                  0.90                 0.90                  0.92
+SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)                 1.00                  0.90                 0.95                  0.80                 0.86                  0.82
+              VolTarget lb20 x1.2 cap1 (chosen, cash)                 0.55                  0.65                 0.63                  0.73                 0.74                  0.81
+                    Faber 8m ->IEF (chosen, rotation)                 0.00                  0.20                 0.00                  0.30                 0.18                  0.44
+          VolTarget lb20 x1.2 cap2 (chosen, leverage)                 0.55                  0.69                 0.64                  0.86                 0.83                  1.04
+                            Constant 1.5x (reference)                 1.50                  1.50                 1.50                  1.50                 1.50                  1.50
+{'B&H CAGR minus best 10 days': 7.61, 'B&H CAGR minus best 20 days': 4.0, 'B&H CAGR minus best 50 days': -3.82, 'B&H CAGR': 15.07}
+
+=== 3. Excess return over B&H by calendar year (%, compounded) ===
+      SMA200 (benchmark)  Faber 8m (chosen, cash)  Faber10 + capit. re-entry (chosen, cash)  SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)  VolTarget lb20 x1.2 cap1 (chosen, cash)  Faber 8m ->IEF (chosen, rotation)  VolTarget lb20 x1.2 cap2 (chosen, leverage)  Constant 1.5x (reference)
+2003                -6.5                     -4.1                                       0.0                                                   -6.5                                     -1.8                               -3.3                                          9.8                       10.8
+2004                -6.1                     -3.2                                      -1.6                                                   -6.1                                     -0.5                               -0.2                                          2.7                        3.5
+2005                -6.9                     -2.9                                       0.0                                                   -6.9                                     -0.1                               -1.4                                         -3.2                       -0.1
+2006                -4.3                      0.0                                       0.0                                                   -4.3                                     -0.6                                0.0                                          9.2                        4.3
+2007               -10.9                      1.0                                       0.0                                                  -10.9                                     -0.4                               -0.2                                         -4.1                       -0.9
+2008                53.5                     60.4                                      25.1                                                   19.6                                     20.1                               86.6                                         10.6                      -26.1
+2009                -4.4                     -4.4                                       0.0                                                    0.0                                     -2.8                              -11.3                                         -3.2                        9.1
+2010               -19.1                     -6.9                                     -15.3                                                   -9.8                                      1.4                               -0.8                                          9.2                        5.4
+2011                -9.0                      3.0                                       2.8                                                   -3.9                                     -2.6                               11.6                                         -4.8                       -1.3
+2012                -2.3                     -7.6                                       0.0                                                   -2.3                                     -0.3                               -9.2                                          4.7                        6.4
+2013                 0.0                      0.0                                       0.0                                                    0.0                                     -0.7                                0.0                                         18.7                       13.9
+2014                -1.9                      0.0                                       0.0                                                   -1.9                                     -0.3                                0.0                                          2.0                        5.5
+2015                -8.9                     -8.0                                       1.8                                                   -2.9                                      0.1                               -7.7                                         -7.6                       -0.8
+2016                -2.8                     -6.4                                      -6.4                                                    3.6                                      0.0                               -5.2                                          2.8                        4.5
+2017                 0.0                      0.0                                       0.0                                                    0.0                                      0.0                                0.0                                         18.8                        9.1
+2018                 1.4                      8.3                                      -3.1                                                    2.6                                     -1.1                               12.4                                         -3.8                       -4.8
+2019               -12.8                    -10.6                                     -18.9                                                   -5.0                                     -1.3                              -11.1                                          5.3                       12.2
+2020               -10.2                     -2.5                                       0.0                                                    0.0                                     -3.1                                0.9                                          1.8                        4.0
+2021                 0.0                      0.0                                       0.0                                                    0.0                                      0.0                                0.0                                         11.3                       12.2
+2022                 6.9                     -3.3                                       5.2                                                   34.6                                     -0.3                              -13.3                                         -6.9                      -12.8
+2023               -11.0                    -12.4                                     -12.4                                                  -11.0                                      0.0                               -7.5                                          5.2                        8.3
+2024                 0.0                      0.0                                       0.0                                                    0.0                                      0.0                                0.0                                          8.7                        7.9
+2025                -5.5                     -4.7                                       6.3                                                    4.8                                     -5.1                               -6.2                                         -3.4                        4.2
+2026                -2.5                     -9.3                                      -9.3                                                   -2.5                                      0.0                               -9.8                                          0.1                        3.8
+
+=== 4. Walk-forward re-selection each January (OOS 2008-2026) ===
+      tier                          family  CAGR  B&H CAGR  excess_CAGR  max_dd  B&H max_dd  sharpe  B&H sharpe
+    A_cash              Vol target (cap 1) 10.55     11.21        -0.66  -37.90       -52.3    0.63        0.57
+    A_cash   Trend + capitulation re-entry  9.76     11.21        -1.45  -44.68       -52.3    0.52        0.57
+    A_cash                   Faber monthly  9.02     11.21        -2.19  -24.66       -52.3    0.67        0.57
+    A_cash                        MA cross  9.11     11.21        -2.10  -33.72       -52.3    0.59        0.57
+    A_cash                      SMA filter  8.64     11.21        -2.57  -22.06       -52.3    0.64        0.57
+    A_cash                     TS momentum  8.00     11.21        -3.21  -39.33       -52.3    0.51        0.57
+    A_cash                     Seasonality  7.21     11.21        -4.00  -33.72       -52.3    0.46        0.57
+    A_cash BEST OF TIER (re-picked yearly)  8.50     11.21        -2.71  -39.21       -52.3    0.50        0.57
+B_rotation              Vol target (cap 1) 10.98     11.21        -0.23  -34.45       -52.3    0.68        0.57
+B_rotation   Trend + capitulation re-entry 10.35     11.21        -0.86  -44.68       -52.3    0.54        0.57
+B_rotation                   Faber monthly  9.92     11.21        -1.29  -31.08       -52.3    0.70        0.57
+B_rotation                        MA cross  9.51     11.21        -1.70  -33.72       -52.3    0.60        0.57
+B_rotation                      SMA filter  8.74     11.21        -2.47  -26.63       -52.3    0.61        0.57
+B_rotation                     TS momentum  7.32     11.21        -3.89  -38.21       -52.3    0.48        0.57
+B_rotation                   Dual momentum  7.16     11.21        -4.05  -29.59       -52.3    0.51        0.57
+B_rotation                     Seasonality  7.55     11.21        -3.66  -33.72       -52.3    0.46        0.57
+B_rotation BEST OF TIER (re-picked yearly)  7.76     11.21        -3.45  -33.78       -52.3    0.50        0.57
+C_leverage            Vol target (levered) 14.26     11.21         3.05  -44.49       -52.3    0.64        0.57
+C_leverage          Trend-gated vol target 10.29     11.21        -0.92  -23.97       -52.3    0.59        0.57
+C_leverage    Trend+capit gated vol target 13.65     11.21         2.44  -21.82       -52.3    0.72        0.57
+C_leverage BEST OF TIER (re-picked yearly) 14.26     11.21         3.05  -44.49       -52.3    0.64        0.57
+
+=== 5. Other instruments (rules fixed on SPY Training) ===
+                                              train_beat  train_median beat_BH  median_excess  mean_excess  median_dd  median_BH_dd
+rule                                                                                                                               
+Faber 8m                                            2/11     -0.029568    0/11      -0.050442    -0.046775  -0.276415     -0.372742
+SMA200                                              1/11     -0.052630    0/11      -0.053580    -0.054705  -0.288842     -0.372742
+SMA200 + capit. re-entry (dd-10, until trend)       0/11     -0.044267    4/11      -0.008451    -0.005927  -0.339102     -0.372742
+SMA200 ->IEF                                        2/11     -0.050002    0/11      -0.067365    -0.067784  -0.352601     -0.372742
+VolTarget lb20 cap1 (own Training vol x1.2)         9/11      0.004051    1/11      -0.009713    -0.009626  -0.274300     -0.372742
+VolTarget lb20 cap2 (own Training vol x1.2)        11/11      0.031690    5/11      -0.016197    -0.006283  -0.369230     -0.372742
+
+=== 6. Leverage: vs CONSTANT leverage with the same average exposure ===
+                                    rule    block  avg_exposure  CAGR  const L CAGR  excess_vs_constL  max_dd  constL max_dd  sharpe  constL sharpe
+              VolTarget lb20 x0.8 cap1.5 Training          1.12  9.70          9.82             -0.12  -34.82         -60.03    0.61           0.50
+              VolTarget lb20 x0.8 cap1.5      OOS          1.11 14.49         16.21             -1.72  -18.92         -36.96    0.79           0.72
+              VolTarget lb20 x1.0 cap1.5 Training          1.24 11.27         10.39              0.88  -40.66         -64.40    0.64           0.49
+              VolTarget lb20 x1.0 cap1.5      OOS          1.24 15.94         17.45             -1.51  -22.99         -40.47    0.78           0.71
+              VolTarget lb20 x1.2 cap1.5 Training          1.32 12.48         10.74              1.74  -46.91         -67.05    0.65           0.49
+              VolTarget lb20 x1.2 cap1.5      OOS          1.32 16.76         18.21             -1.44  -28.34         -42.63    0.76           0.71
+      SMA200-gated VolTarget lb20 cap1.5 Training          1.07  7.37          9.55             -2.18  -24.27         -57.90    0.48           0.50
+      SMA200-gated VolTarget lb20 cap1.5      OOS          1.11 12.62         16.21             -3.59  -20.59         -36.95    0.69           0.72
+SMA200+capit-gated VolTarget lb20 cap1.5 Training          1.12  8.84          9.83             -0.98  -34.20         -60.05    0.54           0.50
+SMA200+capit-gated VolTarget lb20 cap1.5      OOS          1.18 17.09         16.83              0.26  -21.64         -38.73    0.88           0.71
+              VolTarget lb60 x0.8 cap1.5 Training          1.09  9.53          9.66             -0.14  -33.68         -58.81    0.59           0.50
+              VolTarget lb60 x0.8 cap1.5      OOS          1.07 12.88         15.82             -2.94  -25.72         -35.86    0.68           0.72
+              VolTarget lb60 x1.0 cap1.5 Training          1.24 11.43         10.40              1.03  -40.49         -64.48    0.63           0.49
+              VolTarget lb60 x1.0 cap1.5      OOS          1.23 14.81         17.33             -2.52  -28.99         -40.14    0.70           0.71
+              VolTarget lb60 x1.2 cap1.5 Training          1.31 11.76         10.69              1.07  -46.40         -66.64    0.61           0.49
+              VolTarget lb60 x1.2 cap1.5      OOS          1.30 15.64         18.02             -2.38  -31.68         -42.11    0.69           0.71
+      SMA200-gated VolTarget lb60 cap1.5 Training          1.07  7.25          9.54             -2.29  -25.48         -57.88    0.47           0.50
+      SMA200-gated VolTarget lb60 cap1.5      OOS          1.09 11.84         16.00             -4.16  -24.94         -36.38    0.63           0.72
+SMA200+capit-gated VolTarget lb60 cap1.5 Training          1.12  8.67          9.84             -1.17  -35.92         -60.15    0.52           0.50
+SMA200+capit-gated VolTarget lb60 cap1.5      OOS          1.16 16.40         16.70             -0.30  -28.99         -38.35    0.81           0.71
+              VolTarget lb20 x0.8 cap2.0 Training          1.21  9.30         10.26             -0.97  -35.32         -63.40    0.56           0.49
+              VolTarget lb20 x0.8 cap2.0      OOS          1.22 14.40         17.21             -2.81  -20.18         -39.79    0.74           0.71
+              VolTarget lb20 x1.0 cap2.0 Training          1.43 11.08         11.22             -0.14  -42.44         -70.72    0.58           0.49
+              VolTarget lb20 x1.0 cap2.0      OOS          1.43 16.87         19.17             -2.30  -22.99         -45.37    0.76           0.71
+              VolTarget lb20 x1.2 cap2.0 Training          1.59 12.84         11.77              1.07  -48.89         -75.01    0.61           0.48
+              VolTarget lb20 x1.2 cap2.0      OOS          1.58 18.73         20.48             -1.75  -28.93         -49.12    0.77           0.70
+      SMA200-gated VolTarget lb20 cap2.0 Training          1.26  7.17         10.47             -3.30  -26.54         -64.97    0.43           0.49
+      SMA200-gated VolTarget lb20 cap2.0      OOS          1.30 13.48         18.00             -4.52  -23.97         -42.05    0.67           0.71
+SMA200+capit-gated VolTarget lb20 cap2.0 Training          1.31  8.65         10.70             -2.06  -36.18         -66.77    0.49           0.49
+SMA200+capit-gated VolTarget lb20 cap2.0      OOS          1.36 17.98         18.59             -0.60  -21.82         -43.72    0.84           0.71
+              VolTarget lb60 x0.8 cap2.0 Training          1.13  9.26          9.88             -0.62  -33.62         -60.47    0.57           0.50
+              VolTarget lb60 x0.8 cap2.0      OOS          1.13 13.50         16.41             -2.91  -26.02         -37.53    0.70           0.72
+              VolTarget lb60 x1.0 cap2.0 Training          1.38 11.09         11.02              0.07  -40.64         -69.17    0.58           0.49
+              VolTarget lb60 x1.0 cap2.0      OOS          1.36 14.92         18.55             -3.62  -30.42         -43.60    0.67           0.71
+              VolTarget lb60 x1.2 cap2.0 Training          1.57 12.82         11.71              1.11  -47.82         -74.58    0.60           0.48
+              VolTarget lb60 x1.2 cap2.0      OOS          1.55 16.43         20.22             -3.80  -34.37         -48.39    0.66           0.70
+      SMA200-gated VolTarget lb60 cap2.0 Training          1.20  6.79         10.20             -3.41  -25.48         -62.91    0.41           0.49
+      SMA200-gated VolTarget lb60 cap2.0      OOS          1.22 11.97         17.28             -5.31  -26.45         -39.99    0.60           0.71
+SMA200+capit-gated VolTarget lb60 cap2.0 Training          1.26  8.20         10.47             -2.27  -36.11         -64.96    0.47           0.49
+SMA200+capit-gated VolTarget lb60 cap2.0      OOS          1.29 16.53         17.94             -1.41  -30.42         -41.89    0.77           0.71
+RC/SPA vs equal-exposure constant leverage (q=0.1): best=SMA200+capit-gated VolTarget lb20 cap1.5 RC p=0.701 SPA p=0.707
+RC/SPA vs equal-exposure constant leverage (q=0.02): best=SMA200+capit-gated VolTarget lb20 cap1.5 RC p=0.758 SPA p=0.760
+
+=== 7. Strict cash (0%) and gross-of-cost versions, OOS ===
+version                                                gross (no costs), T-bill  net, cash earns 0%  net, cash earns T-bill
+rule                                                                                                                       
+Constant 1.5x (reference)                                                  4.72                4.72                    4.72
+Faber 8m (chosen, cash)                                                   -4.18               -4.85                   -4.37
+Faber 8m ->IEF (chosen, rotation)                                         -4.10               -4.47                   -4.47
+Faber10 + capit. re-entry (chosen, cash)                                  -4.04               -4.47                   -4.25
+SMA200 (benchmark)                                                        -3.70               -4.71                   -4.28
+SMA200 + capit. re-entry dd-10 (best OOS, NOT chosen)                      2.70                1.94                    2.15
+VolTarget lb20 x1.2 cap1 (chosen, cash)                                   -1.26               -1.39                   -1.33
+VolTarget lb20 x1.2 cap2 (chosen, leverage)                                4.28                3.59                    3.66

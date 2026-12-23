@@ -9,7 +9,7 @@ is the **correlation dimension**:
 - **CORR** — a realized-correlation proxy = Var(index returns) ÷ mean Var(stock
   returns) over 60 days. It rises when stocks move together (systemic stress).
 - combined with **VOL** (VIX vs its 50-day average), **DD** (trailing drawdown
-  from the 252-day peak) and **EXT** (price vs its 200-day average).
+  from the all-time running peak) and **EXT** (price vs its 200-day average).
 
 All features are causal. Ground-truth turns come from a ZigZag swing filter used
 for scoring only. Tuned on data before 2016, tested after.

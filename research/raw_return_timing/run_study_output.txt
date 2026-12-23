@@ -1,0 +1,56 @@
+Training       2003-01-02 .. 2017-04-19  (3599 days)
+Validation     2017-04-20 .. 2022-01-24  (1200 days)
+Final test     2022-01-25 .. 2026-11-04  (1200 days)
+Whole history  2003-01-02 .. 2026-11-04  (5999 days)
+Target vol (Training-block SPY realized vol): 0.186
+capitulation flag days: {-0.1: 153, -0.18: 107}
+[A_cash] RC/SPA q=0.1: rules=38 best=SMA200 + capit.re-entry dd-10 until-trend mean daily log excess=0.000074 RC p=0.761 SPA p=0.635
+[A_cash] RC/SPA q=0.02: rules=38 best=SMA200 + capit.re-entry dd-10 until-trend mean daily log excess=0.000074 RC p=0.793 SPA p=0.709
+[A_cash] RC/SPA on the 7 TRAINING-CHOSEN rules (q=0.02): best=VolTarget lb20 x1.2 cap1 RC p=0.993 SPA p=1.000
+[B_rotation] RC/SPA q=0.1: rules=40 best=SMA200 + capit.re-entry dd-10 until-trend ->IEF mean daily log excess=0.000032 RC p=0.924 SPA p=0.871
+[B_rotation] RC/SPA q=0.02: rules=40 best=SMA200 + capit.re-entry dd-10 until-trend ->IEF mean daily log excess=0.000032 RC p=0.961 SPA p=0.899
+[B_rotation] RC/SPA on the 8 TRAINING-CHOSEN rules (q=0.02): best=VolTarget lb20 x1.0 cap1 ->IEF RC p=1.000 SPA p=1.000
+[C_leverage] RC/SPA q=0.1: rules=20 best=VolTarget lb20 x1.2 cap2.0 mean daily log excess=0.000124 RC p=0.399 SPA p=0.410
+[C_leverage] RC/SPA q=0.02: rules=20 best=VolTarget lb20 x1.2 cap2.0 mean daily log excess=0.000124 RC p=0.346 SPA p=0.337
+[C_leverage] RC/SPA on the 3 TRAINING-CHOSEN rules (q=0.02): best=VolTarget lb20 x1.2 cap2.0 RC p=0.222 SPA p=0.209
+      tier                        family                                             rule           block  CAGR  excess_CAGR  max_dd  sharpe  sortino  pct_days_invested  avg_exposure  turnover_per_yr  cost_drag_per_yr
+    A_cash                 Faber monthly                                         Faber 8m        Training  9.68         0.49  -18.72    0.78     1.10              76.66          0.77             1.19              0.12
+    A_cash                 Faber monthly                                         Faber 8m OOS (Val+Final) 10.70        -4.37  -24.66    0.68     0.92              82.58          0.83             1.68              0.17
+    A_cash                      MA cross                                  MA cross 50/200        Training  8.51        -0.69  -19.67    0.65     0.90              76.74          0.77             1.05              0.11
+    A_cash                      MA cross                                  MA cross 50/200 OOS (Val+Final) 10.53        -4.54  -33.72    0.56     0.77              83.25          0.83             0.84              0.08
+    A_cash                    SMA filter                                    SMA200+band2%        Training  8.21        -0.98  -18.50    0.66     0.91              76.94          0.77             1.33              0.13
+    A_cash                    SMA filter                                    SMA200+band2% OOS (Val+Final) 11.19        -3.88  -22.06    0.70     0.94              83.75          0.84             1.89              0.19
+    A_cash                   Seasonality                              Halloween (Nov-Apr)        Training  7.22        -1.97  -35.01    0.52     0.74              50.15          0.50             1.96              0.20
+    A_cash                   Seasonality                              Halloween (Nov-Apr) OOS (Val+Final)  7.07        -8.00  -33.72    0.37     0.52              46.67          0.47             2.10              0.21
+    A_cash                   TS momentum                                         TSMOM 6m        Training  8.85        -0.34  -22.71    0.67     0.94              76.69          0.77             1.61              0.16
+    A_cash                   TS momentum                                         TSMOM 6m OOS (Val+Final)  5.48        -9.59  -39.33    0.27     0.36              77.17          0.77             2.10              0.21
+    A_cash Trend + capitulation re-entry       Faber10 + capit.re-entry dd-10 until-trend        Training  9.36         0.16  -44.68    0.53     0.75              91.53          0.92             0.98              0.10
+    A_cash Trend + capitulation re-entry       Faber10 + capit.re-entry dd-10 until-trend OOS (Val+Final) 10.82        -4.25  -38.19    0.53     0.74              93.46          0.93             1.89              0.19
+    A_cash            Vol target (cap 1)                         VolTarget lb20 x1.2 cap1        Training  9.94         0.74  -40.73    0.64     0.90             100.00          0.93             0.37              0.04
+    A_cash            Vol target (cap 1)                         VolTarget lb20 x1.2 cap1 OOS (Val+Final) 13.74        -1.33  -23.80    0.75     1.04             100.00          0.97             0.57              0.06
+B_rotation                 Dual momentum                         Dual momentum 6m SPY/IEF        Training 10.06         0.86  -16.26    0.78     1.12              66.77          0.67             4.48              0.45
+B_rotation                 Dual momentum                         Dual momentum 6m SPY/IEF OOS (Val+Final)  5.11        -9.96  -29.59    0.26     0.35              72.75          0.73             4.62              0.46
+B_rotation                 Faber monthly                                   Faber 8m ->IEF        Training 11.70         2.50  -18.53    0.89     1.26              76.66          0.77             2.38              0.24
+B_rotation                 Faber monthly                                   Faber 8m ->IEF OOS (Val+Final) 10.60        -4.47  -31.08    0.64     0.88              82.58          0.83             3.36              0.34
+B_rotation                      MA cross                            MA cross 50/200 ->IEF        Training  9.93         0.74  -18.47    0.72     1.01              76.74          0.77             2.10              0.21
+B_rotation                      MA cross                            MA cross 50/200 ->IEF OOS (Val+Final)  9.76        -5.32  -33.72    0.51     0.70              83.25          0.83             1.68              0.17
+B_rotation                    SMA filter                              SMA200+band2% ->IEF        Training  9.89         0.69  -18.04    0.75     1.05              76.94          0.77             2.66              0.27
+B_rotation                    SMA filter                              SMA200+band2% ->IEF OOS (Val+Final) 10.57        -4.50  -26.63    0.64     0.85              83.75          0.84             3.78              0.38
+B_rotation                   Seasonality                        Halloween (Nov-Apr) ->IEF        Training  9.42         0.22  -35.91    0.65     0.92              50.15          0.50             3.92              0.39
+B_rotation                   Seasonality                        Halloween (Nov-Apr) ->IEF OOS (Val+Final)  5.28        -9.79  -33.72    0.25     0.35              46.67          0.47             4.20              0.42
+B_rotation                   TS momentum                                   TSMOM 6m ->IEF        Training 10.11         0.92  -22.03    0.74     1.04              76.69          0.77             3.22              0.32
+B_rotation                   TS momentum                                   TSMOM 6m ->IEF OOS (Val+Final)  4.73       -10.34  -38.21    0.22     0.29              77.17          0.77             4.20              0.42
+B_rotation Trend + capitulation re-entry Faber10 + capit.re-entry dd-10 until-trend ->IEF        Training 10.16         0.96  -44.68    0.56     0.80              91.53          0.92             1.96              0.20
+B_rotation Trend + capitulation re-entry Faber10 + capit.re-entry dd-10 until-trend ->IEF OOS (Val+Final) 11.59        -3.48  -37.67    0.57     0.79              93.46          0.93             3.78              0.38
+B_rotation            Vol target (cap 1)                   VolTarget lb20 x1.0 cap1 ->IEF        Training 10.66         1.46  -33.00    0.74     1.04             100.00          0.90             1.24              0.12
+B_rotation            Vol target (cap 1)                   VolTarget lb20 x1.0 cap1 ->IEF OOS (Val+Final) 13.21        -1.86  -22.35    0.76     1.05             100.00          0.93             1.85              0.19
+C_leverage Constant leverage (reference)                        Constant 1.5x (benchmark)        Training 11.47         2.27  -72.63    0.49     0.69             100.00          1.50             0.00              0.00
+C_leverage Constant leverage (reference)                        Constant 1.5x (benchmark) OOS (Val+Final) 19.79         4.72  -47.14    0.70     0.99             100.00          1.50             0.00              0.00
+C_leverage  Trend+capit gated vol target         SMA200+capit-gated VolTarget lb20 cap1.5        Training  8.84        -0.35  -34.20    0.54     0.75              87.72          1.12             9.69              0.97
+C_leverage  Trend+capit gated vol target         SMA200+capit-gated VolTarget lb20 cap1.5 OOS (Val+Final) 17.09         2.02  -21.64    0.88     1.21              93.50          1.18             7.41              0.74
+C_leverage        Trend-gated vol target               SMA200-gated VolTarget lb20 cap1.5        Training  7.37        -1.82  -24.27    0.48     0.67              78.49          1.07             9.71              0.97
+C_leverage        Trend-gated vol target               SMA200-gated VolTarget lb20 cap1.5 OOS (Val+Final) 12.62        -2.45  -20.59    0.69     0.92              83.29          1.11             7.50              0.75
+C_leverage          Vol target (levered)                       VolTarget lb20 x1.2 cap2.0        Training 12.84         3.64  -48.89    0.61     0.85             100.00          1.59             4.97              0.50
+C_leverage          Vol target (levered)                       VolTarget lb20 x1.2 cap2.0 OOS (Val+Final) 18.73         3.66  -28.93    0.77     1.06             100.00          1.58             5.23              0.52
+         -                    Buy & hold                                   Buy & hold SPY        Training  9.20         0.00  -55.19    0.50     0.71             100.00          1.00             0.00              0.00
+         -                    Buy & hold                                   Buy & hold SPY OOS (Val+Final) 15.07         0.00  -33.72    0.72     1.01             100.00          1.00             0.00              0.00

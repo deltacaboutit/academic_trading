@@ -1,0 +1,52 @@
+Stocks with history from 2002: 372 of 513; sample of 40 (seed 1): ADSK, AEP, APH, BG, BIIB, BLK, BMY, CNC, CPRT, CSGP, CVX, DE, DRI, DVA, ELV, FICO, FISV, FRT, GEN, GWW, HIG, HRL, HUM, JBL, KEY, KIM, MO, ON, PHM, PWR, RF, RMD, RSG, SHW, SJM, SRE, TER, TJX, TT, WELL
+
+=== Timing rule: SMA200 (vs the instrument's own buy-and-hold, 2002-2026, net of costs) ===
+SPY: TE iid 14.6%, TE long-run 11.2%, corr 0.62, SR rule 0.62 vs B&H 0.58, excess -3.7%/yr, exposure 80%
+40 stocks (median): stock vol 31.5%, TE iid 23.4%, TE long-run 17.6%, corr 0.70, excess -6.8%/yr (mean -6.7%), stocks beating B&H 3/40
+average pairwise correlation of the stocks' monthly excess series: 0.19 -> TE of a 500-stock average of this rule ~ 7.8%
+  years to detect +1%/yr: SPY                     770   (+2%/yr:    193, +3%/yr:     86)
+  years to detect +1%/yr: one stock              1909   (+2%/yr:    477, +3%/yr:    212)
+  years to detect +1%/yr: 500-stock average       373   (+2%/yr:     93, +3%/yr:     41)
+  years to detect +0.2 Sharpe vs B&H: SPY 152; one stock 100
+
+=== Timing rule: MA 10/50 cross (vs the instrument's own buy-and-hold, 2002-2026, net of costs) ===
+SPY: TE iid 14.6%, TE long-run 9.1%, corr 0.61, SR rule 0.46 vs B&H 0.58, excess -5.6%/yr, exposure 70%
+40 stocks (median): stock vol 31.5%, TE iid 23.4%, TE long-run 18.4%, corr 0.69, excess -7.6%/yr (mean -7.0%), stocks beating B&H 1/40
+average pairwise correlation of the stocks' monthly excess series: 0.20 -> TE of a 500-stock average of this rule ~ 8.3%
+  years to detect +1%/yr: SPY                     516   (+2%/yr:    129, +3%/yr:     57)
+  years to detect +1%/yr: one stock              2091   (+2%/yr:    523, +3%/yr:    232)
+  years to detect +1%/yr: 500-stock average       421   (+2%/yr:    105, +3%/yr:     47)
+  years to detect +0.2 Sharpe vs B&H: SPY 147; one stock 104
+
+=== Cross-sectional tilt: sector momentum, top 3 of 9 SPDRs by 12-1 vs equal weight of the same names (monthly, net) ===
+years 23.7, excess +0.5%/yr, TE long-run 6.0%, corr 0.90, SR 0.59 vs EW 0.58, turnover 5.2 units/yr (cost 0.5%/yr)
+  years to detect +1%/yr: 223; +2%/yr: 56; +0.2 Sharpe: 41
+
+=== Cross-sectional tilt: stock momentum, top 10 of the 40-stock sample by 12-1 vs equal weight of the same names (monthly, net) ===
+years 23.7, excess -1.5%/yr, TE long-run 8.2%, corr 0.87, SR 0.51 vs EW 0.63, turnover 5.6 units/yr (cost 0.6%/yr)
+  years to detect +1%/yr: 413; +2%/yr: 103; +0.2 Sharpe: 52
+
+=== Cross-sectional tilt: low volatility, lowest 10 of the 40-stock sample by 63-day vol vs equal weight of the same names (monthly, net) ===
+years 24.4, excess -1.6%/yr, TE long-run 9.2%, corr 0.85, SR 0.63 vs EW 0.56, turnover 4.8 units/yr (cost 0.5%/yr)
+  years to detect +1%/yr: 528; +2%/yr: 132; +0.2 Sharpe: 62
+
+=== Expected best annual Sharpe (or information ratio) among N worthless variants ===
+(Bailey & Lopez de Prado 2014, independent trials; correlated trials act like fewer N)
+N \ years |   5.4 |   9.9 |    15 |    24
+       10 |  0.68 |  0.50 |  0.41 |  0.32
+       50 |  0.98 |  0.72 |  0.59 |  0.46
+      100 |  1.09 |  0.80 |  0.65 |  0.52
+      500 |  1.31 |  0.97 |  0.79 |  0.62
+     1000 |  1.40 |  1.03 |  0.84 |  0.66
+     2000 |  1.48 |  1.10 |  0.89 |  0.70
+
+=== Minimum detectable effect (80% power, one-sided 5%) for the data we have ===
+TE = tracking error (long-run). Years: 24 = whole history, 9.9 = Validation+Test, 5.4 = Test only
+  one stock, timing (TE 17.6%)             24y:  8.9%/yr   9.9y: 13.9%/yr   5.4y: 18.8%/yr
+  SPY timing (TE 11.2%)                    24y:  5.7%/yr   9.9y:  8.9%/yr   5.4y: 12.0%/yr
+  500-stock average timing (TE 7.8%)       24y:  4.0%/yr   9.9y:  6.2%/yr   5.4y:  8.3%/yr
+  long-only stock tilt (TE 8%)             24y:  4.1%/yr   9.9y:  6.3%/yr   5.4y:  8.6%/yr
+  sector-ETF tilt (TE 6%)                  24y:  3.0%/yr   9.9y:  4.7%/yr   5.4y:  6.4%/yr
+  diversified 500-stock tilt (TE 4%)       24y:  2.0%/yr   9.9y:  3.2%/yr   5.4y:  4.3%/yr
+  Sharpe difference, correlation 0.6:   24y: 0.45   9.9y: 0.71   5.4y: 0.96
+  Sharpe difference, correlation 0.9:   24y: 0.23   9.9y: 0.35   5.4y: 0.48

@@ -393,11 +393,46 @@ def load_sentiment(ticker: str, dates: pd.DatetimeIndex, years: int) -> dict:
     return {k: v for k, v in out.items() if v is not None}
 
 
-def load_gex(ticker: str, dates: pd.DatetimeIndex) -> dict | None:
-    """[GEX] flip and walls aligned to the price dates, or None if not available."""
+def traded_closes(ticker: str, dates: pd.DatetimeIndex) -> np.ndarray:
+    """The close that actually traded on each date (no split or dividend adjustment), from
+    price_data/: Close_raw is adjusted for splits only (as of the download date), so it is
+    multiplied back by every split after that date. NaN where price_data has no row."""
+    from .config import ROOT
+    p = ROOT / "price_data" / (ticker.upper().replace("^", "_").replace("/", "-") + ".parquet")
+    out = np.full(len(dates), np.nan)
+    try:
+        if not p.exists():
+            return out
+        d = pd.read_parquet(p, columns=["Close_raw", "Splits"])
+    except Exception:
+        return out
+    d.index = pd.DatetimeIndex(d.index).normalize()
+    d = d[~d.index.duplicated(keep="last")].sort_index()
+    sp = d["Splits"].astype(float).where(d["Splits"].astype(float) > 0, 1.0)
+    later = sp[::-1].cumprod()[::-1].shift(-1).fillna(1.0)       # product of splits AFTER each day
+    raw = d["Close_raw"].astype(float) * later
+    return raw.reindex(pd.DatetimeIndex(dates).normalize()).to_numpy(float)
+
+
+def load_gex(ticker: str, dates: pd.DatetimeIndex, adj_close=None) -> dict | None:
+    """[GEX] flip and walls aligned to the price dates, or None if not available.
+
+    Without `adj_close` the levels are raw strike dollars (old behaviour). With it (the
+    adjusted closes of the analysed prices, aligned to `dates`) the flip and walls are put
+    into the adjusted basis (gex.to_adjusted_basis). The traded close comes from
+    price_data/ (exact, split-corrected); where that is missing, the options summary's
+    `spot` for the day is used. Days with neither get NaN levels."""
     s = _store_summary(ticker.upper())
     if s is None or s["gex_flip"].notna().sum() + s["call_wall_price"].notna().sum() == 0:
         return None
     s = s[~s.index.duplicated(keep="last")]
     cols = ["gex_flip", "call_wall_price", "call_wall_gex", "put_wall_price", "put_wall_gex"]
-    return {c: s[c].astype(float).reindex(dates).to_numpy(float) for c in cols}
+    out = {c: s[c].astype(float).reindex(dates).to_numpy(float) for c in cols}
+    if adj_close is None:
+        return out
+    from .gex import to_adjusted_basis
+    raw = traded_closes(ticker, dates)
+    if "spot" in s.columns:
+        spot = s["spot"].astype(float).reindex(dates).to_numpy(float)
+        raw = np.where(np.isfinite(raw), raw, spot)
+    return to_adjusted_basis(out, adj_close, raw)
